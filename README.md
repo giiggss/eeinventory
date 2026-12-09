@@ -37,12 +37,14 @@ URL_PREFIX=/eeinvenotry waitress-serve --listen=127.0.0.1:8000 wsgi:application
 
 | 变量 | 默认值 | 说明 |
 |---|---|---|
-| `URL_PREFIX` | 空 | 子路径前缀，如 `/eeinvenotry`；空表示根路径 |
+| `URL_PREFIX` | 空 | 子路径前缀，如 `/eeinvenotry`；请求头 `X-Forwarded-Prefix` 优先，两者都为空则根路径 |
 | `DATA_DIR` | `<项目>/data` | SQLite 数据目录，首次启动自动建库并灌入名册 |
 | `ACCESS_PASSWORD` | `change-me` | 管理员登录口令，生产环境必须修改 |
 | `APP_SECRET` | `dev-secret-please-change` | 会话与链接签名密钥，生产环境必须修改 |
 | `TZ_OFFSET` | `8` | 北京时间偏移 |
 | `PORT` / `HOST` | `8000` / `0.0.0.0` | 仅 `python -m app.server` 使用 |
+
+前缀优先级：`X-Forwarded-Prefix` > `URL_PREFIX` > 根路径。页面链接、表单 action、重定向、静态资源、CSV 下载链接和 cookie `Path` 都按当前请求前缀生成，因此可以挂到 `/eeinvenotry`、`/foo/bar` 等任意子目录，不需要改代码。
 
 ## 服务器部署（PM2 + waitress）
 
@@ -129,8 +131,9 @@ location /eeinvenotry/ {
 
 末尾斜杠注意：
 
-- `proxy_pass http://127.0.0.1:8000/;` 末尾有 `/`，nginx 会把 `/eeinvenotry/` 前缀剥掉再转发；应用内的 `URL_PREFIX` 仍用于生成页面链接。
+- `proxy_pass http://127.0.0.1:8000/;` 末尾有 `/`，nginx 会把 `/eeinvenotry/` 前缀剥掉再转发；应用优先使用 `X-Forwarded-Prefix` 生成页面链接，其次才用 `URL_PREFIX`。
 - 如果写成 `proxy_pass http://127.0.0.1:8000;`（无末尾 `/`），则会把完整路径 `/eeinvenotry/...` 转给应用，应用同样能识别并剥掉前缀；两种方式二选一，不要混用。
+- 换挂载目录时只需同步修改 nginx 的 `location`、`alias`、`X-Forwarded-Prefix`，应用无需改代码或重新打包。
 - `location /eeinvenotry/static/` 与 `alias` 都必须以 `/` 结尾，否则样式会 404。
 
 健康检查：

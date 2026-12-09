@@ -39,6 +39,16 @@ def site_from_hostname(hostname):
     return None
 
 
+def normalize_url_prefix(value):
+    value = (value or "").strip()
+    if not value or value == "/":
+        return ""
+    if not value.startswith("/"):
+        value = "/" + value
+    value = "/" + value.strip("/")
+    return "" if value == "/" else value
+
+
 AD_OFFICE_TYPES = {"PC: Laptop", "PC: Desktop", "PC"}
 
 FILTER_KEYS = ["q", "site_name", "department", "device_type", "asset_owner", "device_status", "eurofins_domain", "ul_batch", "unprocessed", "wave0", "shared", "replacement", "include_inactive"]
@@ -1107,8 +1117,15 @@ def grouped(conn, column):
 class Handler(BaseHTTPRequestHandler):
     server_version = "EEInventory/1.0"
     protocol_version = "HTTP/1.1"
+    url_prefix = config.URL_PREFIX
 
     # ---------- plumbing ----------
+    def _prefix(self):
+        header = normalize_url_prefix(
+            (self.headers.get("X-Forwarded-Prefix") or "").split(",")[0]
+        )
+        return header or normalize_url_prefix(getattr(self, "url_prefix", ""))
+
     def do_GET(self):
         self._dispatch("GET")
 
@@ -1180,7 +1197,7 @@ class Handler(BaseHTTPRequestHandler):
             cookie = auth.sign_session(self.session)
             self.send_header(
                 "Set-Cookie",
-                f"sid={cookie}; Path=/; HttpOnly; SameSite=Lax; Max-Age={auth.session_expiry_seconds()}",
+                f"sid={cookie}; Path={self._prefix()}/; HttpOnly; SameSite=Lax; Max-Age={auth.session_expiry_seconds()}",
             )
         for cookie_header in self.extra_cookies:
             self.send_header("Set-Cookie", cookie_header)
@@ -1200,7 +1217,7 @@ class Handler(BaseHTTPRequestHandler):
             cookie = auth.sign_session(self.session)
             self.send_header(
                 "Set-Cookie",
-                f"sid={cookie}; Path=/; HttpOnly; SameSite=Lax; Max-Age={auth.session_expiry_seconds()}",
+                f"sid={cookie}; Path={self._prefix()}/; HttpOnly; SameSite=Lax; Max-Age={auth.session_expiry_seconds()}",
             )
         for cookie_header in self.extra_cookies:
             self.send_header("Set-Cookie", cookie_header)
@@ -1776,9 +1793,7 @@ class Handler(BaseHTTPRequestHandler):
             totals["pending"] += total - confirmed
         host = self.headers.get("Host") or "localhost"
         proto = (self.headers.get("X-Forwarded-Proto") or "http").split(",")[0].strip()
-        prefix = config.URL_PREFIX.rstrip("/") or (
-            self.headers.get("X-Forwarded-Prefix") or ""
-        ).strip().rstrip("/")
+        prefix = self._prefix()
         self._html(200, html.lab_admin_page(rows, totals, f"{proto}://{host}{prefix}"))
 
     def _lab_filters(self):
@@ -1797,7 +1812,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _lab_set_operator(self, name):
         self.extra_cookies.append(
-            f"{config.LAB_OPERATOR_COOKIE}={quote(name)}; Path=/lab; HttpOnly; "
+            f"{config.LAB_OPERATOR_COOKIE}={quote(name)}; Path={self._prefix()}/lab; HttpOnly; "
             f"SameSite=Lax; Max-Age={config.LAB_OPERATOR_MAX_AGE}"
         )
 

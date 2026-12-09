@@ -76,6 +76,10 @@ class HandlerApp:
         )
         handler.close_connection = True
         handler._headers_buffer = []
+        if "ee.url_prefix" in environ:
+            handler.url_prefix = environ["ee.url_prefix"]
+        else:
+            handler.url_prefix = config.URL_PREFIX
 
         try:
             if method == "POST":
@@ -121,7 +125,11 @@ class PrefixMiddleware:
         self.prefix = normalize_prefix(prefix)
 
     def __call__(self, environ, start_response):
-        prefix = self.prefix or normalize_prefix(environ.get("HTTP_X_FORWARDED_PREFIX", ""))
+        header_prefix = normalize_prefix(
+            (environ.get("HTTP_X_FORWARDED_PREFIX") or "").split(",")[0].strip()
+        )
+        prefix = header_prefix or self.prefix
+        environ["ee.url_prefix"] = prefix
         path = environ.get("PATH_INFO") or "/"
         if prefix:
             environ["SCRIPT_NAME"] = prefix
