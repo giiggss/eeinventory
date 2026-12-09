@@ -311,8 +311,8 @@ def seed_if_empty(conn: sqlite3.Connection) -> bool:
                 user_id, employee_number, name, first_name, last_name, title,
                 employee_type, manager, status_date, location, email, business_unit,
                 company, department_raw, organization, vip, projected_end_date,
-                wave_flag, ul_batch, raw_json
-            ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                wave_flag, ul_batch, is_test, raw_json
+            ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
             """,
             (
                 item["user_id"],
@@ -334,6 +334,7 @@ def seed_if_empty(conn: sqlite3.Connection) -> bool:
                 item.get("projected_end_date", ""),
                 item.get("wave_flag", ""),
                 item.get("ul_batch", ""),
+                int(item.get("is_test", 0)),
                 json.dumps(item.get("raw", {}), ensure_ascii=False),
             ),
         )

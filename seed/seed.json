@@ -36879,6 +36879,31 @@
     "Organization": "189.31211.279.199.422",
     "Projected End Date": ""
    }
+  },
+  {
+   "user_id": "TEST-RYAN-XUE",
+   "employee_number": "",
+   "name": "Ryan Xue",
+   "first_name": "Ryan",
+   "last_name": "Xue",
+   "title": "",
+   "employee_type": "Test",
+   "manager": "",
+   "status_date": "",
+   "location": "China - Shanghai (Chenhang)",
+   "email": "",
+   "business_unit": "",
+   "company": "",
+   "department_raw": "",
+   "organization": "",
+   "vip": "",
+   "projected_end_date": "",
+   "wave_flag": "",
+   "ul_batch": "",
+   "is_test": 1,
+   "raw": {
+    "Note": "Test account"
+   }
   }
  ],
  "software": []
