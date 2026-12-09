@@ -59,12 +59,13 @@ pip install -r requirements.txt
 
 mkdir -p data
 
-# 生产密钥（请替换口令）
-export URL_PREFIX=/eeinvenotry
-export DATA_DIR=/opt/eeinventory/data
-export ACCESS_PASSWORD='替换为共享口令'
-export APP_SECRET="$(openssl rand -hex 32)"
-export TZ_OFFSET=8
+# 只写敏感值；.env 已被 .gitignore 排除，不会入库
+cat > .env <<'EOF'
+ACCESS_PASSWORD=替换为共享口令
+APP_SECRET=替换为随机长字符串
+EOF
+chmod 600 .env
+# APP_SECRET 可用：openssl rand -hex 32
 
 pm2 start ecosystem.config.js
 pm2 save
@@ -75,7 +76,8 @@ pm2 startup   # 按提示执行输出的 sudo 命令，实现开机自启
 
 - PM2 以 `venv/bin/waitress-serve --listen=127.0.0.1:8000 --threads=8 wsgi:application` 启动。
 - 选择 **waitress** 而不是 gunicorn：纯 Python、无编译依赖，单进程多线程避免多进程同时写 SQLite 导致的锁冲突；内部系统并发低，8 个工作线程足够。若未来并发明显上升，再改用 gunicorn（多 worker 时需注意 SQLite 写锁）。
-- `ecosystem.config.js` 中的 `env` 是兜底值。生产建议在首次 `pm2 start` 前 export 上述变量，或直接修改 `ecosystem.config.js` 后 `pm2 restart ee-inventory --update-env`。
+- `URL_PREFIX=/eeinvenotry`、`DATA_DIR=<项目>/data`、`TZ_OFFSET=8`、`TZ=Asia/Shanghai` 已直接固化在 `ecosystem.config.js` 的 `env` 中，不依赖 shell export，服务器重启 `pm2 resurrect` 也不会退回根路径或错误数据目录。
+- 敏感值 `ACCESS_PASSWORD`、`APP_SECRET` 不写死在仓库：优先读取运行时环境变量，其次读取项目根目录的 `.env`。修改 `.env` 后执行 `pm2 startOrRestart ecosystem.config.js --update-env && pm2 save`；只执行 `pm2 restart` 不会重新读取 `.env`。
 - 首次启动会自动创建 `DATA_DIR/app.db`，并从 `seed/seed.json` 灌入 284 人名册、从 `seed/ad_export.json` 灌入设备数据。
 
 ### 从现有 Docker 卷迁移数据库
