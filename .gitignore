@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Runtime data
+data/
+logs/
+*.log
+*.db
+*.sqlite3
+
+# Secrets and local configuration
+.env
+
+# Editors and OS
+.trae/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Office temporary files
+~$*

@@ -1,0 +1,165 @@
+# EE PC Inventory
+
+Eurofins → UL 电脑资产交接内部系统，仅保留两块功能：
+
+- 实验室经理确认页（三个站点专属链接）
+- 确认信息汇总页（管理员登录查看、筛选、导出）
+
+## 目录结构
+
+```
+app/                 Python 应用（标准库 HTTP Handler + SQLite）
+seed/                首次启动数据（284 人名册、AD 导出）
+source/              原始数据文件（仅存档，运行时不读取）
+wsgi.py              WSGI 入口，支持 URL_PREFIX 子路径部署
+ecosystem.config.js  PM2 配置
+requirements.txt     waitress
+```
+
+## 本地运行
+
+不配置 `URL_PREFIX` 时按根路径运行：
+
+```bash
+python -m app.server
+# http://127.0.0.1:8000
+```
+
+使用 WSGI + 子路径：
+
+```bash
+pip install -r requirements.txt
+URL_PREFIX=/eeinvenotry waitress-serve --listen=127.0.0.1:8000 wsgi:application
+# http://127.0.0.1:8000/eeinvenotry
+```
+
+环境变量：
+
+| 变量 | 默认值 | 说明 |
+|---|---|---|
+| `URL_PREFIX` | 空 | 子路径前缀，如 `/eeinvenotry`；空表示根路径 |
+| `DATA_DIR` | `<项目>/data` | SQLite 数据目录，首次启动自动建库并灌入名册 |
+| `ACCESS_PASSWORD` | `change-me` | 管理员登录口令，生产环境必须修改 |
+| `APP_SECRET` | `dev-secret-please-change` | 会话与链接签名密钥，生产环境必须修改 |
+| `TZ_OFFSET` | `8` | 北京时间偏移 |
+| `PORT` / `HOST` | `8000` / `0.0.0.0` | 仅 `python -m app.server` 使用 |
+
+## 服务器部署（PM2 + waitress）
+
+以下示例部署到 `/opt/eeinventory`。
+
+```bash
+cd /opt
+git clone https://github.com/giiggss/eeinventory.git
+cd eeinventory
+
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+
+mkdir -p data
+
+# 生产密钥（请替换口令）
+export URL_PREFIX=/eeinvenotry
+export DATA_DIR=/opt/eeinventory/data
+export ACCESS_PASSWORD='替换为共享口令'
+export APP_SECRET="$(openssl rand -hex 32)"
+export TZ_OFFSET=8
+
+pm2 start ecosystem.config.js
+pm2 save
+pm2 startup   # 按提示执行输出的 sudo 命令，实现开机自启
+```
+
+说明：
+
+- PM2 以 `venv/bin/waitress-serve --listen=127.0.0.1:8000 --threads=8 wsgi:application` 启动。
+- 选择 **waitress** 而不是 gunicorn：纯 Python、无编译依赖，单进程多线程避免多进程同时写 SQLite 导致的锁冲突；内部系统并发低，8 个工作线程足够。若未来并发明显上升，再改用 gunicorn（多 worker 时需注意 SQLite 写锁）。
+- `ecosystem.config.js` 中的 `env` 是兜底值。生产建议在首次 `pm2 start` 前 export 上述变量，或直接修改 `ecosystem.config.js` 后 `pm2 restart ee-inventory --update-env`。
+- 首次启动会自动创建 `DATA_DIR/app.db`，并从 `seed/seed.json` 灌入 284 人名册、从 `seed/ad_export.json` 灌入设备数据。
+
+### 从现有 Docker 卷迁移数据库
+
+先停止旧容器，避免复制到写入中的数据库：
+
+```bash
+sudo docker stop ee-pc-inventory
+
+sudo cp /var/lib/docker/volumes/ee-pc-inventory-data/_data/app.db \
+        /opt/eeinventory/data/app.db
+
+# 如卷内存在 WAL 文件，一并复制
+sudo cp /var/lib/docker/volumes/ee-pc-inventory-data/_data/app.db-wal \
+        /opt/eeinventory/data/ 2>/dev/null || true
+sudo cp /var/lib/docker/volumes/ee-pc-inventory-data/_data/app.db-shm \
+        /opt/eeinventory/data/ 2>/dev/null || true
+
+sudo chown -R "$USER":"$USER" /opt/eeinventory/data
+```
+
+新版本启动时会自动执行数据库迁移（补列），不会清空已有数据。
+
+## Nginx 反向代理
+
+```nginx
+# 带前缀访问时补一个末尾斜杠，避免相对资源路径问题
+location = /eeinvenotry {
+    return 301 /eeinvenotry/;
+}
+
+# 静态资源可直接由 nginx 提供（alias 末尾必须有斜杠）
+location /eeinvenotry/static/ {
+    alias /opt/eeinventory/app/static/;
+    expires 7d;
+    access_log off;
+}
+
+location /eeinvenotry/ {
+    proxy_pass http://127.0.0.1:8000/;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Forwarded-Prefix /eeinvenotry;
+}
+```
+
+末尾斜杠注意：
+
+- `proxy_pass http://127.0.0.1:8000/;` 末尾有 `/`，nginx 会把 `/eeinvenotry/` 前缀剥掉再转发；应用内的 `URL_PREFIX` 仍用于生成页面链接。
+- 如果写成 `proxy_pass http://127.0.0.1:8000;`（无末尾 `/`），则会把完整路径 `/eeinvenotry/...` 转给应用，应用同样能识别并剥掉前缀；两种方式二选一，不要混用。
+- `location /eeinvenotry/static/` 与 `alias` 都必须以 `/` 结尾，否则样式会 404。
+
+健康检查：
+
+```bash
+curl -i http://127.0.0.1:8000/eeinvenotry/healthz
+```
+
+## 页面
+
+- 管理员汇总：`https://files.cpt.eurofinscn.com/eeinvenotry/summary`
+- 管理员链接页：`https://files.cpt.eurofinscn.com/eeinvenotry/lab`
+- 实验室经理：三个站点各自 `/eeinvenotry/lab/<token>`，token 由管理员链接页查看
+
+实验室操作人姓名保存在 cookie `lab_operator`，有效期 30 天，Path 跟随前缀（`<前缀>/lab`）；页面右上角「切换操作人」可换人。
+
+## 运维
+
+```bash
+pm2 status
+pm2 logs ee-inventory
+pm2 restart ee-inventory --update-env
+pm2 save
+```
+
+升级：
+
+```bash
+cd /opt/eeinventory
+git pull
+source venv/bin/activate
+pip install -r requirements.txt
+pm2 restart ee-inventory --update-env
+```

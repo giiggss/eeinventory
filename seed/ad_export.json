@@ -1,0 +1,6961 @@
+{
+ "generated_at": "2026-12-09T10:14:41",
+ "source": "source/data (4).xlsx",
+ "sites": [
+  "PTCN002",
+  "PTCN005",
+  "PTCN019"
+ ],
+ "rows": [
+  {
+   "hostname": "FTCN002LAP00142",
+   "user_name": "Owen Li",
+   "serial": "PC04PJWH",
+   "location": "FTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "FTCN003LAP00008",
+   "user_name": "David Wang",
+   "serial": "R90T2G2Z",
+   "location": "FTCN003",
+   "deployment_state": "Retired",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "FTCN003LAP000083",
+   "user_name": "David Wang",
+   "serial": "R90T2G2Z",
+   "location": "FTCN003",
+   "deployment_state": "Retired",
+   "considered_active": "0",
+   "pc_type": "PC",
+   "os": ""
+  },
+  {
+   "hostname": "FTCN003LAP00049",
+   "user_name": "Aria Wang",
+   "serial": "PC272VLP",
+   "location": "FTCN003",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "FTCN003LAP00094",
+   "user_name": "David Wang",
+   "serial": "PF5M50B1",
+   "location": "FTCN003",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "FTCN003PCC00039",
+   "user_name": "Alice Liu",
+   "serial": "M70PJJCG",
+   "location": "FTCN003",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "FTCN003PCC00040",
+   "user_name": "Alice Liu",
+   "serial": "M70QVBLZ",
+   "location": "FTCN003",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00011",
+   "user_name": "",
+   "serial": "PF3XH9PF",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00012",
+   "user_name": "Joie Zhai",
+   "serial": "PF30CR9F",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00020",
+   "user_name": "Kimi Zheng",
+   "serial": "PF351ES8",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00021",
+   "user_name": "Taric Guo",
+   "serial": "PF2VFBVD",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00022",
+   "user_name": "Alan Wang",
+   "serial": "PF30CG8Q",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00023",
+   "user_name": "Michelle Yang",
+   "serial": "PF30V7Y6",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00024",
+   "user_name": "Yang Qi",
+   "serial": "PF2WPSN8",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00025",
+   "user_name": "Shanshan Tian",
+   "serial": "PF3SAEN6",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00026",
+   "user_name": "Yating Shi",
+   "serial": "PF0QW2D3",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00027",
+   "user_name": "Sybil Chen",
+   "serial": "PF357MY2",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00028",
+   "user_name": "Carol Yerkn",
+   "serial": "PF30CJJ2",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00029",
+   "user_name": "Xin Yi",
+   "serial": "R914X8K9",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00030",
+   "user_name": "Ella Zuo",
+   "serial": "PF30R7VB",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00031",
+   "user_name": "Willard Sun",
+   "serial": "PF3C7YYS",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00032",
+   "user_name": "Ding Yuan",
+   "serial": "PF3SAXHB",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00033",
+   "user_name": "Haitty He",
+   "serial": "PF3CDGFG",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00034",
+   "user_name": "Alex Dong",
+   "serial": "PF3CQG6Y",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00035",
+   "user_name": "Bella Xiao",
+   "serial": "PF357MZT",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00036",
+   "user_name": "Joyce Zhao",
+   "serial": "PF30CJFB",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00037",
+   "user_name": "Markal Sun",
+   "serial": "PF2VFAQK",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00038",
+   "user_name": "Helen Xue",
+   "serial": "PF43J200",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00039",
+   "user_name": "Chun-Yi Yeh",
+   "serial": "PF2HKQQH",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00040",
+   "user_name": "Ang Zhang",
+   "serial": "PF21XT4Q",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00041",
+   "user_name": "Xiao Chen",
+   "serial": "PF30WPZ3",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00042",
+   "user_name": "Zoe Wang",
+   "serial": "PF2VF637",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00043",
+   "user_name": "Liudi He",
+   "serial": "PF30WZFT",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00045",
+   "user_name": "Candy Zhu",
+   "serial": "PF3CQFF8",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00046",
+   "user_name": "Kelly Chen",
+   "serial": "PF3XLH79",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00047",
+   "user_name": "Bob Lyu",
+   "serial": "PF3XHF6E",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00048",
+   "user_name": "Meng Zhang",
+   "serial": "PF3XHBXT",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00049",
+   "user_name": "Alvin Wang",
+   "serial": "PF3SA7X4",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00050",
+   "user_name": "Deft Wang",
+   "serial": "PF30BXLC",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00052",
+   "user_name": "Tony Ni",
+   "serial": "PF30B2Y1",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00053",
+   "user_name": "Sheron Yan",
+   "serial": "PF2WPTMT",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00054",
+   "user_name": "Ephron Huang",
+   "serial": "PF30AABX",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00055",
+   "user_name": "Sammy Cao",
+   "serial": "PF40HQK7",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00056",
+   "user_name": "Sally Zhang",
+   "serial": "PF01XLM3",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00057",
+   "user_name": "Sunny Zhang",
+   "serial": "PF04S2F6",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00058",
+   "user_name": "Vivi Xu",
+   "serial": "PF43J23V",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00059",
+   "user_name": "",
+   "serial": "PC0DC7HV",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00060",
+   "user_name": "Susie Xue",
+   "serial": "R90JVPKL",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00061",
+   "user_name": "",
+   "serial": "PF0PP9FU",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00062",
+   "user_name": "",
+   "serial": "",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00063",
+   "user_name": "Aurora Xu",
+   "serial": "R914X8JG",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00064",
+   "user_name": "Quin Zhou",
+   "serial": "PC05SHWM",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00067",
+   "user_name": "Vicky Fei",
+   "serial": "PF0UEC63",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00068",
+   "user_name": "Polly Ye",
+   "serial": "PF11KWDY",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00071",
+   "user_name": "Jessica Wang",
+   "serial": "PF15TKD7",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00072",
+   "user_name": "Tracy Chu",
+   "serial": "PF15TJRE",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00073",
+   "user_name": "Conny Li",
+   "serial": "PF15TJXJ",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00074",
+   "user_name": "Amy Xu",
+   "serial": "PF1JD3JR",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00075",
+   "user_name": "Krystal Cao",
+   "serial": "PF1ND83B",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00076",
+   "user_name": "Mandy Zhan",
+   "serial": "R90TETW0",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00077",
+   "user_name": "Joyce Liu",
+   "serial": "PF1P27MM",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00078",
+   "user_name": "Tina Yan",
+   "serial": "PF1RSHFA",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00079",
+   "user_name": "",
+   "serial": "",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00080",
+   "user_name": "Rita Li",
+   "serial": "PF1RSHF1",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00081",
+   "user_name": "Jack Zhang",
+   "serial": "PF21BWL3",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00082",
+   "user_name": "Emma Liang",
+   "serial": "PF1C5EEQ",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00083",
+   "user_name": "Sam Li",
+   "serial": "PF2E4QVC",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00084",
+   "user_name": "Abby San",
+   "serial": "PF3SAEP3",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00085",
+   "user_name": "Emily Wang",
+   "serial": "PF22YRKB",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00086",
+   "user_name": "",
+   "serial": "PF1TCR3X",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00087",
+   "user_name": "Daisy Tang",
+   "serial": "PF2HLCR2",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00088",
+   "user_name": "Maggie Hu",
+   "serial": "PF2HKQS5",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00090",
+   "user_name": "Wandy Shen",
+   "serial": "PF2J3T78",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00093",
+   "user_name": "May Hu",
+   "serial": "PF357N0J",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00095",
+   "user_name": "Rita Yue",
+   "serial": "PF3CQFFY",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00096",
+   "user_name": "Jo Feng",
+   "serial": "PF3C7YY2",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00097",
+   "user_name": "Roy Feng",
+   "serial": "PF357RM0",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00098",
+   "user_name": "",
+   "serial": "PF3C7Y3J",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00099",
+   "user_name": "",
+   "serial": "PF30BXG2",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00101",
+   "user_name": "Cj Zhang",
+   "serial": "PF3DWDW4",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00102",
+   "user_name": "Jade Zhu",
+   "serial": "PF3SAGYP",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00103",
+   "user_name": "Leon Yang",
+   "serial": "PF3SACD0",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00104",
+   "user_name": "Elma Ye",
+   "serial": "PF3SB4MK",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00105",
+   "user_name": "Linda Jin",
+   "serial": "PF3XHDPX",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00106",
+   "user_name": "Susie Xue",
+   "serial": "PB2FEVL",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00107",
+   "user_name": "Myrna Chen",
+   "serial": "PF01XLNC",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00108",
+   "user_name": "Clement Li",
+   "serial": "PF15TJWX",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00109",
+   "user_name": "Pengcheng Wang",
+   "serial": "PF2E4TQM",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00110",
+   "user_name": "Aeker Dong",
+   "serial": "PF40HNNL",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00111",
+   "user_name": "Lifei Zhu",
+   "serial": "PF3XEJYN",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00112",
+   "user_name": "Hansen Zhang",
+   "serial": "PF3SACEF",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00113",
+   "user_name": "Weiming Geng",
+   "serial": "PF01XLMS",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00114",
+   "user_name": "Zeno Gu",
+   "serial": "R90MSQBB",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00115",
+   "user_name": "Deva Shi",
+   "serial": "PF0LD7W2",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00116",
+   "user_name": "Wesley Wu",
+   "serial": "PF0LD7XJ",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00117",
+   "user_name": "Zoey Shi",
+   "serial": "PF0UEEVH",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00118",
+   "user_name": "Fang Zhang",
+   "serial": "PF11PKTH",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00119",
+   "user_name": "",
+   "serial": "PF11PRZ1",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00120",
+   "user_name": "",
+   "serial": "PF11QSGH",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00121",
+   "user_name": "",
+   "serial": "PF15TJYA",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00122",
+   "user_name": "Perry Wang",
+   "serial": "PF15TKBR",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00123",
+   "user_name": "Kyle Yue",
+   "serial": "PF1P27N3",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00124",
+   "user_name": "Joshua Wang",
+   "serial": "PF1RSHHJ",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00125",
+   "user_name": "Dio Yang",
+   "serial": "PF1RSHK6",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00126",
+   "user_name": "Ken Tao",
+   "serial": "PF1RSHEQ",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00127",
+   "user_name": "",
+   "serial": "PF1RSHEB",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00128",
+   "user_name": "Jing Wang",
+   "serial": "PF21BWJY",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00129",
+   "user_name": "Tianxiang Gu",
+   "serial": "PF1TKVKJ",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00130",
+   "user_name": "Atile Cong",
+   "serial": "PF1TKSE4",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00131",
+   "user_name": "Bryant Hu",
+   "serial": "PF2B3YTE",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00132",
+   "user_name": "Krystal Gong",
+   "serial": "PF2B3YXC",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00133",
+   "user_name": "Sweney Duan",
+   "serial": "PF2E4QTS",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00134",
+   "user_name": "Jack Gan",
+   "serial": "PF1BWDP2",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00135",
+   "user_name": "Fang Zhang",
+   "serial": "PF2HLF9K",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00136",
+   "user_name": "Eva Liang",
+   "serial": "PF2HKQRQ",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00137",
+   "user_name": "Yogi Zhao",
+   "serial": "PF3CQFEX",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00138",
+   "user_name": "Jackie Zhao",
+   "serial": "PF30WL8W",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00139",
+   "user_name": "Yancy Ma",
+   "serial": "PF30W1Y8",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00140",
+   "user_name": "Didion Li",
+   "serial": "PF3SB4QB",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00141",
+   "user_name": "Bill Wei",
+   "serial": "PF3SAA73",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00142",
+   "user_name": "Nancy Wu",
+   "serial": "PF3SAA4W",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00143",
+   "user_name": "Zhilong Du",
+   "serial": "PF2Z35QG",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00144",
+   "user_name": "Nina Han",
+   "serial": "PF3XHBZ3",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00145",
+   "user_name": "Jiuxin Liang",
+   "serial": "PF3XH9SP",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00146",
+   "user_name": "Vivian Deng",
+   "serial": "PF30AD84",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00147",
+   "user_name": "Max. Liu",
+   "serial": "R90MSQ8F",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00148",
+   "user_name": "June Fan",
+   "serial": "PF2515FF",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00149",
+   "user_name": "Edie Wang",
+   "serial": "PF3XHBX3",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00150",
+   "user_name": "Nonna Ma",
+   "serial": "PF40HSEY",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00151",
+   "user_name": "Judy Zhu",
+   "serial": "PF1RSHJS",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00152",
+   "user_name": "Evan Chen",
+   "serial": "PF1JD3EJ",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00153",
+   "user_name": "Cooper Zhou",
+   "serial": "PF1ND4F7",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00154",
+   "user_name": "Sophia Zhang",
+   "serial": "PF1RSHG8",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00155",
+   "user_name": "Jeefrey Li",
+   "serial": "PF3XHDSJ",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00156",
+   "user_name": "Yasar Liu",
+   "serial": "PF3XH9R3",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00157",
+   "user_name": "Ivy Zhao",
+   "serial": "PF3XHBVM",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00158",
+   "user_name": "Denis Sun",
+   "serial": "PF3XHDQJ",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00159",
+   "user_name": "Seven Fan",
+   "serial": "PF1JD1DH",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00160",
+   "user_name": "Owen Li",
+   "serial": "PF1BDNCV",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00161",
+   "user_name": "Jimmy Wang",
+   "serial": "PF3SA7V5",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00162",
+   "user_name": "Dairry Dai",
+   "serial": "PF1RSHEG",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00163",
+   "user_name": "Joe Wang",
+   "serial": "PF1TCR3F",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00164",
+   "user_name": "Qiqi Zhang",
+   "serial": "PF40HW2T",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00165",
+   "user_name": "Matt Ma",
+   "serial": "PF1TKVK2",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00166",
+   "user_name": "Mark Zhang",
+   "serial": "PF1RSHFN",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00167",
+   "user_name": "Chenglin Zhai",
+   "serial": "PF0MPZ2V",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00168",
+   "user_name": "Iris Chen",
+   "serial": "PF30BN1W",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00169",
+   "user_name": "Kevin Sun",
+   "serial": "R90YS80R",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00170",
+   "user_name": "Boris Song",
+   "serial": "PF43J781",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00171",
+   "user_name": "Frank Lou",
+   "serial": "PF2WPRLR",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00172",
+   "user_name": "Sophia Ma",
+   "serial": "PF0UEC5X",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00173",
+   "user_name": "Daniel Xu",
+   "serial": "PF3SB4PT",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00174",
+   "user_name": "Yue Chen",
+   "serial": "PW05DCG4",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00175",
+   "user_name": "Han Yang",
+   "serial": "PF40HNNX",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00176",
+   "user_name": "Tracy Guo",
+   "serial": "PF3SRN2A",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00177",
+   "user_name": "William Hung",
+   "serial": "PF13BSXD",
+   "location": "PTCN002",
+   "deployment_state": "Retired",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00178",
+   "user_name": "Tina Cheng",
+   "serial": "PF0PP9F7",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00179",
+   "user_name": "Helena Hua",
+   "serial": "R914X8KM",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00180",
+   "user_name": "Shily Tan",
+   "serial": "PF1BDNDA",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00181",
+   "user_name": "Yohanna Yuan",
+   "serial": "PF2G0ZN0",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00182",
+   "user_name": "Jilly Li",
+   "serial": "PF357GT3",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00183",
+   "user_name": "Linda Xin",
+   "serial": "PF3C7YYH",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00184",
+   "user_name": "Camilia Cai",
+   "serial": "PF3SAEPN",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00185",
+   "user_name": "Oliver Liu",
+   "serial": "PF30R1SS",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00186",
+   "user_name": "July Jin",
+   "serial": "PF30WSH9",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00187",
+   "user_name": "Grace Li",
+   "serial": "PF30R1TE",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00188",
+   "user_name": "Soso Zhang",
+   "serial": "PF3CQG75",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00189",
+   "user_name": "Sara Shen",
+   "serial": "PF3XEGR7",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00190",
+   "user_name": "Crystal Yang",
+   "serial": "PF3XH9QP",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00191",
+   "user_name": "Celeste Fan",
+   "serial": "PF1TKSEM",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00192",
+   "user_name": "Alisa Shen",
+   "serial": "PF2B3YX2",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00193",
+   "user_name": "Gina Yuan",
+   "serial": "PF2HLFAC",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00194",
+   "user_name": "June Chen",
+   "serial": "PF35QA1C",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00195",
+   "user_name": "Melody Wei",
+   "serial": "PF3574KT",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00196",
+   "user_name": "Cici Gu",
+   "serial": "PF30TFRP",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00197",
+   "user_name": "Zhaoqin Yu",
+   "serial": "PF36KBGA",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00198",
+   "user_name": "Lucy Huang",
+   "serial": "PF3XHBWC",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00199",
+   "user_name": "Candice Shen",
+   "serial": "PF3XHDPD",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00200",
+   "user_name": "Yui Fu",
+   "serial": "R90MSQB8",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00201",
+   "user_name": "Danny Dai",
+   "serial": "PF32CFKC",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00202",
+   "user_name": "Dio Zhang",
+   "serial": "PF1WPN32",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00203",
+   "user_name": "Menglu Tang",
+   "serial": "PF1BWDRF",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00204",
+   "user_name": "Jessica Xu",
+   "serial": "PF22YRHM",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00205",
+   "user_name": "Jenny Wu",
+   "serial": "PF2WPFJC",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00206",
+   "user_name": "Wujie Gu",
+   "serial": "PF3C7YXX",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00207",
+   "user_name": "Zhaoqin Yu",
+   "serial": "R914X8JE",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00208",
+   "user_name": "Lewis He",
+   "serial": "R914X8KJ",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00209",
+   "user_name": "Bonnie Xu",
+   "serial": "PF3XEGTA",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00210",
+   "user_name": "Mary Wang",
+   "serial": "PF3SA5NE",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00211",
+   "user_name": "Abby Du",
+   "serial": "PF3XHBTY",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00212",
+   "user_name": "Loki Miu",
+   "serial": "PF1PVRNT",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00213",
+   "user_name": "Grace Sun",
+   "serial": "PF1BDNAZ",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00214",
+   "user_name": "Celeste Fan",
+   "serial": "PF1P27MB",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00215",
+   "user_name": "Kei Shao",
+   "serial": "PF1D3TQ0",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00216",
+   "user_name": "Audrey Zheng",
+   "serial": "PF2WPPGL",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00217",
+   "user_name": "Jessie Wang",
+   "serial": "R90VF7R8",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00218",
+   "user_name": "Vivi Wu",
+   "serial": "PF30TR8T",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00219",
+   "user_name": "Nancy Xiao",
+   "serial": "PF3XEJXX",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00220",
+   "user_name": "Jennica Dong",
+   "serial": "PF3XH9NX",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00221",
+   "user_name": "Zacks Zhang",
+   "serial": "PF30AXNH",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00222",
+   "user_name": "Yuki Xie",
+   "serial": "LR0B2KVF",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00223",
+   "user_name": "Wendy Jiang",
+   "serial": "R90V52AJ",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00224",
+   "user_name": "Shirley Chen",
+   "serial": "PF2B3YT4",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00225",
+   "user_name": "Kelly Zhang",
+   "serial": "PF2B3YVG",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00226",
+   "user_name": "Dream Yuan",
+   "serial": "PF2B3YTS",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00227",
+   "user_name": "Susan Xun",
+   "serial": "PF2B3YW0",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00228",
+   "user_name": "Yuki Xie",
+   "serial": "PF2VF354",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00229",
+   "user_name": "Spencer Zhu",
+   "serial": "PF356X92",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00230",
+   "user_name": "Claudia Li",
+   "serial": "PF3574K1",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00231",
+   "user_name": "Alvin Huang",
+   "serial": "PF35D0HD",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00232",
+   "user_name": "Judy Chen",
+   "serial": "PF30C3N3",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00233",
+   "user_name": "Sybil Liu",
+   "serial": "PF1RSHE2",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00234",
+   "user_name": "Rachel Gao",
+   "serial": "PF1D3TPV",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00235",
+   "user_name": "Ada Zeng",
+   "serial": "PF1BWDQC",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00236",
+   "user_name": "Tina Li",
+   "serial": "PF23TXJV",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00237",
+   "user_name": "Zacks Zhang",
+   "serial": "PF2VF78H",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00238",
+   "user_name": "Joan Cheng",
+   "serial": "PF30RMDF",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00239",
+   "user_name": "Ashley Liu",
+   "serial": "PF3XHDR5",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00240",
+   "user_name": "Joey Sun",
+   "serial": "PF30TR8T",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00241",
+   "user_name": "Rose Feng",
+   "serial": "PF1KSYQR",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00242",
+   "user_name": "Tiya Tian",
+   "serial": "PF1TKVLL",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00243",
+   "user_name": "Yufei Zhang",
+   "serial": "PF30VW8Q",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00244",
+   "user_name": "Shintern Tax",
+   "serial": "PF357KDT",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00245",
+   "user_name": "Yapei Liu",
+   "serial": "PF30R4BG",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00246",
+   "user_name": "Chloe Li",
+   "serial": "PF0MPZ32",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 10"
+  },
+  {
+   "hostname": "PTCN002LAP00247",
+   "user_name": "Grace Gu",
+   "serial": "R90S8NKQ",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00248",
+   "user_name": "Jeff Wang",
+   "serial": "PF1GJ42C",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00249",
+   "user_name": "Ella Xiang",
+   "serial": "PF33B17L",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00250",
+   "user_name": "Sherrie Ching",
+   "serial": "R911MCBK",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00251",
+   "user_name": "Jill Li",
+   "serial": "PF3XLA0J",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00252",
+   "user_name": "Jing Huang",
+   "serial": "R90VF7RZ",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00254",
+   "user_name": "Elaine Liu",
+   "serial": "PF2J3T7P",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00255",
+   "user_name": "Kano Lou",
+   "serial": "R911MCBL",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00256",
+   "user_name": "Ashley Huang",
+   "serial": "PF1BWDQV",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00257",
+   "user_name": "Lois Mao",
+   "serial": "PF30SCXB",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00258",
+   "user_name": "Xinyi Zou",
+   "serial": "PF3XHDRS",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00260",
+   "user_name": "Siny Han",
+   "serial": "PF1ND4GK",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00261",
+   "user_name": "",
+   "serial": "PF35Q7VC",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00262",
+   "user_name": "Jim Li",
+   "serial": "PF1GT7VU",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00263",
+   "user_name": "Joanne Wang",
+   "serial": "PF30X3ZG",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00264",
+   "user_name": "Shirley Meng",
+   "serial": "PF37HF5X",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00265",
+   "user_name": "",
+   "serial": "PF1FUKCW",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00266",
+   "user_name": "Rookie Zheng",
+   "serial": "PF43J79H",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00267",
+   "user_name": "Lisa You",
+   "serial": "PF15TJZ5",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00268",
+   "user_name": "Joy Sun",
+   "serial": "PF43J74V",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00269",
+   "user_name": "Frank Wu",
+   "serial": "PF43J4YB",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00270",
+   "user_name": "Tim Zha",
+   "serial": "PF0QW29U",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00271",
+   "user_name": "Vivian Deng",
+   "serial": "PF43J4TN",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00272",
+   "user_name": "Alan Wang",
+   "serial": "PF30C6GM",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00273",
+   "user_name": "Alan Jing",
+   "serial": "PF3SAA3B",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00274",
+   "user_name": "Elaine Pi",
+   "serial": "PW07EPKP",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00275",
+   "user_name": "Henri Huang",
+   "serial": "PF40HNN4",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00277",
+   "user_name": "",
+   "serial": "R90YDR1V",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00278",
+   "user_name": "Laura Wang",
+   "serial": "PF2B3YWM",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00279",
+   "user_name": "Estella Pu",
+   "serial": "PF43J78V",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00280",
+   "user_name": "Jayden Liu",
+   "serial": "PF43J21E",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00281",
+   "user_name": "Bruce Liu",
+   "serial": "PF1TCR3Q",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00282",
+   "user_name": "Wenliang Ma",
+   "serial": "R90YDR21",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00283",
+   "user_name": "Debby Shao",
+   "serial": "R90YDR1W",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00284",
+   "user_name": "",
+   "serial": "R90YDR20",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00285",
+   "user_name": "Ron Chen",
+   "serial": "R90JVPKM",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00286",
+   "user_name": "",
+   "serial": "PF2VF361",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00287",
+   "user_name": "",
+   "serial": "R90V3SFY",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00288",
+   "user_name": "Godfrey Cao",
+   "serial": "PW05DCGC",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00289",
+   "user_name": "Hao Li",
+   "serial": "PF21Y51D",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00290",
+   "user_name": "Shirley Chen",
+   "serial": "R90V3SFV",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00291",
+   "user_name": "Chloe Liu",
+   "serial": "PF43J4W9",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00292",
+   "user_name": "Shirley Chen",
+   "serial": "PF357XX7",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00293",
+   "user_name": "Mercer Li",
+   "serial": "PF43J7AZ",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00294",
+   "user_name": "Chloe Li",
+   "serial": "PW05DCGH",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00295",
+   "user_name": "",
+   "serial": "PF1D3TPM",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00296",
+   "user_name": "",
+   "serial": "PW05DCG6",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00297",
+   "user_name": "Xiaodong Zhang",
+   "serial": "PF43J1WG",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00300",
+   "user_name": "Clement Li",
+   "serial": "PC25BTLY",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00301",
+   "user_name": "Ellen Feng",
+   "serial": "PW05DCGJ",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00302",
+   "user_name": "Chongfang Zhuang",
+   "serial": "PF3XCS4M",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00305",
+   "user_name": "Della Zhong",
+   "serial": "PW05DCGB",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00306",
+   "user_name": "Yating Shi",
+   "serial": "PW05DCGE",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00307",
+   "user_name": "",
+   "serial": "R90MSQBA",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00308",
+   "user_name": "Eva Sun",
+   "serial": "R914X8KF",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00309",
+   "user_name": "Norris Wu",
+   "serial": "PF31P96N",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00310",
+   "user_name": "Hongjie Zhang",
+   "serial": "PW06V6VR",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00311",
+   "user_name": "Vida Xin",
+   "serial": "PW08FB2K",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00312",
+   "user_name": "Muse Ma",
+   "serial": "PF4HVQJL",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00313",
+   "user_name": "Penny Pan",
+   "serial": "PW08FB2M",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00314",
+   "user_name": "Zhen Tang",
+   "serial": "PW06V6VS",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00315",
+   "user_name": "Andy Xie",
+   "serial": "PW06V6TG",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00316",
+   "user_name": "William Hung",
+   "serial": "PF4J51P1",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00317",
+   "user_name": "Jiajie Xu",
+   "serial": "PW06V6VN",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00318",
+   "user_name": "",
+   "serial": "PF4NAWTH",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00319",
+   "user_name": "Meiling Ruan",
+   "serial": "PW06V6VW",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00320",
+   "user_name": "Wendy Jiang",
+   "serial": "PF36K51A",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00321",
+   "user_name": "Yongheng Lang",
+   "serial": "PW06V6V0",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00322",
+   "user_name": "Jing Huang",
+   "serial": "PF41J89M",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00323",
+   "user_name": "Zoe Wang",
+   "serial": "PW0BG1Q7",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00324",
+   "user_name": "Yancy Ma",
+   "serial": "PW03N2M0",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00325",
+   "user_name": "Jim Long",
+   "serial": "PW08GLGB",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00326",
+   "user_name": "James Qian",
+   "serial": "PW03N2HK",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00327",
+   "user_name": "Lily Jiang",
+   "serial": "PW03N2NW",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00328",
+   "user_name": "Bubu Hu",
+   "serial": "PW03N2N1",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00329",
+   "user_name": "Amy Hao",
+   "serial": "PW03N2MW",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00330",
+   "user_name": "Jesse Huang",
+   "serial": "PW03N2FS",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00331",
+   "user_name": "Joe Yang",
+   "serial": "PW03N2G3",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00332",
+   "user_name": "Kevin Sun",
+   "serial": "PW03N2MR",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002LAP00333",
+   "user_name": "Xinyu Wang",
+   "serial": "PW03N2GZ",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00334",
+   "user_name": "Jinsong Xu",
+   "serial": "PW0AAHVX",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00335",
+   "user_name": "Shubo Wang",
+   "serial": "PW03N2P1",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00336",
+   "user_name": "",
+   "serial": "PW0CSFKP",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00337",
+   "user_name": "Tianxu Huang",
+   "serial": "PW0CSFKR",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00338",
+   "user_name": "Liz Wang",
+   "serial": "PF2B3YWC",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00339",
+   "user_name": "",
+   "serial": "PW03PK9R",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00340",
+   "user_name": "Moon Zhang",
+   "serial": "PW03PK8K",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00341",
+   "user_name": "",
+   "serial": "PW03N2G1",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00342",
+   "user_name": "",
+   "serial": "PW03PK9A",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00343",
+   "user_name": "",
+   "serial": "PW03N2N9",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00344",
+   "user_name": "",
+   "serial": "PW03N2G9",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00345",
+   "user_name": "",
+   "serial": "PW03PKA2",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00346",
+   "user_name": "",
+   "serial": "PW03N2MR",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00347",
+   "user_name": "",
+   "serial": "PW03N2L8",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00349",
+   "user_name": "",
+   "serial": "PW03N2K4",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00350",
+   "user_name": "",
+   "serial": "PW0D15GB",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00351",
+   "user_name": "",
+   "serial": "PW0D15FE",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00352",
+   "user_name": "",
+   "serial": "PW0D15H3",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00353",
+   "user_name": "",
+   "serial": "PW0D15FD",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00354",
+   "user_name": "",
+   "serial": "PW0D15B2",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00355",
+   "user_name": "",
+   "serial": "PF5E21SG",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00356",
+   "user_name": "",
+   "serial": "PW0EM2ST",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00357",
+   "user_name": "",
+   "serial": "PW0EM2SQ",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00358",
+   "user_name": "",
+   "serial": "PW03N2L7",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00359",
+   "user_name": "",
+   "serial": "PW03N2LD",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00360",
+   "user_name": "",
+   "serial": "PW03N2KP",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00361",
+   "user_name": "",
+   "serial": "PW0ELVHK",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00362",
+   "user_name": "",
+   "serial": "PW03N2LK",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00363",
+   "user_name": "",
+   "serial": "PW0FV45F",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00364",
+   "user_name": "",
+   "serial": "PW0FV472",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00365",
+   "user_name": "",
+   "serial": "PF1AHJ7W",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00366",
+   "user_name": "",
+   "serial": "PW0D15F8",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00367",
+   "user_name": "",
+   "serial": "PW0D15G7",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00368",
+   "user_name": "",
+   "serial": "PW0D15GM",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00370",
+   "user_name": "",
+   "serial": "PW0EM2SE",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00371",
+   "user_name": "",
+   "serial": "PW0D15EF",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00372",
+   "user_name": "",
+   "serial": "PF463SVH",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00373",
+   "user_name": "",
+   "serial": "PW0HTQ2V",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00374",
+   "user_name": "",
+   "serial": "PW0LW7GK",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00375",
+   "user_name": "",
+   "serial": "PW0LW7HC",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00376",
+   "user_name": "",
+   "serial": "PW0LW7HQ",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00377",
+   "user_name": "",
+   "serial": "PW0MFBB3",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00378",
+   "user_name": "",
+   "serial": "PW0MFBD5",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00379",
+   "user_name": "",
+   "serial": "PW0D15CH",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00380",
+   "user_name": "",
+   "serial": "PW0D15G1",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00381",
+   "user_name": "",
+   "serial": "PW0MFBCZ",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00382",
+   "user_name": "",
+   "serial": "PW0MFBCJ",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00383",
+   "user_name": "",
+   "serial": "PF2Y91E0",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00384",
+   "user_name": "",
+   "serial": "PW0MFBCG",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00385",
+   "user_name": "",
+   "serial": "PW0MFBCB",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00386",
+   "user_name": "",
+   "serial": "R90V53GP",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00387",
+   "user_name": "",
+   "serial": "PF3DWDW1",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00388",
+   "user_name": "",
+   "serial": "PW0MFBB8",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00389",
+   "user_name": "",
+   "serial": "PW0MFBCQ",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00390",
+   "user_name": "",
+   "serial": "PW0NCATZ",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00391",
+   "user_name": "",
+   "serial": "PW0NCAVC",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00392",
+   "user_name": "",
+   "serial": "PW0JRY77",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00393",
+   "user_name": "",
+   "serial": "PF63RFJN",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00395",
+   "user_name": "",
+   "serial": "R90V53GP",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00396",
+   "user_name": "",
+   "serial": "PW0MFBCW",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00397",
+   "user_name": "",
+   "serial": "PW0MFBCR",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00398",
+   "user_name": "",
+   "serial": "PW0MFBBV",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00399",
+   "user_name": "",
+   "serial": "PW0MFBD4",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00400",
+   "user_name": "",
+   "serial": "PW0MFBCV",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP00401",
+   "user_name": "",
+   "serial": "PW0MFBC9",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002LAP20000",
+   "user_name": "",
+   "serial": "PF1RSHDS",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00001",
+   "user_name": "Aurora Jiang",
+   "serial": "EA08499580",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00002",
+   "user_name": "Blue Hong",
+   "serial": "EA08638031",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00003",
+   "user_name": "Chuanling Liu",
+   "serial": "S4X78761",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00004",
+   "user_name": "Winnie Dong",
+   "serial": "M705HX3S",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00005",
+   "user_name": "Tracy Zhang",
+   "serial": "M705HYRH",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00006",
+   "user_name": "Luna Liu",
+   "serial": "M705HX3R",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00007",
+   "user_name": "",
+   "serial": "M708K4LD",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00008",
+   "user_name": "Chloe Zhu",
+   "serial": "M709XXV4",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00009",
+   "user_name": "Apple Chen",
+   "serial": "M70A7872",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00010",
+   "user_name": "Ray Li",
+   "serial": "M70ABV3N",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00011",
+   "user_name": "Alyssa Sha",
+   "serial": "M70ABV3T",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00012",
+   "user_name": "Alyssa Sha",
+   "serial": "M70BVKV9",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00013",
+   "user_name": "Mike Li",
+   "serial": "M70CG4R9",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00014",
+   "user_name": "Anne Wu",
+   "serial": "M70CRLM8",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00015",
+   "user_name": "Hellen Lu",
+   "serial": "M70EAS62",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00016",
+   "user_name": "Molly Qi",
+   "serial": "M70EAS64",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00017",
+   "user_name": "Daisy Zuo",
+   "serial": "M70EAS5Z",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00018",
+   "user_name": "Shenrong Wu",
+   "serial": "M70EV5QJ",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00019",
+   "user_name": "Zoe Zhou",
+   "serial": "M70FDPN0",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00020",
+   "user_name": "Anna Qi",
+   "serial": "M70G0695",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00021",
+   "user_name": "Lily Shen",
+   "serial": "M70FYBVQ",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00022",
+   "user_name": "Tracy Chu",
+   "serial": "M70FYBVT",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00023",
+   "user_name": "Nana Zhou",
+   "serial": "M70FYBVY",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00024",
+   "user_name": "Linda Wang",
+   "serial": "M70KZ8T6",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00025",
+   "user_name": "Scout Zhang",
+   "serial": "M70NN2W2",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002PCC00026",
+   "user_name": "Allen Ge",
+   "serial": "EA08499573",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00027",
+   "user_name": "Ruby Li",
+   "serial": "M7090VHW",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00028",
+   "user_name": "Lucy Shen",
+   "serial": "SA19039929",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00029",
+   "user_name": "",
+   "serial": "EA08499576",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00030",
+   "user_name": "",
+   "serial": "EA08646480",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00031",
+   "user_name": "Amy Lian",
+   "serial": "M70D96NJ",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00032",
+   "user_name": "Allen Ge",
+   "serial": "M70FAX77",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00033",
+   "user_name": "Sylvia Niu",
+   "serial": "M70J658M",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00035",
+   "user_name": "Sophie Fang",
+   "serial": "M70FAX7B",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00036",
+   "user_name": "Baixing Xu",
+   "serial": "EA08522927",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00037",
+   "user_name": "Chenji Zhang",
+   "serial": "PC0MRAGR",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002PCC00038",
+   "user_name": "Shirley Xue",
+   "serial": "PC0MRAGY",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00039",
+   "user_name": "Evette Yu",
+   "serial": "PC0MR4J6",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00040",
+   "user_name": "Weiming Geng",
+   "serial": "PC0MR4J5",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00041",
+   "user_name": "Penny Pan",
+   "serial": "M705HYRF",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00042",
+   "user_name": "Joshua Wang",
+   "serial": "M7068SN7",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002PCC00043",
+   "user_name": "Alex Wong",
+   "serial": "M7075BGN",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002PCC00044",
+   "user_name": "Kalsi Chen",
+   "serial": "M7075BGM",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00045",
+   "user_name": "Wesley Wu",
+   "serial": "M707PB0T",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002PCC00046",
+   "user_name": "Moon Zhang",
+   "serial": "M7075GUV",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00047",
+   "user_name": "Baixing Xu",
+   "serial": "M708K4LB",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00048",
+   "user_name": "Ann Jiang",
+   "serial": "M708K4LA",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00049",
+   "user_name": "Baixing Xu",
+   "serial": "M708K4LC",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00050",
+   "user_name": "Jion Shen",
+   "serial": "M70ABV3R",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00051",
+   "user_name": "",
+   "serial": "M70ABV3S",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00052",
+   "user_name": "Jiuxin Liang",
+   "serial": "M70BVKV7",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00053",
+   "user_name": "Ron Chen",
+   "serial": "M70BVKV8",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00054",
+   "user_name": "Jiuxin Liang",
+   "serial": "M70BVKVB",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00055",
+   "user_name": "Zero Tang",
+   "serial": "M70CG4RD",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00056",
+   "user_name": "Lisa Huan",
+   "serial": "M70CG4RC",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002PCC00057",
+   "user_name": "Whaley Lu",
+   "serial": "M70EM92Y",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002PCC00058",
+   "user_name": "Leon Gu",
+   "serial": "M70EV5QF",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00059",
+   "user_name": "Fang Zhang",
+   "serial": "M70GVMZS",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002PCC00060",
+   "user_name": "Lucas Liu",
+   "serial": "M70FY7SG",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002PCC00061",
+   "user_name": "Crystal Liu",
+   "serial": "M70KXQMW",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002PCC00062",
+   "user_name": "Yuki Liang",
+   "serial": "M70KZ8T8",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002PCC00063",
+   "user_name": "Cicely Li",
+   "serial": "M70KPCXE",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002PCC00064",
+   "user_name": "Jiuxin Liang",
+   "serial": "M70M5QCC",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002PCC00065",
+   "user_name": "Zoey Shi",
+   "serial": "M70PAPVQ",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002PCC00066",
+   "user_name": "",
+   "serial": "M70PAPVV",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00067",
+   "user_name": "Mac Wu",
+   "serial": "M70HXM1F",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002PCC00068",
+   "user_name": "Jianming Lv",
+   "serial": "M70PJJC5",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002PCC00069",
+   "user_name": "",
+   "serial": "M70NN2VX",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00070",
+   "user_name": "Patsy Pei",
+   "serial": "M70NN2W7",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00071",
+   "user_name": "",
+   "serial": "PC0MRAH0",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00072",
+   "user_name": "Uki Yu",
+   "serial": "M70J658Q",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00073",
+   "user_name": "",
+   "serial": "EA08522931",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00074",
+   "user_name": "",
+   "serial": "M70CG4RB",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00075",
+   "user_name": "Yuki Yuan",
+   "serial": "M70NN2VR",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00076",
+   "user_name": "Chuanling Liu",
+   "serial": "PC0LNN7T",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00080",
+   "user_name": "",
+   "serial": "LCMSCG00M050CGB",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00081",
+   "user_name": "Ron Chen",
+   "serial": "M70ABV3P",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00082",
+   "user_name": "",
+   "serial": "PC0MR4J6",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00083",
+   "user_name": "",
+   "serial": "GM189GBQ",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002PCC00084",
+   "user_name": "",
+   "serial": "GM189GAC",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002PCC00085",
+   "user_name": "",
+   "serial": "GM189GAE",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00086",
+   "user_name": "",
+   "serial": "GM189GAX",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002PCC00087",
+   "user_name": "",
+   "serial": "GM189GAM",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002PCC00088",
+   "user_name": "",
+   "serial": "GM189GAP",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002PCC00089",
+   "user_name": "",
+   "serial": "M70GVMZM",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002PCC00900",
+   "user_name": "",
+   "serial": "M705GP36",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCC00999",
+   "user_name": "Jayden Liu",
+   "serial": "G6PA23500BAS",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCV00001",
+   "user_name": "",
+   "serial": "VMware-56 4d 46 b9 2b ba 44 f5-e3 36 18 ab 35 62 97 33",
+   "location": "PTCN002",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN002PCV00003",
+   "user_name": "",
+   "serial": "VMware-56 4d 3b 6e f6 55 eb 3f-54 b3 10 74 d7 bc 08 eb",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCV00004",
+   "user_name": "",
+   "serial": "VMware-56 4d c0 90 c0 97 cd 39-1d 2e c4 ca 13 d1 5b ff",
+   "location": "PTCN002",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN002PCV00011",
+   "user_name": "Debby Shao",
+   "serial": "VMware-56 4d 86 26 3c 44 71 ee-40 82 a7 bd 80 33 d0 bc",
+   "location": "PTCN002",
+   "deployment_state": "Retired",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP00001",
+   "user_name": "",
+   "serial": "PF11PKT3",
+   "location": "PTCN005",
+   "deployment_state": "Retired",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP00002",
+   "user_name": "Winnow Chen",
+   "serial": "PF309Y75",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00003",
+   "user_name": "Kelvin Chen",
+   "serial": "PF0PP9GF",
+   "location": "PTCN005",
+   "deployment_state": "Retired",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP00004",
+   "user_name": "Kelvin Chen",
+   "serial": "PF11PPP5",
+   "location": "PTCN005",
+   "deployment_state": "Retired",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP00005",
+   "user_name": "Parker Zou",
+   "serial": "PF11PPNP",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00006",
+   "user_name": "",
+   "serial": "PF189DCR",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00007",
+   "user_name": "Sky Tan",
+   "serial": "PF17LX2F",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00008",
+   "user_name": "Liz Peng",
+   "serial": "PF15TJWE",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00009",
+   "user_name": "Lynn Su",
+   "serial": "PF15TL0U",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00010",
+   "user_name": "Kefir Kang",
+   "serial": "PF1DQSD6",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00011",
+   "user_name": "Ash liu",
+   "serial": "PF18SNNL",
+   "location": "PTCN005",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP00013",
+   "user_name": "Aaron Fang",
+   "serial": "PF1KKL2A",
+   "location": "PTCN005",
+   "deployment_state": "Retired",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP00015",
+   "user_name": "",
+   "serial": "PTCN005LAP00015",
+   "location": "PTCN005",
+   "deployment_state": "Retired",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP00018",
+   "user_name": "Kelvin Chen",
+   "serial": "5CD7494DF5",
+   "location": "PTCN005",
+   "deployment_state": "Retired",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP00019",
+   "user_name": "",
+   "serial": "",
+   "location": "PTCN005",
+   "deployment_state": "Retired",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP00020",
+   "user_name": "",
+   "serial": "",
+   "location": "PTCN005",
+   "deployment_state": "Retired",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP00021",
+   "user_name": "William Wong",
+   "serial": "R90TETVR",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00022",
+   "user_name": "Amy Yang",
+   "serial": "PF1D16LG",
+   "location": "PTCN005",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP00023",
+   "user_name": "Duke Wu",
+   "serial": "R90WGGB7",
+   "location": "PTCN005",
+   "deployment_state": "Retired",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP00024",
+   "user_name": "Tom Tian",
+   "serial": "R90WGGAZ",
+   "location": "PTCN005",
+   "deployment_state": "Retired",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00025",
+   "user_name": "Jane Jian",
+   "serial": "R90WGGB6",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00026",
+   "user_name": "Kelvin Chen",
+   "serial": "R90WGGB7",
+   "location": "PTCN005",
+   "deployment_state": "Retired",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP00027",
+   "user_name": "Ivan Lei",
+   "serial": "PF1PK9GM",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00028",
+   "user_name": "Joinwit Feng",
+   "serial": "R90XRVWE",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00029",
+   "user_name": "Ella Chen",
+   "serial": "R90XRVW9",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00030",
+   "user_name": "Betty Chu",
+   "serial": "R90XRVWG",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00031",
+   "user_name": "Abraham You",
+   "serial": "R90XRVWD",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00032",
+   "user_name": "Jojo Dai",
+   "serial": "R90XRVWC",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00033",
+   "user_name": "Kevin Wu",
+   "serial": "R90YKZCY",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00034",
+   "user_name": "Eva Zheng",
+   "serial": "PF2HLFAX",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00035",
+   "user_name": "",
+   "serial": "PF2HLDWV",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00036",
+   "user_name": "Danny Wang",
+   "serial": "PF2HKQSM",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00037",
+   "user_name": "Aaron Fang",
+   "serial": "R90Z736F",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00038",
+   "user_name": "Jackson Yang",
+   "serial": "R90Z732T",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00039",
+   "user_name": "Peter Chen",
+   "serial": "PF2RCNAW",
+   "location": "PTCN005",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00040",
+   "user_name": "Lala Zhu",
+   "serial": "PF30BC87",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00041",
+   "user_name": "Jacky Qiu",
+   "serial": "PF35QA0G",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00042",
+   "user_name": "Tracy Wang",
+   "serial": "PF35QC96",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00043",
+   "user_name": "Emily Kang",
+   "serial": "PF30BMZS",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00045",
+   "user_name": "Tony Wang",
+   "serial": "PF11PKSR",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00046",
+   "user_name": "Grace Xi",
+   "serial": "PF43J22Z",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00047",
+   "user_name": "Ella Chen",
+   "serial": "PF41SHF9",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00048",
+   "user_name": "Ethan Wang",
+   "serial": "PF41W4J7",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00049",
+   "user_name": "Denise Huang",
+   "serial": "PF41ZD2A",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00050",
+   "user_name": "Jane Jian",
+   "serial": "PW05DCGG",
+   "location": "PTCN005",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00051",
+   "user_name": "Andy Fang",
+   "serial": "PW05W1JK",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00052",
+   "user_name": "Rosa Luo",
+   "serial": "PW05DCGK",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00053",
+   "user_name": "Anne Dong",
+   "serial": "PW03MMNF",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00054",
+   "user_name": "Iris Zhou",
+   "serial": "PW08CF2T",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00055",
+   "user_name": "Nico Yuan",
+   "serial": "PW08CF2S",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00056",
+   "user_name": "Whitney Li",
+   "serial": "PW08CF2V",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00057",
+   "user_name": "Willa Lan",
+   "serial": "PW03MMNN",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00058",
+   "user_name": "Jenny Ni",
+   "serial": "PW03MMNB",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00059",
+   "user_name": "Junwei Wang",
+   "serial": "PW03MMPJ",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00060",
+   "user_name": "Chard Li",
+   "serial": "PW03MMPL",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00061",
+   "user_name": "Rayna Chen",
+   "serial": "PW03N2FQ",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00062",
+   "user_name": "Albert Xu",
+   "serial": "PW03N2J6",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00063",
+   "user_name": "",
+   "serial": "PW03N2HM",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00064",
+   "user_name": "",
+   "serial": "PW03N2H5",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00065",
+   "user_name": "",
+   "serial": "PW03N2GQ",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00066",
+   "user_name": "",
+   "serial": "PW0CSFLA",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00067",
+   "user_name": "",
+   "serial": "PW0CSFKX",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00068",
+   "user_name": "",
+   "serial": "PW0CSFL3",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00069",
+   "user_name": "",
+   "serial": "PW0CSFLM",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00070",
+   "user_name": "",
+   "serial": "PW0CSFLK",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00071",
+   "user_name": "",
+   "serial": "PW0BJGYG",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00072",
+   "user_name": "",
+   "serial": "PW0E8KP2",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00073",
+   "user_name": "",
+   "serial": "PW0E8KLC",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00074",
+   "user_name": "",
+   "serial": "PW0E8KNG",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00075",
+   "user_name": "",
+   "serial": "PW0E8KMY",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00077",
+   "user_name": "",
+   "serial": "PW0JSJ8M",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00078",
+   "user_name": "",
+   "serial": "PW0JSJ82",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00079",
+   "user_name": "",
+   "serial": "PW0JSJ88",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00080",
+   "user_name": "",
+   "serial": "PW0JSJ8J",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00081",
+   "user_name": "",
+   "serial": "PW0JSJ9E",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00082",
+   "user_name": "",
+   "serial": "PW0JSJ96",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00083",
+   "user_name": "",
+   "serial": "PW0HGV1M",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00084",
+   "user_name": "",
+   "serial": "PW03PK94",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00085",
+   "user_name": "",
+   "serial": "PF5L0ZVR",
+   "location": "PTCN005",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00086",
+   "user_name": "",
+   "serial": "PW0JWTH2",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00087",
+   "user_name": "",
+   "serial": "PW0MFBCT",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00088",
+   "user_name": "",
+   "serial": "PW0MFBCN",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00089",
+   "user_name": "",
+   "serial": "PW0MFBC4",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00090",
+   "user_name": "",
+   "serial": "PW0MFBC1",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00091",
+   "user_name": "",
+   "serial": "PW0MFBCK",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00092",
+   "user_name": "",
+   "serial": "PW0MFBC7",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00093",
+   "user_name": "",
+   "serial": "PW0MVHE8",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00094",
+   "user_name": "",
+   "serial": "PW0MVHMR",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00095",
+   "user_name": "",
+   "serial": "PW0MVHQN",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00096",
+   "user_name": "",
+   "serial": "PW0MVHPF",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00200",
+   "user_name": "Nicola Li",
+   "serial": "5CD62873WX",
+   "location": "PTCN005",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP00201",
+   "user_name": "Cynthia Cheng",
+   "serial": "R90RP4J9",
+   "location": "PTCN005",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP00202",
+   "user_name": "Susan Li",
+   "serial": "PF0CNLGU",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00203",
+   "user_name": "Kelvin Chen",
+   "serial": "PC0FRUBB",
+   "location": "PTCN005",
+   "deployment_state": "Retired",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP00220",
+   "user_name": "",
+   "serial": "R90XRVW7",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00301",
+   "user_name": "Kris Zheng",
+   "serial": "PF367JSA",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00302",
+   "user_name": "Nathan Wu",
+   "serial": "PF35D45Y",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00303",
+   "user_name": "Alex Li",
+   "serial": "PF367J1D",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00305",
+   "user_name": "Vincent Lee",
+   "serial": "PF35D0F3",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00306",
+   "user_name": "Carry Wang",
+   "serial": "PF34JE12",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00308",
+   "user_name": "Caden Lu",
+   "serial": "PF0HQXG7",
+   "location": "PTCN005",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP00309",
+   "user_name": "Justin Huang",
+   "serial": "LR06S9JK",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00310",
+   "user_name": "Kelvin Chen",
+   "serial": "PC0DVZ01",
+   "location": "PTCN005",
+   "deployment_state": "Retired",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP00310-1",
+   "user_name": "Willa Lan",
+   "serial": "PC0DVZ01",
+   "location": "PTCN005",
+   "deployment_state": "Retired",
+   "considered_active": "0",
+   "pc_type": "PC",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP00312",
+   "user_name": "Filat Zheng",
+   "serial": "PF0N6HG2",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00706",
+   "user_name": "Connie Zhang",
+   "serial": "PF2VF0XV",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP00802",
+   "user_name": "Kelvin Chen",
+   "serial": "PF1P27MT",
+   "location": "PTCN005",
+   "deployment_state": "Retired",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP00803",
+   "user_name": "Kelvin Chen",
+   "serial": "PF2E4TQ4",
+   "location": "PTCN005",
+   "deployment_state": "Retired",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP00997",
+   "user_name": "Lexi Liu",
+   "serial": "PF3Z7907",
+   "location": "PTCN005",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP70001",
+   "user_name": "Ewan Zhang",
+   "serial": "PF18SNNP",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP70002",
+   "user_name": "Julia Jiang",
+   "serial": "PF11KWG1",
+   "location": "PTCN005",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP70003",
+   "user_name": "Amanda Liang",
+   "serial": "PF1KKJ1Y",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP70005",
+   "user_name": "Maggie Yu",
+   "serial": "PF1KH5S6",
+   "location": "PTCN005",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP70007",
+   "user_name": "Jessie Luo",
+   "serial": "PF43FNEY",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP70008",
+   "user_name": "Judy Zhong",
+   "serial": "PF1WJWBW",
+   "location": "PTCN005",
+   "deployment_state": "Retired",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP70009",
+   "user_name": "Elma Pang",
+   "serial": "PF3R8AJE",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP70010",
+   "user_name": "Rachid Doublali",
+   "serial": "PC27HK89",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP70011",
+   "user_name": "Yanci Wen",
+   "serial": "PW06V6VX",
+   "location": "PTCN005",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005LAP70012",
+   "user_name": "",
+   "serial": "PF4HTE8M",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP70013",
+   "user_name": "",
+   "serial": "PF4HTSMH",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005LAP70014",
+   "user_name": "",
+   "serial": "PF5BLHM6",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCC00001",
+   "user_name": "Irene Luo",
+   "serial": "M7090VJ4",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCC00002",
+   "user_name": "Michael Mo",
+   "serial": "M708MF1X",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCC00003",
+   "user_name": "Mia Sun",
+   "serial": "M709Z8XZ",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCC00004",
+   "user_name": "Zero Li",
+   "serial": "M709Z8XY",
+   "location": "PTCN005",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005PCC00005",
+   "user_name": "Evan Wu",
+   "serial": "M709Z8XW",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCC00006",
+   "user_name": "Elaine Yang",
+   "serial": "M709Z8Y2",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCC00007",
+   "user_name": "Elliot Weng",
+   "serial": "M70AJ9LS",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCC00008",
+   "user_name": "Parker Zou",
+   "serial": "M70AJ9LR",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCC00009",
+   "user_name": "Aemon Huang",
+   "serial": "M70AJ9LP",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCC00010",
+   "user_name": "Kelvin Chen",
+   "serial": "M70FYBVR",
+   "location": "PTCN005",
+   "deployment_state": "Retired",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCC00011",
+   "user_name": "Lydia Ma",
+   "serial": "M70G0694",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCC00012",
+   "user_name": "Hayden Chen",
+   "serial": "M70JBM3W",
+   "location": "PTCN005",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005PCC00013",
+   "user_name": "John Wen",
+   "serial": "M70JBM3X",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCC00015",
+   "user_name": "Loong Huang",
+   "serial": "M70K6VGL",
+   "location": "PTCN005",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005PCC00016",
+   "user_name": "Layva Yu",
+   "serial": "M70K6VGH",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCC00017",
+   "user_name": "",
+   "serial": "YLX5H7JG",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCC00018",
+   "user_name": "",
+   "serial": "YLX5H7P4",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCC00019",
+   "user_name": "",
+   "serial": "1S13H1000FCNOA001A64",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCC00020",
+   "user_name": "",
+   "serial": "1S13H1000FCNOA00199M",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCC00021",
+   "user_name": "",
+   "serial": "1S13H1000FCNOA0018RC",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCC00022",
+   "user_name": "",
+   "serial": "1S13H1000FCNOA001A58",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCC00023",
+   "user_name": "",
+   "serial": "1S13H1000FCNOA001A62",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCC00024",
+   "user_name": "",
+   "serial": "1S13H1000FCNOA001A06",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCC00025",
+   "user_name": "",
+   "serial": "1S13H1000FCNOA001A5P",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCC00035",
+   "user_name": "Bruce Zheng",
+   "serial": "PF2HLDWV",
+   "location": "PTCN005",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005PCC00301",
+   "user_name": "Dolly Wang",
+   "serial": "M70KZ8TM",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCC00302",
+   "user_name": "Hugo Du",
+   "serial": "27B4QD3",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCC00303",
+   "user_name": "Evan Wu",
+   "serial": "M707QSQ1",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCC00304",
+   "user_name": "Parker Zou",
+   "serial": "M707WNWB",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCV00001",
+   "user_name": "Kelvin Chen",
+   "serial": "VMware-56 4d 0b 2b 52 4c f1 3f-5f 5a 5e 1f eb 6c 62 4a",
+   "location": "PTCN005",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN005PCV00002",
+   "user_name": "Kelvin Chen",
+   "serial": "VMware-56 4d d3 18 9b e9 16 6a-f4 56 75 e5 57 e9 cd bb",
+   "location": "PTCN005",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN005PCV00003",
+   "user_name": "Kelvin Chen",
+   "serial": "VMware-56 4d 18 56 14 86 43 6f-d7 25 40 70 85 b5 a6 ed",
+   "location": "PTCN005",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN008LAP00006",
+   "user_name": "Penny Pan",
+   "serial": "PW08FB2M",
+   "location": "PTCN008",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN015LAP00034",
+   "user_name": "Patrick Pang",
+   "serial": "PC0TJ7QZ",
+   "location": "PTCN002",
+   "deployment_state": "Retired",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN015LAP00046",
+   "user_name": "Anthony Wong",
+   "serial": "PF3B6Q33",
+   "location": "PTCN002",
+   "deployment_state": "Retired",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN015LAP00058",
+   "user_name": "Raymond Chu",
+   "serial": "PW031MGF",
+   "location": "PTCN002",
+   "deployment_state": "Retired",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN016PCC00014",
+   "user_name": "Vincent Li",
+   "serial": "YLX2H3NP",
+   "location": "PTCN016",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN016PCC00101",
+   "user_name": "Peter Zhang",
+   "serial": "M70RQY1R",
+   "location": "PTCN016",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00001",
+   "user_name": "Vick Wang",
+   "serial": "7ZX7R93",
+   "location": "PTCN019",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN019LAP00002",
+   "user_name": "Jack Fan",
+   "serial": "26W2KT2",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00003",
+   "user_name": "Kain Xu",
+   "serial": "24Z4KR3",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00004",
+   "user_name": "Zhihui Liu",
+   "serial": "R910K58Y",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00006",
+   "user_name": "Sukey Wu",
+   "serial": "8QBX9G3",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00007",
+   "user_name": "Apple Li",
+   "serial": "CQBX9G3",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00008",
+   "user_name": "Yolanda Zhang",
+   "serial": "D0Y7R93",
+   "location": "PTCN019",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN019LAP00010",
+   "user_name": "Michael Li",
+   "serial": "34Z5HG3",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00011",
+   "user_name": "Peter Zang",
+   "serial": "34Z5HG3",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00012",
+   "user_name": "Young Qu",
+   "serial": "CD75NL3",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00014",
+   "user_name": "Elena Zhao",
+   "serial": "1JP1S93",
+   "location": "PTCN019",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN019LAP00015",
+   "user_name": "Mandy Yu",
+   "serial": "DS9ZDX3",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00016",
+   "user_name": "Alice Liu",
+   "serial": "4Q4JJX3",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00017",
+   "user_name": "Jam Li",
+   "serial": "515JJX3",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00018",
+   "user_name": "Panyi Huang",
+   "serial": "2913LG3",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00019",
+   "user_name": "Echo Wang",
+   "serial": "8217WL3",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00020",
+   "user_name": "",
+   "serial": "9W6TMV2",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00021",
+   "user_name": "",
+   "serial": "76MG6S2",
+   "location": "PTCN019",
+   "deployment_state": "Retired",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00023",
+   "user_name": "Lucy Xu",
+   "serial": "FM3FXL3",
+   "location": "PTCN019",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00024",
+   "user_name": "Richard Zhu",
+   "serial": "GHJ74M3",
+   "location": "PTCN019",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN019LAP00026",
+   "user_name": "Michelle Qu",
+   "serial": "4W6ZDX3",
+   "location": "PTCN019",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN019LAP00027",
+   "user_name": "Lucky Wei",
+   "serial": "PF447F2L",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00028",
+   "user_name": "",
+   "serial": "8LM0FL3",
+   "location": "PTCN019",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN019LAP00030",
+   "user_name": "Kristin Lin",
+   "serial": "PW08EZZ0",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00031",
+   "user_name": "Xiaolan Feng",
+   "serial": "PW08F2JP",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00032",
+   "user_name": "Bella Xie",
+   "serial": "698NTL3",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00033",
+   "user_name": "",
+   "serial": "PW0CSF4F",
+   "location": "PTCN019",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN019LAP00034",
+   "user_name": "",
+   "serial": "PW0CSF3K",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00035",
+   "user_name": "",
+   "serial": "PW0CSF40",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00036",
+   "user_name": "",
+   "serial": "PW0GGS8R",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00037",
+   "user_name": "",
+   "serial": "PW0CSF4M",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00039",
+   "user_name": "",
+   "serial": "GM0NPWCL",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00040",
+   "user_name": "",
+   "serial": "YX06STQA",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00041",
+   "user_name": "",
+   "serial": "PW0GGS8Y",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00042",
+   "user_name": "",
+   "serial": "PW0GR9VS",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00043",
+   "user_name": "",
+   "serial": "PW0H22CX",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00045",
+   "user_name": "",
+   "serial": "PW0HARH0",
+   "location": "PTCN019",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00046",
+   "user_name": "",
+   "serial": "3HWJ494",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00047",
+   "user_name": "",
+   "serial": "424128Z0D7BE020109C",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00048",
+   "user_name": "",
+   "serial": "424128Z0D7QN010124C",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00049",
+   "user_name": "",
+   "serial": "Not available",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00050",
+   "user_name": "",
+   "serial": "424128Z0D7QN010068C",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00051",
+   "user_name": "",
+   "serial": "424128Z0D7BE020191C",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP00052",
+   "user_name": "",
+   "serial": "",
+   "location": "PTCN019",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN019LAP00053",
+   "user_name": "",
+   "serial": "",
+   "location": "PTCN019",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN019LAP00088",
+   "user_name": "Leo Liu",
+   "serial": "7176P93",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Laptop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019LAP0020",
+   "user_name": "Tom Shen",
+   "serial": "9W6TMV2",
+   "location": "PTCN019",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Laptop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN019PCC00001",
+   "user_name": "Fancily Fan",
+   "serial": "DRLVM63",
+   "location": "PTCN019",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN019PCC00003",
+   "user_name": "Erek Zhong",
+   "serial": "1214QJ3",
+   "location": "PTCN019",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN019PCC00004",
+   "user_name": "Xiaodi Yin",
+   "serial": "HFGSMK3",
+   "location": "PTCN019",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN019PCC00006",
+   "user_name": "Yuhong Lu",
+   "serial": "64VKJF3",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019PCC00007",
+   "user_name": "Yolanda Zhang",
+   "serial": "8H5M0D3",
+   "location": "PTCN019",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN019PCC00008",
+   "user_name": "Mona Liu",
+   "serial": "5X21CF3",
+   "location": "PTCN019",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019PCC00010",
+   "user_name": "",
+   "serial": "JGN51K3",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019PCC00011",
+   "user_name": "Sylvia Gu",
+   "serial": "9K21CF3",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019PCC00012",
+   "user_name": "Jinnan Han",
+   "serial": "G5TRMF3",
+   "location": "PTCN019",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN019PCC00013",
+   "user_name": "Sunny Sun",
+   "serial": "B711CF3",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019PCC00014",
+   "user_name": "Ting Huang",
+   "serial": "7Z15NF3",
+   "location": "PTCN019",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN019PCC00018",
+   "user_name": "Hellen Wu",
+   "serial": "FV1X1Z3",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019PCC00021",
+   "user_name": "Nana Cai",
+   "serial": "DRHWM63",
+   "location": "PTCN019",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  },
+  {
+   "hostname": "PTCN019PCC00031",
+   "user_name": "",
+   "serial": "HC4C5N3",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019PCC00032",
+   "user_name": "Doris Wang",
+   "serial": "YLX4DSDE",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019PCC00033",
+   "user_name": "Zoey Zheng",
+   "serial": "YLX4DSDA",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019PCC00034",
+   "user_name": "Lilia Liu",
+   "serial": "YLX4DSD9",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019PCC00035",
+   "user_name": "Xiaodi Yin",
+   "serial": "YLX4DSDW",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019PCC00036",
+   "user_name": "Thea Jin",
+   "serial": "YLX4B332",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019PCC00037",
+   "user_name": "Nana Cai",
+   "serial": "YLX4DSD7",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019PCC00038",
+   "user_name": "Fancily Fan",
+   "serial": "YLX4DSA4",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019PCC00039",
+   "user_name": "",
+   "serial": "GM0SGJNQ",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019PCC00040",
+   "user_name": "",
+   "serial": "Default string",
+   "location": "PTCN019",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019PCC00041",
+   "user_name": "",
+   "serial": "Default string",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019PCV00001",
+   "user_name": "",
+   "serial": "VMware-56 4d 9b bd 1a 7f 34 22-7a df f9 1f 13 07 06 d7",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019PCV00002",
+   "user_name": "",
+   "serial": "VMware-56 4d 42 5e 42 4d fb 05-cc 2c 32 94 03 28 1d 77",
+   "location": "PTCN019",
+   "deployment_state": "Live",
+   "considered_active": "1",
+   "pc_type": "PC: Desktop",
+   "os": "Windows 11"
+  },
+  {
+   "hostname": "PTCN019PCV00007",
+   "user_name": "",
+   "serial": "VMware-56 4d 40 d2 4e 37 a2 f3-5f b1 55 97 97 56 f0 ad",
+   "location": "PTCN019",
+   "deployment_state": "Inactive",
+   "considered_active": "0",
+   "pc_type": "PC: Desktop",
+   "os": ""
+  }
+ ]
+}

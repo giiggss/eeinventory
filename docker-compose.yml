@@ -1,0 +1,26 @@
+services:
+  ee-pc-inventory:
+    build: .
+    image: ee-pc-inventory:1.0
+    container_name: ee-pc-inventory
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-18089}:8000"
+    environment:
+      ACCESS_PASSWORD: "${ACCESS_PASSWORD:?please set ACCESS_PASSWORD}"
+      APP_SECRET: "${APP_SECRET:?please set APP_SECRET}"
+      TZ_OFFSET: "${TZ_OFFSET:-8}"
+      DATA_DIR: /data
+      SEED_PATH: /app/seed/seed.json
+    volumes:
+      - ee-pc-inventory-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+volumes:
+  ee-pc-inventory-data:
+    name: "${DATA_VOLUME:-ee-pc-inventory-data}"
