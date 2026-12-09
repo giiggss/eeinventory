@@ -16,6 +16,16 @@ ecosystem.config.js  PM2 配置
 requirements.txt     waitress
 ```
 
+## Python 版本
+
+最低支持 **Python 3.10**。提交前建议先做兼容性自查：
+
+```bash
+python scripts/check_py310.py
+```
+
+脚本会按 Python 3.10 语法解析全部 `.py` 文件，并额外检查 Python 3.12 才允许的 f-string 表达式反斜杠写法；全部通过时退出码为 0。
+
 ## 本地运行
 
 不配置 `URL_PREFIX` 时按根路径运行：
@@ -81,6 +91,7 @@ pm2 startup   # 按提示执行输出的 sudo 命令，实现开机自启
 - `URL_PREFIX=/eeinvenotry`、`DATA_DIR=<项目>/data`、`TZ_OFFSET=8`、`TZ=Asia/Shanghai` 已直接固化在 `ecosystem.config.js` 的 `env` 中，不依赖 shell export，服务器重启 `pm2 resurrect` 也不会退回根路径或错误数据目录。
 - 敏感值 `ACCESS_PASSWORD`、`APP_SECRET` 不写死在仓库：优先读取运行时环境变量，其次读取项目根目录的 `.env`。修改 `.env` 后执行 `pm2 startOrRestart ecosystem.config.js --update-env && pm2 save`；只执行 `pm2 restart` 不会重新读取 `.env`。
 - 首次启动会自动创建 `DATA_DIR/app.db`，并从 `seed/seed.json` 灌入 284 人名册、从 `seed/ad_export.json` 灌入设备数据。
+- 当前生产服务器：代码路径 `/root/eeinventory`，PM2 进程名 `ee-inventory`。若 PM2 需要直接对外监听，把启动参数改为 `--listen=0.0.0.0:8000`；若由本机 nginx 反向代理，保持 `127.0.0.1:8000` 即可。
 
 ### 从现有 Docker 卷迁移数据库
 

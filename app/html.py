@@ -1949,11 +1949,16 @@ def employees_page(rows, total, filters, locations, batch_options=None):
     for row in rows:
         count = row["device_count"]
         tone = "ok" if count else "muted"
+        ul_html = (
+            badge(row["ul_batch"], "ul")
+            if row["ul_batch"]
+            else '<span class="muted">—</span>'
+        )
         body_rows.append(
             f"<tr><td>{e(row['user_id'])}</td><td>{e(row['name'])}</td>"
             f"<td>{e(row['email'])}</td><td>{e(row['employee_type'])}</td>"
             f"<td>{e(row['manager'])}</td><td>{e(row['location'])}</td>"
-            f"<td>{badge(row['ul_batch'], 'ul') if row['ul_batch'] else '<span class=\"muted\">—</span>'}</td>"
+            f"<td>{ul_html}</td>"
             f"<td>{hr_status_badge(row['confirmation_status'])}</td>"
             f"<td>{e(row['wave_flag'])}</td>"
             f"<td class='num'>{badge(str(count), tone)}</td></tr>"
