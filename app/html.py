@@ -1242,7 +1242,7 @@ def summary_page(rows, filters, site_stats, distribution, site_options, session)
             badge(row["ul_batch"], "ul") if row["ul_batch"] else '<span class="muted">—</span>'
         )
         primary_html = (
-            e(row["primary_machine"]) if row["primary_machine"] else '<span class="muted">—</span>'
+            e(row["confirmed_machines"]) if row["confirmed_machines"] else '<span class="muted">—</span>'
         )
         confirmer_html = (
             e(row["confirmer"]) if row["confirmer"] else '<span class="muted">—</span>'
@@ -1298,7 +1298,7 @@ def summary_page(rows, filters, site_stats, distribution, site_options, session)
 <div class="table-wrap">
 <table class="data">
 <thead><tr>
-<th>姓名</th><th>UL ID</th><th>部门</th><th>站点</th><th>UL 批次</th><th>UL 电脑</th><th>Eurofins 办公电脑</th><th>确认状态</th><th>确认结果</th><th>主力机器名</th><th>确认人</th><th>确认时间</th><th>备注</th>
+<th>姓名</th><th>UL ID</th><th>部门</th><th>站点</th><th>UL 批次</th><th>UL 电脑</th><th>Eurofins 办公电脑</th><th>确认状态</th><th>确认结果</th><th>确认的办公电脑</th><th>确认人</th><th>确认时间</th><th>备注</th>
 </tr></thead>
 <tbody>{''.join(body_rows)}</tbody>
 </table>
@@ -1438,6 +1438,21 @@ def lab_site_page(site_label, site_name, token, rows, total, confirmed, filters,
             (machine["hostname"] or machine["serial"] or "—") for machine in office
         ) or "—"
         count_badge = (" " + badge(f"{len(office)} 台", "neutral")) if len(office) > 1 else ""
+        confirmed_machines = []
+        if confirmation is not None and confirmation["result"] in ("has_pc", "ledger_error"):
+            confirmed_machines = item["saved_machines"]
+        confirmed_parts = []
+        for machine in confirmed_machines:
+            text = machine.get("hostname") or machine.get("serial") or ""
+            if len(confirmed_machines) > 1 and machine.get("primary"):
+                text += "（主力）"
+            if text:
+                confirmed_parts.append(e(text))
+        confirmed_html = (
+            "、".join(confirmed_parts)
+            if confirmed_parts
+            else '<span class="muted">—</span>'
+        )
         ul_devices = allocation["ul_devices"] if allocation else []
         if ul_devices:
             ul_parts = []
@@ -1497,6 +1512,7 @@ def lab_site_page(site_label, site_name, token, rows, total, confirmed, filters,
             f"<td>{uid_display}</td>"
             f"<td>{dept_html}</td>"
             f"<td>{e(machine_names)}{count_badge}</td>"
+            f"<td>{confirmed_html}</td>"
             f"<td>{ul_cell}</td>"
             f"<td>{badge(system_status, alloc_tone)}</td>"
             f"<td>{confirm_cell}</td>"
@@ -1573,9 +1589,9 @@ def lab_site_page(site_label, site_name, token, rows, total, confirmed, filters,
 <div class="table-wrap">
 <table class="data lab-table">
 <thead><tr>
-<th>姓名</th><th>UL ID</th><th>部门</th><th>系统认定办公电脑</th><th>UL 电脑</th><th>分配状态</th><th>确认状态</th><th>操作</th>
+<th>姓名</th><th>UL ID</th><th>部门</th><th>系统认定办公电脑</th><th>确认的办公电脑</th><th>UL 电脑</th><th>分配状态</th><th>确认状态</th><th>操作</th>
 </tr></thead>
-<tbody>{''.join(table_rows) or '<tr><td colspan="8" class="empty-cell">没有符合条件的人员</td></tr>'}</tbody>
+<tbody>{''.join(table_rows) or '<tr><td colspan="9" class="empty-cell">没有符合条件的人员</td></tr>'}</tbody>
 </table>
 </div>
 {''.join(dialogs)}

@@ -392,10 +392,20 @@ def confirmation_summary_data(conn):
                     else False,
                     "result_key": result_key,
                     "result_label": SUMMARY_RESULT_LABELS.get(result_key, ""),
-                    "primary_machine": "、".join(
-                        (machine.get("hostname") or machine.get("serial") or "—")
-                        for machine in saved
-                        if machine.get("primary")
+                    "confirmed_machines": "、".join(
+                        (machine.get("hostname") or machine.get("serial") or "")
+                        + (
+                            "（主力）"
+                            if len(saved) > 1 and machine.get("primary")
+                            else ""
+                        )
+                        for machine in (
+                            saved
+                            if confirmation is not None
+                            and result_key in ("has_pc", "ledger_error")
+                            else []
+                        )
+                        if machine.get("hostname") or machine.get("serial")
                     ),
                     "confirmer": confirmation["confirmer"] if confirmation is not None else "",
                     "confirmed_at": confirmation["updated_at"] if confirmation is not None else "",
@@ -1739,7 +1749,7 @@ class Handler(BaseHTTPRequestHandler):
                 "系统认定的Eurofins办公电脑",
                 "确认状态",
                 "确认结果",
-                "主力机器名",
+                "确认的办公电脑",
                 "确认人",
                 "确认时间",
                 "备注",
@@ -1758,7 +1768,7 @@ class Handler(BaseHTTPRequestHandler):
                     "已确认" if row["confirmed"] else "未确认",
                     row["result_label"]
                     + ("（站点前缀不一致）" if row["site_mismatch"] else ""),
-                    row["primary_machine"],
+                    row["confirmed_machines"],
                     row["confirmer"],
                     row["confirmed_at"],
                     row["note"],
@@ -2122,7 +2132,7 @@ class Handler(BaseHTTPRequestHandler):
                 "系统办公电脑(机器名|序列号|状态)",
                 "UL电脑状态(已发放/未发放|机器名·序列号)",
                 "确认结果",
-                "确认办公电脑(机器名|序列号|主力)",
+                "确认的办公电脑(机器名|序列号|主力)",
                 "备注",
                 "确认人",
                 "确认时间",
@@ -2149,7 +2159,12 @@ class Handler(BaseHTTPRequestHandler):
                 ul_value = "已发放 · 待录机器信息"
             else:
                 ul_value = "未发放"
-            saved = item["saved_machines"]
+            saved = (
+                item["saved_machines"]
+                if confirmation is not None
+                and confirmation["result"] in ("has_pc", "ledger_error")
+                else []
+            )
             saved_text = " | ".join(
                 f"{machine.get('hostname', '')}|{machine.get('serial', '')}|"
                 f"{'是' if machine.get('primary') else '否'}"
