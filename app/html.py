@@ -1603,12 +1603,14 @@ def lab_site_page(site_label, site_name, token, rows, total, confirmed, filters,
   function bindRemove(row) {
     var button = row.querySelector('.lab-remove');
     if (button) {
-      button.addEventListener('click', function () { row.remove(); });
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        row.remove();
+      });
     }
   }
-  document.querySelectorAll('.lab-remove').forEach(function (button) {
-    button.addEventListener('click', function () { button.closest('.lab-machine').remove(); });
-  });
+  document.querySelectorAll('.lab-machine').forEach(bindRemove);
   document.querySelectorAll('.lab-add').forEach(function (button) {
     button.addEventListener('click', function () {
       var box = document.getElementById(button.dataset.target);
@@ -1630,6 +1632,13 @@ def lab_site_page(site_label, site_name, token, rows, total, confirmed, filters,
     var warning = form.querySelector('.lab-ignore-warning');
     var errorBox = form.querySelector('.lab-form-error');
     var machineWrap = form.querySelector('.lab-machines');
+    var noteInput = form.querySelector("textarea[name='note']");
+    var initialMachines = machineWrap ? machineWrap.innerHTML : '';
+    var initialNote = noteInput ? noteInput.value : '';
+    var initialResults = {};
+    form.querySelectorAll("input[name='result']").forEach(function (radio) {
+      initialResults[radio.value] = radio.checked;
+    });
     function selected() {
       var checked = form.querySelector("input[name='result']:checked");
       return checked ? checked.value : '';
@@ -1647,8 +1656,25 @@ def lab_site_page(site_label, site_name, token, rows, total, confirmed, filters,
       if (warning) { warning.hidden = !ignore; }
       if (errorBox) { errorBox.hidden = true; errorBox.textContent = ''; }
     }
+    function restoreDraft() {
+      if (machineWrap) {
+        machineWrap.innerHTML = initialMachines;
+        machineWrap.querySelectorAll('.lab-machine').forEach(bindRemove);
+      }
+      if (noteInput) { noteInput.value = initialNote; }
+      form.querySelectorAll("input[name='result']").forEach(function (radio) {
+        radio.checked = !!initialResults[radio.value];
+      });
+      updateMode();
+    }
     form.querySelectorAll("input[name='result']").forEach(function (radio) {
       radio.addEventListener('change', updateMode);
+    });
+    form.addEventListener('keydown', function (event) {
+      if (event.key !== 'Enter') { return; }
+      if (event.target.tagName === 'TEXTAREA') { return; }
+      if (event.target.type === 'submit' || event.target.type === 'button') { return; }
+      event.preventDefault();
     });
     form.addEventListener('submit', function (event) {
       var value = selected();
@@ -1698,6 +1724,13 @@ def lab_site_page(site_label, site_name, token, rows, total, confirmed, filters,
         }
       }
     });
+    var dialog = form.closest('dialog');
+    if (dialog) {
+      dialog.addEventListener('close', restoreDraft);
+      dialog.addEventListener('click', function (event) {
+        if (event.target === dialog) { dialog.close(); }
+      });
+    }
     updateMode();
   });
 })();
