@@ -68,6 +68,29 @@ def pc_operator_page(token, session, operator="", next_url="", error="", prefix=
     return layout("填写人", body, session, "")
 
 
+def _site_software_cell(software):
+    if not software:
+        return '<span class="muted">未登记软件</span>'
+    items = []
+    for item in software:
+        name = item.get("name") or "—"
+        version = item.get("version") or ""
+        license_text = license_label(item.get("license_type"))
+        meta_parts = []
+        if item.get("purpose"):
+            meta_parts.append("用途：" + item["purpose"])
+        if item.get("vendor"):
+            meta_parts.append("供应商：" + item["vendor"])
+        version_html = f'<span class="pc-sw-version">v{e(version)}</span>' if version else ""
+        license_html = " " + badge(license_text, "neutral") if license_text else ""
+        meta = " · ".join(meta_parts)
+        meta_html = f'<span class="pc-sw-meta">{e(meta)}</span>' if meta else ""
+        items.append(
+            f"<li><strong>{e(name)}</strong>{version_html}{license_html}{meta_html}</li>"
+        )
+    return f'<ul class="pc-site-software">{"".join(items)}</ul>'
+
+
 def pc_site_page(
     token,
     site,
@@ -109,6 +132,10 @@ def pc_site_page(
             f"<td>{e(item['operator'])}</td>"
             f"<td class='nowrap'>{e(item['updated_at'])}</td>"
             f"<td class='pc-row-actions'>{action_html}</td></tr>"
+        )
+        table_rows.append(
+            f"<tr class='pc-software-subrow pc-row-clickable' data-edit-url=\"{e(edit_url)}\">"
+            f"<td colspan='9'>{_site_software_cell(item['software'])}</td></tr>"
         )
     body_rows = "".join(table_rows) or (
         '<tr><td colspan="9" class="empty-cell">本站还没有登记记录，点击右上角「新增电脑」开始登记</td></tr>'

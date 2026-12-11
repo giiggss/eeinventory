@@ -63,9 +63,9 @@ pages = {
         SITE,
         SESSION,
         "张三",
-        [ROW],
+        [ROW, dict(ROW, id=2, machine_name="IOT000002", software=[], software_count=0)],
         "",
-        1,
+        2,
         prefix=PREFIX,
     ),
     "form": pc_html.pc_form_page(
@@ -106,6 +106,10 @@ for name, text in pages.items():
             errors.append(f"{name}: missing prefix -> {url}")
 
 form = pages["form"]
+site_page = pages["site"]
+for text in ("Excel", "v2021", "永久 perpetual", "用途：数据处理", "供应商：Microsoft", "未登记软件"):
+    if text not in site_page:
+        errors.append(f"site: missing software detail {text}")
 for option in ("Windows XP", "Windows 7", "Windows 10", "Windows 11", "__other__"):
     if option not in form:
         errors.append(f"form: missing OS option {option}")
