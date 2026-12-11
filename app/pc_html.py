@@ -19,6 +19,19 @@ def _val(record, key, default=""):
     return default if value is None else value
 
 
+def _pc_url(prefix, path):
+    return f"{prefix}{path}"
+
+
+def _os_state(value):
+    value = (value or "").strip()
+    if value in config.PC_OS_OPTIONS:
+        return value, ""
+    if value:
+        return "__other__", value
+    return "", ""
+
+
 def _software_row(slot):
     slot = slot or {}
     return f"""<div class="pc-software-row">
@@ -31,7 +44,8 @@ def _software_row(slot):
 </div>"""
 
 
-def pc_operator_page(token, session, operator="", next_url="", error=""):
+def pc_operator_page(token, session, operator="", next_url="", error="", prefix=""):
+    action = _pc_url(prefix, f"/pc/{token}/operator")
     body = f"""
 <section class="login-shell">
   <div class="login-card">
@@ -40,7 +54,7 @@ def pc_operator_page(token, session, operator="", next_url="", error=""):
       <div><h1>实验室电脑与软件信息收集</h1><p>Lab PC &amp; software collection</p></div>
     </div>
     {flash(error, "error")}
-    <form method="post" action="/pc/{e(token)}/operator">
+    <form method="post" action="{e(action)}">
       {csrf_input(session)}
       <input type="hidden" name="next" value="{e(next_url)}">
       <label>填写人姓名（Your name）
@@ -65,17 +79,19 @@ def pc_site_page(
     notice="",
     notice_tone="ok",
     error="",
+    prefix="",
 ):
+    base = _pc_url(prefix, f"/pc/{token}")
     table_rows = []
     for item in rows:
-        edit_url = f"/pc/{token}/edit/{item['id']}"
+        edit_url = _pc_url(prefix, f"/pc/{token}/edit/{item['id']}")
         machine_html = f"<strong>{e(item['machine_name'])}</strong>"
         if item["duplicate_count"] > 1:
             machine_html += " " + badge(f"重复 ×{item['duplicate_count']}", "warn")
         action_html = (
             "<div class='pc-row-actions'>"
             f"<a class='btn tiny' href='{e(edit_url)}'>编辑</a>"
-            f"<form method='post' action='/pc/{e(token)}/delete' class='pc-inline-form' "
+            f"<form method='post' action='{e(_pc_url(prefix, f'/pc/{token}/delete'))}' class='pc-inline-form' "
             "onsubmit=\"return confirm('确定删除这条电脑记录及全部软件信息？')\">"
             f"{csrf_input(session)}"
             f"<input type='hidden' name='record_id' value='{item['id']}'>"
@@ -109,8 +125,8 @@ def pc_site_page(
   </div>
   <div class="pc-operator-bar">
     <span>当前填写人：<strong>{e(operator)}</strong></span>
-    <a class="btn tiny" href="/pc/{e(token)}?switch=1">切换操作人</a>
-    <a class="btn primary" href="/pc/{e(token)}/new">+ 新增电脑</a>
+    <a class="btn tiny" href="{e(base)}?switch=1">切换操作人</a>
+    <a class="btn primary" href="{e(_pc_url(prefix, f'/pc/{token}/new'))}">+ 新增电脑</a>
   </div>
 </section>
 
@@ -119,10 +135,10 @@ def pc_site_page(
 
 <div class="result-line">{count_text}</div>
 
-<form class="filters" method="get" action="/pc/{e(token)}">
+<form class="filters" method="get" action="{e(base)}">
   <input class="search" type="search" name="q" value="{e(q)}" placeholder="搜索机器名 / 负责人">
   <button class="btn primary" type="submit">搜索</button>
-  <a class="btn ghost" href="/pc/{e(token)}">重置</a>
+  <a class="btn ghost" href="{e(base)}">重置</a>
 </form>
 
 <div class="panel">
@@ -154,6 +170,7 @@ def pc_form_page(
     record,
     software,
     error="",
+    prefix="",
 ):
     record = record or {}
     software = software or [{}]
@@ -162,6 +179,10 @@ def pc_form_page(
     if record_id:
         heading += f" · {e(_val(record, 'machine_name'))}"
     software_html = "".join(_software_row(slot) for slot in software)
+    os_selected, os_other = _os_state(_val(record, "os_version"))
+    os_options = [(value, value) for value in config.PC_OS_OPTIONS]
+    os_options.append(("__other__", "其他（手动填写）"))
+    os_other_hidden = "" if os_selected == "__other__" else " hidden"
 
     body = f"""
 <section class="page-head">
@@ -171,7 +192,7 @@ def pc_form_page(
   </div>
   <div class="pc-operator-bar">
     <span>当前填写人：<strong>{e(operator)}</strong></span>
-    <a class="btn tiny" href="/pc/{e(token)}?switch=1">切换操作人</a>
+    <a class="btn tiny" href="{e(_pc_url(prefix, f'/pc/{token}'))}?switch=1">切换操作人</a>
   </div>
 </section>
 
@@ -179,13 +200,16 @@ def pc_form_page(
 
 <div class="panel">
   <div class="panel-head"><h2>{heading} <small>PC record</small></h2></div>
-  <form method="post" action="/pc/{e(token)}/save" class="edit-grid pc-form" id="pc-collect-form">
+  <form method="post" action="{e(_pc_url(prefix, f'/pc/{token}/save'))}" class="edit-grid pc-form" id="pc-collect-form">
     {csrf_input(session)}
     <input type="hidden" name="record_id" value="{e(record_id)}">
     <label>机器名（必填）<input name="machine_name" required maxlength="120" value="{e(_val(record, 'machine_name'))}" placeholder="例如 PTCN002PCC00099"></label>
     <label>负责人（必填）<input name="owner" required maxlength="120" value="{e(_val(record, 'owner'))}" placeholder="例如 张三"></label>
     <label>序列号<input name="serial" maxlength="120" value="{e(_val(record, 'serial'))}" placeholder="选填"></label>
-    <label>操作系统版本<input name="os_version" maxlength="120" value="{e(_val(record, 'os_version'))}" placeholder="例如 Windows 11 23H2"></label>
+    <label>操作系统版本
+      <select name="os_version_select" id="pc-os-select">{option_tags(os_options, os_selected, '请选择')}</select>
+      <input name="os_version_other" id="pc-os-other" maxlength="120" value="{e(os_other)}" placeholder="其他系统，例如 Windows Server 2019 / Linux"{os_other_hidden}>
+    </label>
     <label class="span-2">电脑位置<input name="location" maxlength="160" value="{e(_val(record, 'location'))}" placeholder="例如 陈行实验室 3F A区"></label>
 
     <div class="span-2 pc-software-block">
@@ -198,7 +222,7 @@ def pc_form_page(
     </div>
 
     <div class="form-actions">
-      <a class="btn ghost" href="/pc/{e(token)}">取消</a>
+      <a class="btn ghost" href="{e(_pc_url(prefix, f'/pc/{token}'))}">取消</a>
       <button class="btn primary" type="submit">保存记录</button>
     </div>
   </form>
@@ -214,7 +238,15 @@ def pc_form_page(
   var addButton = document.getElementById('pc-add-software');
   var form = document.getElementById('pc-collect-form');
   var errorBox = document.getElementById('pc-form-error');
+  var osSelect = document.getElementById('pc-os-select');
+  var osOther = document.getElementById('pc-os-other');
   if (!rows || !template || !addButton || !form) { return; }
+
+  function syncOsOther() {
+    if (!osSelect || !osOther) { return; }
+    osOther.hidden = osSelect.value !== '__other__';
+  }
+  if (osSelect) { osSelect.addEventListener('change', syncOsOther); syncOsOther(); }
 
   function showError(message) {
     if (!errorBox) { return; }
@@ -266,11 +298,11 @@ def pc_form_page(
     return layout(f"{site['label']} · {'修改' if record_id else '新增'}电脑", body, session, "")
 
 
-def pc_site_select_page(session, sites):
+def pc_site_select_page(session, sites, prefix=""):
     cards = []
     for site in sites:
         cards.append(
-            f'<a class="pc-site-link" href="/pc/{e(site["token"])}">'
+            f'<a class="pc-site-link" href="{e(_pc_url(prefix, "/pc/" + site["token"]))}">'
             f'<strong>{e(site["label"])}</strong>'
             f'<small>{e(site["name"])}</small>'
             f'<span>进入填写 →</span></a>'
@@ -323,12 +355,15 @@ def pc_admin_page(
     duplicate_records,
     site_links,
     session,
+    prefix="",
 ):
     location_options = [(value, value) for value in locations]
     license_options = [(value, label) for value, label in config.PC_LICENSE_OPTIONS]
     params = {key: value for key, value in filters.items() if value}
     computer_query = urlencode(dict(params, mode="computer"))
     software_query = urlencode(dict(params, mode="software"))
+    admin_url = _pc_url(prefix, "/pc-admin")
+    export_url = _pc_url(prefix, "/pc-admin/export.csv")
 
     link_rows = "".join(
         f"<tr><td><strong>{e(site['label'])}</strong></td>"
@@ -397,14 +432,14 @@ def pc_admin_page(
 
 <div class="flash {'flash-warn' if duplicate_groups else 'flash-ok'}">{e(duplicate_hint)}</div>
 
-<form class="filters" method="get" action="/pc-admin">
+<form class="filters" method="get" action="{e(admin_url)}">
   <input class="search" type="search" name="q" value="{e(filters.get('q', ''))}" placeholder="搜索机器名 / 负责人 / 软件名称">
   <select name="location">{option_tags(location_options, filters.get('location', ''), '全部位置')}</select>
   <select name="license_type">{option_tags(license_options, filters.get('license_type', ''), '全部授权类型')}</select>
   <button class="btn primary" type="submit">筛选</button>
-  <a class="btn ghost" href="/pc-admin">重置</a>
-  <a class="btn" href="/pc-admin/export.csv?{e(computer_query)}">导出一行一台电脑</a>
-  <a class="btn" href="/pc-admin/export.csv?{e(software_query)}">导出一行一个软件</a>
+  <a class="btn ghost" href="{e(admin_url)}">重置</a>
+  <a class="btn" href="{e(export_url)}?{e(computer_query)}">导出一行一台电脑</a>
+  <a class="btn" href="{e(export_url)}?{e(software_query)}">导出一行一个软件</a>
 </form>
 
 <div class="panel">

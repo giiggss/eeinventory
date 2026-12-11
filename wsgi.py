@@ -158,11 +158,16 @@ class PrefixMiddleware:
         )
         if prefix and "text/html" in content_type.lower():
             text = body.decode("utf-8", "replace")
+
+            def add_prefix(match):
+                already = f'{match.group("attr")}={match.group("quote")}{prefix}/'
+                if text[match.start():].startswith(already):
+                    return match.group(0)
+                return f'{match.group("attr")}={match.group("quote")}{prefix}/'
+
             text = re.sub(
-                r'(?P<attr>href|action|src)=(?P<quote>["\'])/(?!/)',
-                lambda match: (
-                    f'{match.group("attr")}={match.group("quote")}{prefix}/'
-                ),
+                r'(?P<attr>href|action|src|data-edit-url)=(?P<quote>["\'])/(?!/)',
+                add_prefix,
                 text,
             )
             body = text.encode("utf-8")

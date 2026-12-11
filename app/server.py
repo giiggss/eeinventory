@@ -2388,19 +2388,28 @@ class Handler(BaseHTTPRequestHandler):
             f"HttpOnly; SameSite=Lax; Max-Age={config.PC_OPERATOR_MAX_AGE}"
         )
 
+    def _pc_url(self, path):
+        return f"{self._prefix()}{path}"
+
     def _pc_operator_page(self, conn, token):
         if pc_site_by_token(token) is None:
             if self._pc_legacy_token(token):
-                return self._redirect(f"/pc/{token}")
+                return self._redirect(self._pc_url(f"/pc/{token}"))
             return self._html(404, html.error_page(404, "填写链接无效。", self.session))
-        next_url = safe_path(self.query.get("next", ""), f"/pc/{token}")
-        if not next_url.startswith(f"/pc/{token}"):
-            next_url = f"/pc/{token}"
+        default_next = self._pc_url(f"/pc/{token}")
+        next_url = safe_path(self.query.get("next", ""), default_next)
+        if not next_url.startswith(default_next):
+            next_url = default_next
         error = self.PC_ERRORS.get(self.query.get("error", ""), "")
         self._html(
             200,
             pc_html.pc_operator_page(
-                token, self.session, self._pc_operator_name(), next_url, error
+                token,
+                self.session,
+                self._pc_operator_name(),
+                next_url,
+                error,
+                self._prefix(),
             ),
         )
 
@@ -2408,12 +2417,15 @@ class Handler(BaseHTTPRequestHandler):
         if pc_site_by_token(token) is None:
             return self._html(404, html.error_page(404, "填写链接无效。", self.session))
         name = (self.form.get("name", "") or "").strip()[:60]
-        next_url = safe_path(self.form.get("next", ""), f"/pc/{token}")
-        if not next_url.startswith(f"/pc/{token}"):
-            next_url = f"/pc/{token}"
+        default_next = self._pc_url(f"/pc/{token}")
+        next_url = safe_path(self.form.get("next", ""), default_next)
+        if not next_url.startswith(default_next):
+            next_url = default_next
         if not name:
             return self._redirect(
-                f"/pc/{token}/operator?error=name&next=" + quote(next_url)
+                self._pc_url(f"/pc/{token}/operator")
+                + "?error=name&next="
+                + quote(next_url)
             )
         self._pc_set_operator(name)
         self._redirect(next_url)
@@ -2423,13 +2435,18 @@ class Handler(BaseHTTPRequestHandler):
         if site is None:
             if self._pc_legacy_token(token):
                 return self._html(
-                    200, pc_html.pc_site_select_page(self.session, pc_sites())
+                    200,
+                    pc_html.pc_site_select_page(
+                        self.session, pc_sites(), self._prefix()
+                    ),
                 )
             return self._html(404, html.error_page(404, "填写链接无效。", self.session))
         operator = self._pc_operator_name()
         if not operator or self.query.get("switch") == "1":
             return self._redirect(
-                f"/pc/{token}/operator?next=" + quote(f"/pc/{token}")
+                self._pc_url(f"/pc/{token}/operator")
+                + "?next="
+                + quote(self._pc_url(f"/pc/{token}"))
             )
 
         error = self.PC_ERRORS.get(self.query.get("error", ""), "")
@@ -2467,6 +2484,7 @@ class Handler(BaseHTTPRequestHandler):
                 notice,
                 notice_tone,
                 error,
+                self._prefix(),
             ),
         )
 
@@ -2474,24 +2492,22 @@ class Handler(BaseHTTPRequestHandler):
         site = pc_site_by_token(token)
         if site is None:
             if self._pc_legacy_token(token):
-                return self._redirect(f"/pc/{token}")
+                return self._redirect(self._pc_url(f"/pc/{token}"))
             return self._html(404, html.error_page(404, "填写链接无效。", self.session))
-        path = (
-            f"/pc/{token}/edit/{record_id}"
-            if record_id
-            else f"/pc/{token}/new"
+        path = self._pc_url(
+            f"/pc/{token}/edit/{record_id}" if record_id else f"/pc/{token}/new"
         )
         operator = self._pc_operator_name()
         if not operator:
             return self._redirect(
-                f"/pc/{token}/operator?next=" + quote(path)
+                self._pc_url(f"/pc/{token}/operator") + "?next=" + quote(path)
             )
         record = None
         software = [{}]
         if record_id:
             row = pc_get_record(conn, record_id)
             if row is None or (row["site"] or "") != site["name"]:
-                return self._redirect(f"/pc/{token}?error=notfound")
+                return self._redirect(self._pc_url(f"/pc/{token}?error=notfound"))
             record = dict(row)
             software = [
                 dict(item) for item in pc_get_software(conn, record_id)
@@ -2500,7 +2516,14 @@ class Handler(BaseHTTPRequestHandler):
         self._html(
             200,
             pc_html.pc_form_page(
-                token, site, self.session, operator, record, software, error
+                token,
+                site,
+                self.session,
+                operator,
+                record,
+                software,
+                error,
+                self._prefix(),
             ),
         )
 
@@ -2541,25 +2564,36 @@ class Handler(BaseHTTPRequestHandler):
             record_id = int((self.form.get("record_id", "") or "0").strip() or 0)
         except ValueError:
             record_id = 0
-        form_path = (
+        form_path = self._pc_url(
             f"/pc/{token}/edit/{record_id}" if record_id else f"/pc/{token}/new"
         )
         operator = self._pc_operator_name()
         if not operator:
             return self._redirect(
-                f"/pc/{token}/operator?next=" + quote(form_path)
+                self._pc_url(f"/pc/{token}/operator")
+                + "?next="
+                + quote(form_path)
             )
 
         old_record = None
         if record_id:
             old_record = pc_get_record(conn, record_id)
             if old_record is None or (old_record["site"] or "") != site["name"]:
-                return self._redirect(f"/pc/{token}?error=notfound")
+                return self._redirect(self._pc_url(f"/pc/{token}?error=notfound"))
 
         machine_name = (self.form.get("machine_name", "") or "").strip()[:120]
         owner = (self.form.get("owner", "") or "").strip()[:120]
         serial = (self.form.get("serial", "") or "").strip()[:120]
-        os_version = (self.form.get("os_version", "") or "").strip()[:120]
+        if "os_version_select" in self.form:
+            os_selected = (self.form.get("os_version_select", "") or "").strip()
+            if os_selected == "__other__":
+                os_version = (self.form.get("os_version_other", "") or "").strip()[:120]
+            elif os_selected in config.PC_OS_OPTIONS:
+                os_version = os_selected
+            else:
+                os_version = ""
+        else:
+            os_version = (self.form.get("os_version", "") or "").strip()[:120]
         location = (self.form.get("location", "") or "").strip()[:160]
         software, bad_license = self._pc_software_from_form()
 
@@ -2582,6 +2616,7 @@ class Handler(BaseHTTPRequestHandler):
                     values,
                     software or [{}],
                     message,
+                    self._prefix(),
                 ),
             )
 
@@ -2649,7 +2684,7 @@ class Handler(BaseHTTPRequestHandler):
                 ),
             )
         conn.commit()
-        self._redirect(f"/pc/{token}?saved=1&dup={duplicates}")
+        self._redirect(self._pc_url(f"/pc/{token}?saved=1&dup={duplicates}"))
 
     def _pc_delete(self, conn, token):
         site = pc_site_by_token(token)
@@ -2658,7 +2693,9 @@ class Handler(BaseHTTPRequestHandler):
         operator = self._pc_operator_name()
         if not operator:
             return self._redirect(
-                f"/pc/{token}/operator?next=" + quote(f"/pc/{token}")
+                self._pc_url(f"/pc/{token}/operator")
+                + "?next="
+                + quote(self._pc_url(f"/pc/{token}"))
             )
         try:
             record_id = int((self.form.get("record_id", "") or "0").strip() or 0)
@@ -2666,11 +2703,11 @@ class Handler(BaseHTTPRequestHandler):
             record_id = 0
         row = pc_get_record(conn, record_id) if record_id else None
         if row is None or (row["site"] or "") != site["name"]:
-            return self._redirect(f"/pc/{token}?error=notfound")
+            return self._redirect(self._pc_url(f"/pc/{token}?error=notfound"))
         conn.execute("DELETE FROM lab_pc_software WHERE record_id = ?", (record_id,))
         conn.execute("DELETE FROM lab_pc_records WHERE id = ?", (record_id,))
         conn.commit()
-        self._redirect(f"/pc/{token}?deleted=1")
+        self._redirect(self._pc_url(f"/pc/{token}?deleted=1"))
 
     def _pc_filters(self):
         return {
@@ -2702,6 +2739,7 @@ class Handler(BaseHTTPRequestHandler):
                 duplicate_records,
                 site_links,
                 self.session,
+                self._prefix(),
             ),
         )
 

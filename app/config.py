@@ -42,6 +42,7 @@ PC_SITES = [
     ("Shanghai ( Jintang)", "上海金唐"),
 ]
 PC_SITE_LABELS = dict(PC_SITES)
+PC_OS_OPTIONS = ["Windows XP", "Windows 7", "Windows 10", "Windows 11"]
 
 ASSET_OWNERS = ["UL", "Eurofins"]
 DEVICE_STATUSES = ["使用中", "仓库", "已 retire"]
