@@ -39,7 +39,7 @@ def _software_row(slot):
   <label>版本<input name="software_version" value="{e(_val(slot, 'version'))}" placeholder="例如 5.2"></label>
   <label>用途<input name="software_purpose" value="{e(_val(slot, 'purpose'))}" placeholder="例如 示波器数据采集"></label>
   <label>供应商<input name="software_vendor" value="{e(_val(slot, 'vendor'))}" placeholder="例如 Keysight"></label>
-  <label>授权类型<select name="software_license">{option_tags(config.PC_LICENSE_OPTIONS, _val(slot, 'license_type'), '请选择')}</select></label>
+  <label>授权类型<select name="software_license">{option_tags(config.PC_LICENSE_OPTIONS, _val(slot, 'license_type'), '未填')}</select></label>
   <button type="button" class="btn tiny danger pc-remove-software">删除</button>
 </div>"""
 
@@ -78,10 +78,9 @@ def _site_software_cell(software):
         version = (item.get("version") or "").strip()
         short_license = config.PC_LICENSE_SHORT.get(
             item.get("license_type") or "", item.get("license_type") or ""
-        )
+        ) or "未填"
         text = name + ((" " + version) if version else "")
-        if short_license:
-            text += " · " + short_license
+        text += " · " + short_license
         visible.append(text)
         detail = []
         if item.get("purpose"):
@@ -217,7 +216,7 @@ def pc_form_page(
 <section class="page-head">
   <div>
     <h1>{e(site['label'])} · 实验室电脑与软件信息收集</h1>
-    <p>{heading}；机器名、负责人必填；已填写软件名称的行必须选择授权类型。</p>
+    <p>{heading}；机器名、负责人必填；授权类型可留空。</p>
   </div>
   <div class="pc-operator-bar">
     <span>当前填写人：<strong>{e(operator)}</strong></span>
@@ -243,7 +242,7 @@ def pc_form_page(
 
     <div class="span-2 pc-software-block">
       <div class="pc-software-head">
-        <div><strong>软件信息</strong><div class="sub">已填写软件名称的行必须选择授权类型；可以留空不填。</div></div>
+        <div><strong>软件信息</strong><div class="sub">授权类型可留空，未填写时显示「未填」；软件行可留空不填。</div></div>
         <button type="button" class="btn tiny" id="pc-add-software">+ 添加软件</button>
       </div>
       <div class="lab-form-error" id="pc-form-error" hidden></div>
@@ -310,16 +309,6 @@ def pc_form_page(
       showError('机器名和负责人为必填项。');
       return;
     }
-    var softwareRows = rows.querySelectorAll('.pc-software-row');
-    for (var index = 0; index < softwareRows.length; index++) {
-      var name = softwareRows[index].querySelector("input[name='software_name']");
-      var license = softwareRows[index].querySelector("select[name='software_license']");
-      if (name && name.value.trim() && (!license || !license.value)) {
-        event.preventDefault();
-        showError('第 ' + (index + 1) + ' 行软件已填写名称，请选择授权类型。');
-        return;
-      }
-    }
   });
 })();
 </script>
@@ -365,7 +354,7 @@ def _software_cell(software):
                 item.get("version") or "",
                 item.get("purpose") or "",
                 item.get("vendor") or "",
-                license_label(item.get("license_type")),
+                license_label(item.get("license_type")) or "未填",
             )
             if value
         ]
@@ -388,6 +377,7 @@ def pc_admin_page(
 ):
     location_options = [(value, value) for value in locations]
     license_options = [(value, label) for value, label in config.PC_LICENSE_OPTIONS]
+    license_options.append(("__blank__", "未填"))
     params = {key: value for key, value in filters.items() if value}
     computer_query = urlencode(dict(params, mode="computer"))
     software_query = urlencode(dict(params, mode="software"))

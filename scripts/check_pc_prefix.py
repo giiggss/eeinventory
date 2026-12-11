@@ -79,6 +79,21 @@ MANY_SOFTWARE = [
         "license_type": "freeware",
     },
 ]
+BLANK_LICENSE_ROW = dict(
+    ROW,
+    id=4,
+    machine_name="IOT000004",
+    software=[
+        {
+            "name": "PuTTY",
+            "version": "0.80",
+            "purpose": "串口调试",
+            "vendor": "",
+            "license_type": "",
+        }
+    ],
+    software_count=1,
+)
 
 pages = {
     "operator": pc_html.pc_operator_page(
@@ -103,9 +118,10 @@ pages = {
                 software=MANY_SOFTWARE,
                 software_count=len(MANY_SOFTWARE),
             ),
+            BLANK_LICENSE_ROW,
         ],
         "",
-        3,
+        4,
         prefix=PREFIX,
     ),
     "form": pc_html.pc_form_page(
@@ -119,10 +135,10 @@ pages = {
     ),
     "select": pc_html.pc_site_select_page(SESSION, [SITE], PREFIX),
     "admin": pc_html.pc_admin_page(
-        [ROW],
+        [ROW, BLANK_LICENSE_ROW],
         {},
         ["陈行实验室 3F"],
-        1,
+        2,
         0,
         0,
         SITE_LINKS,
@@ -152,11 +168,14 @@ for text in (
     "用途：数据处理",
     "供应商：Microsoft",
     "Agilent 示波器 connector 5.2 · 永久；LabView 2023 · 订阅；Origin 2024 · 永久；等 4 个",
+    "PuTTY 0.80 · 未填",
 ):
     if text not in site_page:
         errors.append(f"site: missing software detail {text}")
 if "未登记软件" in site_page:
     errors.append("site: legacy empty-software text should be replaced by dash")
+if "未填" not in pages["admin"]:
+    errors.append("admin: blank license should display 未填")
 for option in ("Windows XP", "Windows 7", "Windows 10", "Windows 11", "__other__"):
     if option not in form:
         errors.append(f"form: missing OS option {option}")

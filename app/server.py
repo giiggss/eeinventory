@@ -332,10 +332,18 @@ def pc_record_rows(conn, filters=None):
                 continue
         if location and (row["location"] or "").strip() != location:
             continue
-        if license_type and not any(
-            (item.get("license_type") or "") == license_type for item in row["software"]
-        ):
-            continue
+        if license_type:
+            if license_type == "__blank__":
+                if not any(
+                    not (item.get("license_type") or "")
+                    for item in row["software"]
+                ):
+                    continue
+            elif not any(
+                (item.get("license_type") or "") == license_type
+                for item in row["software"]
+            ):
+                continue
         filtered.append(row)
 
     duplicate_records = sum(duplicate_names.values())
@@ -396,7 +404,7 @@ def pc_software_summary(software):
                 item.get("vendor") or "",
                 config.PC_LICENSE_LABELS.get(
                     item.get("license_type") or "", item.get("license_type") or ""
-                ),
+                ) or "未填",
             )
             if value
         )
@@ -2367,7 +2375,6 @@ class Handler(BaseHTTPRequestHandler):
     }
     PC_ERRORS = {
         "required": "机器名和负责人为必填项。",
-        "license": "已填写软件名称的行必须选择授权类型。",
         "notfound": "记录不存在或无权修改，请刷新页面后重试。",
         "name": "请填写填写人姓名。",
         "invalid": "填写链接无效，请向管理员确认链接。",
@@ -2535,14 +2542,12 @@ class Handler(BaseHTTPRequestHandler):
         licenses = self.form_lists.get("software_license", [])
         count = max(len(names), len(versions), len(purposes), len(vendors), len(licenses))
         rows = []
-        bad_license = False
         for index in range(count):
             name = (names[index] if index < len(names) else "").strip()[:160]
             if not name:
                 continue
             license_type = (licenses[index] if index < len(licenses) else "").strip()
             if license_type not in config.PC_LICENSE_LABELS:
-                bad_license = True
                 license_type = ""
             rows.append(
                 {
@@ -2553,7 +2558,7 @@ class Handler(BaseHTTPRequestHandler):
                     "license_type": license_type,
                 }
             )
-        return rows, bad_license
+        return rows
 
     def _pc_save(self, conn, token):
         site = pc_site_by_token(token)
@@ -2595,7 +2600,7 @@ class Handler(BaseHTTPRequestHandler):
         else:
             os_version = (self.form.get("os_version", "") or "").strip()[:120]
         location = (self.form.get("location", "") or "").strip()[:160]
-        software, bad_license = self._pc_software_from_form()
+        software = self._pc_software_from_form()
 
         def render_error(message):
             values = {
@@ -2622,8 +2627,6 @@ class Handler(BaseHTTPRequestHandler):
 
         if not machine_name or not owner:
             return render_error(self.PC_ERRORS["required"])
-        if bad_license:
-            return render_error(self.PC_ERRORS["license"])
 
         duplicates = pc_duplicate_count(
             conn, machine_name, exclude_id=record_id if record_id else 0
@@ -2795,7 +2798,7 @@ class Handler(BaseHTTPRequestHandler):
                             config.PC_LICENSE_LABELS.get(
                                 item.get("license_type") or "",
                                 item.get("license_type") or "",
-                            ),
+                            ) or "未填",
                             duplicate,
                             row["operator"],
                             row["updated_at"],
