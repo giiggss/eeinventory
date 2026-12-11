@@ -17,7 +17,7 @@ from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, quote, unquote, urlencode, urlparse
 
-from . import auth, config, db, html
+from . import auth, config, db, html, pc_html
 
 STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
 CSS_PATH = os.path.join(STATIC_DIR, "style.css")
@@ -277,6 +277,120 @@ def lab_site_rows(conn, site):
         if not (row["employee"]["is_test"] if "is_test" in row["employee"].keys() else 0)
     )
     return rows, official_total, confirmed
+
+
+def normalize_machine_name(value):
+    return " ".join((value or "").split()).casefold()
+
+
+def pc_record_rows(conn, filters=None):
+    filters = filters or {}
+    records = conn.execute(
+        "SELECT * FROM lab_pc_records ORDER BY updated_at DESC, id DESC"
+    ).fetchall()
+    software_by_record = defaultdict(list)
+    for row in conn.execute(
+        "SELECT * FROM lab_pc_software ORDER BY record_id, sort_order, id"
+    ).fetchall():
+        software_by_record[row["record_id"]].append(dict(row))
+
+    counts = defaultdict(int)
+    for record in records:
+        key = normalize_machine_name(record["machine_name"])
+        if key:
+            counts[key] += 1
+    duplicate_names = {key: value for key, value in counts.items() if value > 1}
+
+    rows = []
+    for record in records:
+        item = dict(record)
+        item["software"] = software_by_record.get(record["id"], [])
+        item["software_count"] = len(item["software"])
+        item["duplicate_count"] = counts.get(normalize_machine_name(record["machine_name"]), 1)
+        rows.append(item)
+
+    locations = sorted(
+        {
+            (row["location"] or "").strip()
+            for row in records
+            if (row["location"] or "").strip()
+        }
+    )
+
+    q = (filters.get("q") or "").strip().casefold()
+    location = (filters.get("location") or "").strip()
+    license_type = (filters.get("license_type") or "").strip()
+    filtered = []
+    for row in rows:
+        if q:
+            haystack = [row["machine_name"], row["owner"]]
+            haystack.extend(item.get("name") or "" for item in row["software"])
+            if not any(q in (value or "").casefold() for value in haystack):
+                continue
+        if location and (row["location"] or "").strip() != location:
+            continue
+        if license_type and not any(
+            (item.get("license_type") or "") == license_type for item in row["software"]
+        ):
+            continue
+        filtered.append(row)
+
+    duplicate_records = sum(duplicate_names.values())
+    return filtered, locations, len(rows), len(duplicate_names), duplicate_records
+
+
+def pc_own_records(conn, operator):
+    rows = conn.execute(
+        "SELECT r.*, "
+        "(SELECT COUNT(*) FROM lab_pc_software s WHERE s.record_id = r.id) AS software_count "
+        "FROM lab_pc_records r WHERE r.operator = ? "
+        "ORDER BY r.updated_at DESC, r.id DESC",
+        (operator,),
+    ).fetchall()
+    return [dict(row) for row in rows]
+
+
+def pc_get_record(conn, record_id):
+    return conn.execute("SELECT * FROM lab_pc_records WHERE id = ?", (record_id,)).fetchone()
+
+
+def pc_get_software(conn, record_id):
+    return conn.execute(
+        "SELECT * FROM lab_pc_software WHERE record_id = ? ORDER BY sort_order, id",
+        (record_id,),
+    ).fetchall()
+
+
+def pc_duplicate_count(conn, machine_name, exclude_id=0):
+    target = normalize_machine_name(machine_name)
+    return sum(
+        1
+        for row in conn.execute("SELECT id, machine_name FROM lab_pc_records").fetchall()
+        if row["id"] != exclude_id
+        and normalize_machine_name(row["machine_name"]) == target
+    )
+
+
+def pc_software_summary(software):
+    parts = []
+    for item in software:
+        name = item.get("name") or ""
+        if not name:
+            continue
+        meta = "/".join(
+            value
+            for value in (
+                item.get("version") or "",
+                item.get("purpose") or "",
+                item.get("vendor") or "",
+                config.PC_LICENSE_LABELS.get(
+                    item.get("license_type") or "", item.get("license_type") or ""
+                ),
+            )
+            if value
+        )
+        parts.append(name + (f"（{meta}）" if meta else ""))
+    return " | ".join(parts)
 
 
 LAB_ALLOC_STATUS = {
@@ -1274,9 +1388,13 @@ class Handler(BaseHTTPRequestHandler):
             "/summary",
             "/summary/export.csv",
             "/lab",
+            "/pc-admin",
+            "/pc-admin/export.csv",
         }
         if path not in allowed_paths and not re.fullmatch(
             r"/lab/[a-f0-9]{16}(?:/operator|/save|/revoke|/export\.csv)?", path
+        ) and not re.fullmatch(
+            r"/pc/[a-f0-9]{16}(?:/operator|/save|/delete)?", path
         ):
             return self._html(404, html.error_page(404, "页面已下线。", self.session))
 
@@ -1401,6 +1519,34 @@ class Handler(BaseHTTPRequestHandler):
         match = re.fullmatch(r"/lab/([a-f0-9]{16})/export.csv", path)
         if match and method == "GET":
             return self._lab_export(conn, match.group(1))
+
+        if path == "/pc-admin":
+            if not self._require_admin(path):
+                return
+            return self._pc_admin(conn)
+
+        if path == "/pc-admin/export.csv":
+            if not self._require_admin(path):
+                return
+            return self._pc_admin_export(conn)
+
+        match = re.fullmatch(r"/pc/([a-f0-9]{16})", path)
+        if match and method == "GET":
+            return self._pc_collect(conn, match.group(1))
+
+        match = re.fullmatch(r"/pc/([a-f0-9]{16})/operator", path)
+        if match:
+            if method == "GET":
+                return self._pc_operator_page(conn, match.group(1))
+            return self._pc_operator_save(conn, match.group(1))
+
+        match = re.fullmatch(r"/pc/([a-f0-9]{16})/save", path)
+        if match and method == "POST":
+            return self._pc_save(conn, match.group(1))
+
+        match = re.fullmatch(r"/pc/([a-f0-9]{16})/delete", path)
+        if match and method == "POST":
+            return self._pc_delete(conn, match.group(1))
 
         match = re.fullmatch(r"/dept/([a-f0-9]{16})", path)
         if match:
@@ -2188,6 +2334,398 @@ class Handler(BaseHTTPRequestHandler):
             )
         data = ("\ufeff" + output.getvalue()).encode("utf-8")
         filename = f"lab_{token[:8]}_{db.now_str()[:10].replace('-', '')}.csv"
+        self._send(
+            200,
+            "text/csv; charset=utf-8",
+            data,
+            {"Content-Disposition": f'attachment; filename="{filename}"'},
+        )
+
+    # ---------- lab PC & software collection ----------
+    PC_NOTICES = {
+        "saved": "记录已保存。",
+        "deleted": "记录已删除。",
+    }
+    PC_ERRORS = {
+        "required": "机器名和负责人为必填项。",
+        "license": "已填写软件名称的行必须选择授权类型。",
+        "notfound": "记录不存在或无权修改，请刷新页面后重试。",
+        "name": "请填写填写人姓名。",
+        "invalid": "填写链接无效，请向管理员确认链接。",
+    }
+
+    def _pc_valid_token(self, token):
+        return auth.hmac.compare_digest(token, db.make_pc_token())
+
+    def _pc_operator_name(self):
+        cookie = SimpleCookie(self.headers.get("Cookie", ""))
+        if config.PC_OPERATOR_COOKIE not in cookie:
+            return ""
+        return unquote(cookie[config.PC_OPERATOR_COOKIE].value or "").strip()[:60]
+
+    def _pc_set_operator(self, name):
+        self.extra_cookies.append(
+            f"{config.PC_OPERATOR_COOKIE}={quote(name)}; Path={self._prefix()}/pc; "
+            f"HttpOnly; SameSite=Lax; Max-Age={config.PC_OPERATOR_MAX_AGE}"
+        )
+
+    def _pc_token_or_404(self, token):
+        if self._pc_valid_token(token):
+            return True
+        self._html(404, html.error_page(404, "填写链接无效。", self.session))
+        return False
+
+    def _pc_operator_page(self, conn, token):
+        if not self._pc_token_or_404(token):
+            return
+        next_url = safe_path(self.query.get("next", ""), f"/pc/{token}")
+        if not next_url.startswith(f"/pc/{token}"):
+            next_url = f"/pc/{token}"
+        error = self.PC_ERRORS.get(self.query.get("error", ""), "")
+        self._html(
+            200,
+            pc_html.pc_operator_page(
+                token, self.session, self._pc_operator_name(), next_url, error
+            ),
+        )
+
+    def _pc_operator_save(self, conn, token):
+        if not self._pc_token_or_404(token):
+            return
+        name = (self.form.get("name", "") or "").strip()[:60]
+        next_url = safe_path(self.form.get("next", ""), f"/pc/{token}")
+        if not next_url.startswith(f"/pc/{token}"):
+            next_url = f"/pc/{token}"
+        if not name:
+            return self._redirect(
+                f"/pc/{token}/operator?error=name&next=" + quote(next_url)
+            )
+        self._pc_set_operator(name)
+        self._redirect(next_url)
+
+    def _pc_collect(self, conn, token):
+        if not self._pc_token_or_404(token):
+            return
+        operator = self._pc_operator_name()
+        if not operator or self.query.get("switch") == "1":
+            return self._redirect(
+                f"/pc/{token}/operator?next=" + quote(f"/pc/{token}")
+            )
+
+        error = self.PC_ERRORS.get(self.query.get("error", ""), "")
+        notice = ""
+        notice_tone = "ok"
+        record = None
+        software = [{}]
+        edit_id = (self.query.get("edit", "") or "").strip()
+        if edit_id:
+            try:
+                record_id = int(edit_id)
+            except ValueError:
+                record_id = 0
+            row = pc_get_record(conn, record_id) if record_id else None
+            if row is None or (row["operator"] or "") != operator:
+                return self._redirect(f"/pc/{token}?error=notfound")
+            record = dict(row)
+            software = [dict(item) for item in pc_get_software(conn, record["id"])] or [{}]
+        elif self.query.get("saved"):
+            notice = self.PC_NOTICES["saved"]
+            try:
+                duplicates = int(self.query.get("dup", "0") or 0)
+            except ValueError:
+                duplicates = 0
+            if duplicates > 0:
+                notice = (
+                    f"记录已保存。注意：另有 {duplicates} 条记录使用了相同的机器名，"
+                    "请确认是否重复登记。"
+                )
+                notice_tone = "warn"
+        elif self.query.get("deleted"):
+            notice = self.PC_NOTICES["deleted"]
+
+        self._html(
+            200,
+            pc_html.pc_collect_page(
+                token,
+                self.session,
+                operator,
+                pc_own_records(conn, operator),
+                record,
+                software,
+                error,
+                notice,
+                notice_tone,
+            ),
+        )
+
+    def _pc_software_from_form(self):
+        names = self.form_lists.get("software_name", [])
+        versions = self.form_lists.get("software_version", [])
+        purposes = self.form_lists.get("software_purpose", [])
+        vendors = self.form_lists.get("software_vendor", [])
+        licenses = self.form_lists.get("software_license", [])
+        count = max(len(names), len(versions), len(purposes), len(vendors), len(licenses))
+        rows = []
+        bad_license = False
+        for index in range(count):
+            name = (names[index] if index < len(names) else "").strip()[:160]
+            if not name:
+                continue
+            license_type = (licenses[index] if index < len(licenses) else "").strip()
+            if license_type not in config.PC_LICENSE_LABELS:
+                bad_license = True
+                license_type = ""
+            rows.append(
+                {
+                    "name": name,
+                    "version": (versions[index] if index < len(versions) else "").strip()[:80],
+                    "purpose": (purposes[index] if index < len(purposes) else "").strip()[:160],
+                    "vendor": (vendors[index] if index < len(vendors) else "").strip()[:120],
+                    "license_type": license_type,
+                }
+            )
+        return rows, bad_license
+
+    def _pc_save(self, conn, token):
+        if not self._pc_token_or_404(token):
+            return
+        operator = self._pc_operator_name()
+        if not operator:
+            return self._redirect(
+                f"/pc/{token}/operator?next=" + quote(f"/pc/{token}")
+            )
+
+        machine_name = (self.form.get("machine_name", "") or "").strip()[:120]
+        owner = (self.form.get("owner", "") or "").strip()[:120]
+        serial = (self.form.get("serial", "") or "").strip()[:120]
+        os_version = (self.form.get("os_version", "") or "").strip()[:120]
+        location = (self.form.get("location", "") or "").strip()[:160]
+
+        record_id = 0
+        try:
+            record_id = int((self.form.get("record_id", "") or "0").strip() or 0)
+        except ValueError:
+            record_id = 0
+
+        back = f"/pc/{token}"
+        if record_id:
+            back = f"/pc/{token}?edit={record_id}"
+
+        if not machine_name or not owner:
+            return self._redirect(back + ("&" if "?" in back else "?") + "error=required")
+
+        old_record = None
+        if record_id:
+            old_record = pc_get_record(conn, record_id)
+            if old_record is None or (old_record["operator"] or "") != operator:
+                return self._redirect(f"/pc/{token}?error=notfound")
+
+        software, bad_license = self._pc_software_from_form()
+        if bad_license:
+            return self._redirect(back + ("&" if "?" in back else "?") + "error=license")
+
+        duplicates = pc_duplicate_count(
+            conn, machine_name, exclude_id=record_id if record_id else 0
+        )
+        now = db.now_str()
+        if record_id:
+            conn.execute(
+                "UPDATE lab_pc_records SET machine_name=?, serial=?, os_version=?, owner=?, "
+                "location=?, operator=?, updated_at=? WHERE id=?",
+                (
+                    machine_name,
+                    serial,
+                    os_version,
+                    owner,
+                    location,
+                    operator,
+                    now,
+                    record_id,
+                ),
+            )
+            conn.execute(
+                "DELETE FROM lab_pc_software WHERE record_id = ?", (record_id,)
+            )
+        else:
+            cursor = conn.execute(
+                "INSERT INTO lab_pc_records("
+                "machine_name, serial, os_version, owner, location, operator, created_at, updated_at"
+                ") VALUES(?,?,?,?,?,?,?,?)",
+                (
+                    machine_name,
+                    serial,
+                    os_version,
+                    owner,
+                    location,
+                    operator,
+                    now,
+                    now,
+                ),
+            )
+            record_id = cursor.lastrowid
+
+        for index, item in enumerate(software):
+            conn.execute(
+                "INSERT INTO lab_pc_software("
+                "record_id, name, version, purpose, vendor, license_type, sort_order"
+                ") VALUES(?,?,?,?,?,?,?)",
+                (
+                    record_id,
+                    item["name"],
+                    item["version"],
+                    item["purpose"],
+                    item["vendor"],
+                    item["license_type"],
+                    index,
+                ),
+            )
+        conn.commit()
+        self._redirect(f"/pc/{token}?saved=1&dup={duplicates}")
+
+    def _pc_delete(self, conn, token):
+        if not self._pc_token_or_404(token):
+            return
+        operator = self._pc_operator_name()
+        if not operator:
+            return self._redirect(
+                f"/pc/{token}/operator?next=" + quote(f"/pc/{token}")
+            )
+        try:
+            record_id = int((self.form.get("record_id", "") or "0").strip() or 0)
+        except ValueError:
+            record_id = 0
+        row = pc_get_record(conn, record_id) if record_id else None
+        if row is None or (row["operator"] or "") != operator:
+            return self._redirect(f"/pc/{token}?error=notfound")
+        conn.execute("DELETE FROM lab_pc_software WHERE record_id = ?", (record_id,))
+        conn.execute("DELETE FROM lab_pc_records WHERE id = ?", (record_id,))
+        conn.commit()
+        self._redirect(f"/pc/{token}?deleted=1")
+
+    def _pc_filters(self):
+        return {
+            "q": self.query.get("q", "") or "",
+            "location": self.query.get("location", "") or "",
+            "license_type": self.query.get("license_type", "") or "",
+        }
+
+    def _pc_admin(self, conn):
+        filters = self._pc_filters()
+        rows, locations, total, duplicate_groups, duplicate_records = pc_record_rows(
+            conn, filters
+        )
+        host = self.headers.get("Host") or "localhost"
+        proto = (self.headers.get("X-Forwarded-Proto") or "http").split(",")[0].strip()
+        fill_url = f"{proto}://{host}{self._prefix()}/pc/{db.make_pc_token()}"
+        self._html(
+            200,
+            pc_html.pc_admin_page(
+                rows,
+                filters,
+                locations,
+                total,
+                duplicate_groups,
+                duplicate_records,
+                fill_url,
+                self.session,
+            ),
+        )
+
+    def _pc_admin_export(self, conn):
+        mode = "software" if self.query.get("mode") == "software" else "computer"
+        rows, _locations, _total, _groups, _records = pc_record_rows(
+            conn, self._pc_filters()
+        )
+        output = io.StringIO()
+        writer = csv.writer(output)
+        if mode == "software":
+            writer.writerow(
+                [
+                    "机器名",
+                    "序列号",
+                    "操作系统版本",
+                    "负责人",
+                    "电脑位置",
+                    "软件名称",
+                    "版本",
+                    "用途",
+                    "供应商",
+                    "授权类型",
+                    "重复机器名",
+                    "填写人",
+                    "更新时间",
+                ]
+            )
+            for row in rows:
+                duplicate = (
+                    f"是（共{row['duplicate_count']}条）"
+                    if row["duplicate_count"] > 1
+                    else ""
+                )
+                software = row["software"] or [{}]
+                for item in software:
+                    writer.writerow(
+                        [
+                            row["machine_name"],
+                            row["serial"],
+                            row["os_version"],
+                            row["owner"],
+                            row["location"],
+                            item.get("name") or "",
+                            item.get("version") or "",
+                            item.get("purpose") or "",
+                            item.get("vendor") or "",
+                            config.PC_LICENSE_LABELS.get(
+                                item.get("license_type") or "",
+                                item.get("license_type") or "",
+                            ),
+                            duplicate,
+                            row["operator"],
+                            row["updated_at"],
+                        ]
+                    )
+        else:
+            writer.writerow(
+                [
+                    "机器名",
+                    "序列号",
+                    "操作系统版本",
+                    "负责人",
+                    "电脑位置",
+                    "软件数量",
+                    "软件明细",
+                    "重复机器名",
+                    "填写人",
+                    "更新时间",
+                ]
+            )
+            for row in rows:
+                duplicate = (
+                    f"是（共{row['duplicate_count']}条）"
+                    if row["duplicate_count"] > 1
+                    else ""
+                )
+                writer.writerow(
+                    [
+                        row["machine_name"],
+                        row["serial"],
+                        row["os_version"],
+                        row["owner"],
+                        row["location"],
+                        row["software_count"],
+                        pc_software_summary(row["software"]),
+                        duplicate,
+                        row["operator"],
+                        row["updated_at"],
+                    ]
+                )
+        data = ("\ufeff" + output.getvalue()).encode("utf-8")
+        filename = (
+            "pc_software_"
+            + db.now_str()[:10].replace("-", "")
+            + ("_by_software" if mode == "software" else "_by_computer")
+            + ".csv"
+        )
         self._send(
             200,
             "text/csv; charset=utf-8",

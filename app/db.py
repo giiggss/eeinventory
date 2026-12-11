@@ -148,6 +148,29 @@ CREATE TABLE IF NOT EXISTS allocation_overrides (
     updated_at TEXT NOT NULL DEFAULT ''
 );
 
+CREATE TABLE IF NOT EXISTS lab_pc_records (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    machine_name TEXT NOT NULL,
+    serial TEXT NOT NULL DEFAULT '',
+    os_version TEXT NOT NULL DEFAULT '',
+    owner TEXT NOT NULL DEFAULT '',
+    location TEXT NOT NULL DEFAULT '',
+    operator TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT '',
+    updated_at TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS lab_pc_software (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    record_id INTEGER NOT NULL,
+    name TEXT NOT NULL DEFAULT '',
+    version TEXT NOT NULL DEFAULT '',
+    purpose TEXT NOT NULL DEFAULT '',
+    vendor TEXT NOT NULL DEFAULT '',
+    license_type TEXT NOT NULL DEFAULT '',
+    sort_order INTEGER NOT NULL DEFAULT 0
+);
+
 CREATE TABLE IF NOT EXISTS meta (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL DEFAULT ''
@@ -161,6 +184,7 @@ CREATE INDEX IF NOT EXISTS idx_devices_status ON devices(device_status);
 CREATE INDEX IF NOT EXISTS idx_devices_domain ON devices(eurofins_domain);
 CREATE INDEX IF NOT EXISTS idx_devices_ul ON devices(ul_id);
 CREATE INDEX IF NOT EXISTS idx_software_serial ON software(device_serial);
+CREATE INDEX IF NOT EXISTS idx_lab_pc_software_record ON lab_pc_software(record_id);
 CREATE INDEX IF NOT EXISTS idx_audit_serial ON audit_log(device_serial);
 CREATE INDEX IF NOT EXISTS idx_audit_created ON audit_log(created_at);
 """
@@ -214,6 +238,15 @@ def make_token(name: str) -> str:
     digest = hmac.new(
         config.APP_SECRET.encode("utf-8"),
         ("department:" + name).encode("utf-8"),
+        hashlib.sha256,
+    ).hexdigest()
+    return digest[:16]
+
+
+def make_pc_token() -> str:
+    digest = hmac.new(
+        config.APP_SECRET.encode("utf-8"),
+        b"lab-pc-collect",
         hashlib.sha256,
     ).hexdigest()
     return digest[:16]

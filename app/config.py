@@ -28,6 +28,14 @@ SESSION_HOURS = int(_env("SESSION_HOURS", "12"))
 
 LAB_OPERATOR_COOKIE = "lab_operator"
 LAB_OPERATOR_MAX_AGE = 30 * 24 * 60 * 60
+PC_OPERATOR_COOKIE = "pc_operator"
+PC_OPERATOR_MAX_AGE = 30 * 24 * 60 * 60
+PC_LICENSE_LABELS = {
+    "perpetual": "永久 perpetual",
+    "freeware": "免费 freeware",
+    "subscription": "订阅 subscription",
+}
+PC_LICENSE_OPTIONS = list(PC_LICENSE_LABELS.items())
 
 ASSET_OWNERS = ["UL", "Eurofins"]
 DEVICE_STATUSES = ["使用中", "仓库", "已 retire"]
