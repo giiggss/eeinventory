@@ -217,7 +217,7 @@ LAB_RESULT_LABELS = {
     "has_pc": "有独立办公电脑",
     "no_pc": "确认没有独立办公电脑",
     "ledger_error": "台账有误，实际有办公电脑",
-    "shared": "不需要独立办公电脑（使用共享）",
+    "shared": "该员工没有欧陆的独立办公电脑",
 }
 
 
@@ -328,7 +328,7 @@ SUMMARY_RESULT_LABELS = {
     "has_pc": "有独立电脑",
     "ledger_error": "台账有误，实际有电脑",
     "no_pc": "没有独立办公电脑",
-    "shared": "使用共享",
+    "shared": "该员工没有欧陆的独立办公电脑",
 }
 
 SUMMARY_UL_LABELS = {
@@ -1887,7 +1887,7 @@ class Handler(BaseHTTPRequestHandler):
             if ignored > 0:
                 notice = (
                     f"确认已保存；已忽略 {ignored} 条机器记录"
-                    "（选择“没有/共享”时不允许保留机器记录）。"
+                    "（选择“确认没有独立办公电脑”或“该员工没有欧陆的独立办公电脑”时不允许保留机器记录）。"
                 )
         errors = {
             "name": "请填写确认人姓名。",

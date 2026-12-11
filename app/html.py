@@ -1138,7 +1138,7 @@ LAB_RESULT_LABELS = {
     "has_pc": "有独立办公电脑",
     "no_pc": "确认没有独立办公电脑",
     "ledger_error": "台账有误，实际有办公电脑",
-    "shared": "不需要独立办公电脑（使用共享）",
+    "shared": "该员工没有欧陆的独立办公电脑",
 }
 
 
@@ -1209,7 +1209,7 @@ def summary_page(rows, filters, site_stats, distribution, site_options, session)
             _stat_card("有独立电脑 / Own PC", distribution["has_pc"]),
             _stat_card("台账有误，实际有电脑 / Ledger error", distribution["ledger_error"]),
             _stat_card("无独立电脑 / No PC", distribution["no_pc"]),
-            _stat_card("使用共享 / Shared", distribution["shared"]),
+            _stat_card("该员工没有欧陆的独立办公电脑", distribution["shared"]),
         ]
     )
 
@@ -1412,7 +1412,7 @@ def lab_site_page(site_label, site_name, token, rows, total, confirmed, filters,
             shared_checked = " checked" if saved_result == "shared" else ""
             choices = (
                 f"<label class='lab-choice'><input type='radio' name='result' value='ledger_error'{ledger_checked}> 台账有误，实际有办公电脑</label>"
-                f"<label class='lab-choice'><input type='radio' name='result' value='shared'{shared_checked}> 该员工不需要独立办公电脑（使用共享）</label>"
+                f"<label class='lab-choice'><input type='radio' name='result' value='shared'{shared_checked}> 该员工没有欧陆的独立办公电脑</label>"
             )
 
         if confirmation is not None:
@@ -1531,8 +1531,8 @@ def lab_site_page(site_label, site_name, token, rows, total, confirmed, filters,
             f"<div class='lab-system'><div class='sub'>系统当前认定</div>{system_html}</div>"
             f"{saved_html}"
             f"<div class='lab-choices'>{choices}</div>"
-            f"<div class='lab-ignore-warning' hidden>选择“没有独立办公电脑”或“使用共享”后，已添加的机器记录将被忽略并在保存时清空；系统认定的机器仅作只读展示，不计入确认结果。</div>"
-            f"<div class='lab-machines'><div class='sub'>办公电脑机器名（可多台；选“没有/共享”时可不填）</div>"
+            f"<div class='lab-ignore-warning' hidden>选择“确认没有独立办公电脑”或“该员工没有欧陆的独立办公电脑”后，已添加的机器记录将被忽略并在保存时清空；系统认定的机器仅作只读展示，不计入确认结果。</div>"
+            f"<div class='lab-machines'><div class='sub'>办公电脑机器名（可多台；选择后两项时可不填）</div>"
             f"<div id='machines-{e(uid)}'>{machine_html}</div>"
             f"<button type='button' class='btn tiny lab-add' data-target='machines-{e(uid)}' data-uid='{e(uid)}'>+ 添加机器</button>"
             f"</div>"
