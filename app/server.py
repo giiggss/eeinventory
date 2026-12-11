@@ -320,8 +320,11 @@ def pc_record_rows(conn, filters=None):
     q = (filters.get("q") or "").strip().casefold()
     location = (filters.get("location") or "").strip()
     license_type = (filters.get("license_type") or "").strip()
+    site = (filters.get("site") or "").strip()
     filtered = []
     for row in rows:
+        if site and (row.get("site") or "") != site:
+            continue
         if q:
             haystack = [row["machine_name"], row["owner"]]
             haystack.extend(item.get("name") or "" for item in row["software"])
@@ -336,18 +339,26 @@ def pc_record_rows(conn, filters=None):
         filtered.append(row)
 
     duplicate_records = sum(duplicate_names.values())
-    return filtered, locations, len(rows), len(duplicate_names), duplicate_records
+    total = (
+        sum(1 for row in rows if (row.get("site") or "") == site)
+        if site
+        else len(rows)
+    )
+    return filtered, locations, total, len(duplicate_names), duplicate_records
 
 
-def pc_own_records(conn, operator):
-    rows = conn.execute(
-        "SELECT r.*, "
-        "(SELECT COUNT(*) FROM lab_pc_software s WHERE s.record_id = r.id) AS software_count "
-        "FROM lab_pc_records r WHERE r.operator = ? "
-        "ORDER BY r.updated_at DESC, r.id DESC",
-        (operator,),
-    ).fetchall()
-    return [dict(row) for row in rows]
+def pc_sites():
+    return [
+        {"name": name, "label": label, "token": db.make_pc_site_token(name)}
+        for name, label in config.PC_SITES
+    ]
+
+
+def pc_site_by_token(token):
+    for site in pc_sites():
+        if auth.hmac.compare_digest(site["token"], token):
+            return site
+    return None
 
 
 def pc_get_record(conn, record_id):
@@ -1394,7 +1405,7 @@ class Handler(BaseHTTPRequestHandler):
         if path not in allowed_paths and not re.fullmatch(
             r"/lab/[a-f0-9]{16}(?:/operator|/save|/revoke|/export\.csv)?", path
         ) and not re.fullmatch(
-            r"/pc/[a-f0-9]{16}(?:/operator|/save|/delete)?", path
+            r"/pc/[a-f0-9]{16}(?:/operator|/save|/delete|/new|/edit/\d+)?", path
         ):
             return self._html(404, html.error_page(404, "页面已下线。", self.session))
 
@@ -1533,6 +1544,14 @@ class Handler(BaseHTTPRequestHandler):
         match = re.fullmatch(r"/pc/([a-f0-9]{16})", path)
         if match and method == "GET":
             return self._pc_collect(conn, match.group(1))
+
+        match = re.fullmatch(r"/pc/([a-f0-9]{16})/new", path)
+        if match and method == "GET":
+            return self._pc_form(conn, match.group(1))
+
+        match = re.fullmatch(r"/pc/([a-f0-9]{16})/edit/(\d+)", path)
+        if match and method == "GET":
+            return self._pc_form(conn, match.group(1), int(match.group(2)))
 
         match = re.fullmatch(r"/pc/([a-f0-9]{16})/operator", path)
         if match:
@@ -2354,7 +2373,7 @@ class Handler(BaseHTTPRequestHandler):
         "invalid": "填写链接无效，请向管理员确认链接。",
     }
 
-    def _pc_valid_token(self, token):
+    def _pc_legacy_token(self, token):
         return auth.hmac.compare_digest(token, db.make_pc_token())
 
     def _pc_operator_name(self):
@@ -2369,15 +2388,11 @@ class Handler(BaseHTTPRequestHandler):
             f"HttpOnly; SameSite=Lax; Max-Age={config.PC_OPERATOR_MAX_AGE}"
         )
 
-    def _pc_token_or_404(self, token):
-        if self._pc_valid_token(token):
-            return True
-        self._html(404, html.error_page(404, "填写链接无效。", self.session))
-        return False
-
     def _pc_operator_page(self, conn, token):
-        if not self._pc_token_or_404(token):
-            return
+        if pc_site_by_token(token) is None:
+            if self._pc_legacy_token(token):
+                return self._redirect(f"/pc/{token}")
+            return self._html(404, html.error_page(404, "填写链接无效。", self.session))
         next_url = safe_path(self.query.get("next", ""), f"/pc/{token}")
         if not next_url.startswith(f"/pc/{token}"):
             next_url = f"/pc/{token}"
@@ -2390,8 +2405,8 @@ class Handler(BaseHTTPRequestHandler):
         )
 
     def _pc_operator_save(self, conn, token):
-        if not self._pc_token_or_404(token):
-            return
+        if pc_site_by_token(token) is None:
+            return self._html(404, html.error_page(404, "填写链接无效。", self.session))
         name = (self.form.get("name", "") or "").strip()[:60]
         next_url = safe_path(self.form.get("next", ""), f"/pc/{token}")
         if not next_url.startswith(f"/pc/{token}"):
@@ -2404,8 +2419,13 @@ class Handler(BaseHTTPRequestHandler):
         self._redirect(next_url)
 
     def _pc_collect(self, conn, token):
-        if not self._pc_token_or_404(token):
-            return
+        site = pc_site_by_token(token)
+        if site is None:
+            if self._pc_legacy_token(token):
+                return self._html(
+                    200, pc_html.pc_site_select_page(self.session, pc_sites())
+                )
+            return self._html(404, html.error_page(404, "填写链接无效。", self.session))
         operator = self._pc_operator_name()
         if not operator or self.query.get("switch") == "1":
             return self._redirect(
@@ -2415,20 +2435,7 @@ class Handler(BaseHTTPRequestHandler):
         error = self.PC_ERRORS.get(self.query.get("error", ""), "")
         notice = ""
         notice_tone = "ok"
-        record = None
-        software = [{}]
-        edit_id = (self.query.get("edit", "") or "").strip()
-        if edit_id:
-            try:
-                record_id = int(edit_id)
-            except ValueError:
-                record_id = 0
-            row = pc_get_record(conn, record_id) if record_id else None
-            if row is None or (row["operator"] or "") != operator:
-                return self._redirect(f"/pc/{token}?error=notfound")
-            record = dict(row)
-            software = [dict(item) for item in pc_get_software(conn, record["id"])] or [{}]
-        elif self.query.get("saved"):
+        if self.query.get("saved"):
             notice = self.PC_NOTICES["saved"]
             try:
                 duplicates = int(self.query.get("dup", "0") or 0)
@@ -2443,18 +2450,57 @@ class Handler(BaseHTTPRequestHandler):
         elif self.query.get("deleted"):
             notice = self.PC_NOTICES["deleted"]
 
+        q = (self.query.get("q", "") or "").strip()
+        rows, _locations, total, _groups, _dups = pc_record_rows(
+            conn, {"site": site["name"], "q": q}
+        )
         self._html(
             200,
-            pc_html.pc_collect_page(
+            pc_html.pc_site_page(
                 token,
+                site,
                 self.session,
                 operator,
-                pc_own_records(conn, operator),
-                record,
-                software,
-                error,
+                rows,
+                q,
+                total,
                 notice,
                 notice_tone,
+                error,
+            ),
+        )
+
+    def _pc_form(self, conn, token, record_id=0):
+        site = pc_site_by_token(token)
+        if site is None:
+            if self._pc_legacy_token(token):
+                return self._redirect(f"/pc/{token}")
+            return self._html(404, html.error_page(404, "填写链接无效。", self.session))
+        path = (
+            f"/pc/{token}/edit/{record_id}"
+            if record_id
+            else f"/pc/{token}/new"
+        )
+        operator = self._pc_operator_name()
+        if not operator:
+            return self._redirect(
+                f"/pc/{token}/operator?next=" + quote(path)
+            )
+        record = None
+        software = [{}]
+        if record_id:
+            row = pc_get_record(conn, record_id)
+            if row is None or (row["site"] or "") != site["name"]:
+                return self._redirect(f"/pc/{token}?error=notfound")
+            record = dict(row)
+            software = [
+                dict(item) for item in pc_get_software(conn, record_id)
+            ] or [{}]
+        error = self.PC_ERRORS.get(self.query.get("error", ""), "")
+        self._html(
+            200,
+            pc_html.pc_form_page(
+                token, site, self.session, operator, record, software, error
             ),
         )
 
@@ -2487,42 +2533,62 @@ class Handler(BaseHTTPRequestHandler):
         return rows, bad_license
 
     def _pc_save(self, conn, token):
-        if not self._pc_token_or_404(token):
-            return
+        site = pc_site_by_token(token)
+        if site is None:
+            return self._html(404, html.error_page(404, "填写链接无效。", self.session))
+        record_id = 0
+        try:
+            record_id = int((self.form.get("record_id", "") or "0").strip() or 0)
+        except ValueError:
+            record_id = 0
+        form_path = (
+            f"/pc/{token}/edit/{record_id}" if record_id else f"/pc/{token}/new"
+        )
         operator = self._pc_operator_name()
         if not operator:
             return self._redirect(
-                f"/pc/{token}/operator?next=" + quote(f"/pc/{token}")
+                f"/pc/{token}/operator?next=" + quote(form_path)
             )
+
+        old_record = None
+        if record_id:
+            old_record = pc_get_record(conn, record_id)
+            if old_record is None or (old_record["site"] or "") != site["name"]:
+                return self._redirect(f"/pc/{token}?error=notfound")
 
         machine_name = (self.form.get("machine_name", "") or "").strip()[:120]
         owner = (self.form.get("owner", "") or "").strip()[:120]
         serial = (self.form.get("serial", "") or "").strip()[:120]
         os_version = (self.form.get("os_version", "") or "").strip()[:120]
         location = (self.form.get("location", "") or "").strip()[:160]
+        software, bad_license = self._pc_software_from_form()
 
-        record_id = 0
-        try:
-            record_id = int((self.form.get("record_id", "") or "0").strip() or 0)
-        except ValueError:
-            record_id = 0
-
-        back = f"/pc/{token}"
-        if record_id:
-            back = f"/pc/{token}?edit={record_id}"
+        def render_error(message):
+            values = {
+                "id": record_id,
+                "machine_name": machine_name,
+                "owner": owner,
+                "serial": serial,
+                "os_version": os_version,
+                "location": location,
+            }
+            self._html(
+                200,
+                pc_html.pc_form_page(
+                    token,
+                    site,
+                    self.session,
+                    operator,
+                    values,
+                    software or [{}],
+                    message,
+                ),
+            )
 
         if not machine_name or not owner:
-            return self._redirect(back + ("&" if "?" in back else "?") + "error=required")
-
-        old_record = None
-        if record_id:
-            old_record = pc_get_record(conn, record_id)
-            if old_record is None or (old_record["operator"] or "") != operator:
-                return self._redirect(f"/pc/{token}?error=notfound")
-
-        software, bad_license = self._pc_software_from_form()
+            return render_error(self.PC_ERRORS["required"])
         if bad_license:
-            return self._redirect(back + ("&" if "?" in back else "?") + "error=license")
+            return render_error(self.PC_ERRORS["license"])
 
         duplicates = pc_duplicate_count(
             conn, machine_name, exclude_id=record_id if record_id else 0
@@ -2531,13 +2597,14 @@ class Handler(BaseHTTPRequestHandler):
         if record_id:
             conn.execute(
                 "UPDATE lab_pc_records SET machine_name=?, serial=?, os_version=?, owner=?, "
-                "location=?, operator=?, updated_at=? WHERE id=?",
+                "location=?, site=?, operator=?, updated_at=? WHERE id=?",
                 (
                     machine_name,
                     serial,
                     os_version,
                     owner,
                     location,
+                    site["name"],
                     operator,
                     now,
                     record_id,
@@ -2549,14 +2616,16 @@ class Handler(BaseHTTPRequestHandler):
         else:
             cursor = conn.execute(
                 "INSERT INTO lab_pc_records("
-                "machine_name, serial, os_version, owner, location, operator, created_at, updated_at"
-                ") VALUES(?,?,?,?,?,?,?,?)",
+                "machine_name, serial, os_version, owner, location, site, operator, "
+                "created_at, updated_at"
+                ") VALUES(?,?,?,?,?,?,?,?,?)",
                 (
                     machine_name,
                     serial,
                     os_version,
                     owner,
                     location,
+                    site["name"],
                     operator,
                     now,
                     now,
@@ -2583,8 +2652,9 @@ class Handler(BaseHTTPRequestHandler):
         self._redirect(f"/pc/{token}?saved=1&dup={duplicates}")
 
     def _pc_delete(self, conn, token):
-        if not self._pc_token_or_404(token):
-            return
+        site = pc_site_by_token(token)
+        if site is None:
+            return self._html(404, html.error_page(404, "填写链接无效。", self.session))
         operator = self._pc_operator_name()
         if not operator:
             return self._redirect(
@@ -2595,7 +2665,7 @@ class Handler(BaseHTTPRequestHandler):
         except ValueError:
             record_id = 0
         row = pc_get_record(conn, record_id) if record_id else None
-        if row is None or (row["operator"] or "") != operator:
+        if row is None or (row["site"] or "") != site["name"]:
             return self._redirect(f"/pc/{token}?error=notfound")
         conn.execute("DELETE FROM lab_pc_software WHERE record_id = ?", (record_id,))
         conn.execute("DELETE FROM lab_pc_records WHERE id = ?", (record_id,))
@@ -2616,7 +2686,11 @@ class Handler(BaseHTTPRequestHandler):
         )
         host = self.headers.get("Host") or "localhost"
         proto = (self.headers.get("X-Forwarded-Proto") or "http").split(",")[0].strip()
-        fill_url = f"{proto}://{host}{self._prefix()}/pc/{db.make_pc_token()}"
+        base = f"{proto}://{host}{self._prefix()}"
+        site_links = [
+            {"label": site["label"], "url": base + "/pc/" + site["token"]}
+            for site in pc_sites()
+        ]
         self._html(
             200,
             pc_html.pc_admin_page(
@@ -2626,7 +2700,7 @@ class Handler(BaseHTTPRequestHandler):
                 total,
                 duplicate_groups,
                 duplicate_records,
-                fill_url,
+                site_links,
                 self.session,
             ),
         )
@@ -2641,6 +2715,7 @@ class Handler(BaseHTTPRequestHandler):
         if mode == "software":
             writer.writerow(
                 [
+                    "站点",
                     "机器名",
                     "序列号",
                     "操作系统版本",
@@ -2662,10 +2737,14 @@ class Handler(BaseHTTPRequestHandler):
                     if row["duplicate_count"] > 1
                     else ""
                 )
+                site_label = config.PC_SITE_LABELS.get(
+                    row.get("site") or "", "未分配站点"
+                )
                 software = row["software"] or [{}]
                 for item in software:
                     writer.writerow(
                         [
+                            site_label,
                             row["machine_name"],
                             row["serial"],
                             row["os_version"],
@@ -2687,6 +2766,7 @@ class Handler(BaseHTTPRequestHandler):
         else:
             writer.writerow(
                 [
+                    "站点",
                     "机器名",
                     "序列号",
                     "操作系统版本",
@@ -2705,8 +2785,12 @@ class Handler(BaseHTTPRequestHandler):
                     if row["duplicate_count"] > 1
                     else ""
                 )
+                site_label = config.PC_SITE_LABELS.get(
+                    row.get("site") or "", "未分配站点"
+                )
                 writer.writerow(
                     [
+                        site_label,
                         row["machine_name"],
                         row["serial"],
                         row["os_version"],

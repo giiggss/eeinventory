@@ -36,6 +36,12 @@ PC_LICENSE_LABELS = {
     "subscription": "订阅 subscription",
 }
 PC_LICENSE_OPTIONS = list(PC_LICENSE_LABELS.items())
+PC_SITES = [
+    ("上海 ( 陈行公路2168)", "上海陈行"),
+    ("Shenzhen (Dabao)", "深圳大宝"),
+    ("Shanghai ( Jintang)", "上海金唐"),
+]
+PC_SITE_LABELS = dict(PC_SITES)
 
 ASSET_OWNERS = ["UL", "Eurofins"]
 DEVICE_STATUSES = ["使用中", "仓库", "已 retire"]

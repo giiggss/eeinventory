@@ -5,7 +5,7 @@ from __future__ import annotations
 from urllib.parse import urlencode
 
 from . import config
-from .html import _stat_card, badge, csrf_input, e, flash, layout, option_tags
+from .html import _stat_card, badge, csrf_input, e, flash, fmt, layout, option_tags
 
 
 def license_label(value) -> str:
@@ -54,47 +54,120 @@ def pc_operator_page(token, session, operator="", next_url="", error=""):
     return layout("填写人", body, session, "")
 
 
-def pc_collect_page(
+def pc_site_page(
     token,
+    site,
     session,
     operator,
-    own_records,
+    rows,
+    q,
+    total,
+    notice="",
+    notice_tone="ok",
+    error="",
+):
+    table_rows = []
+    for item in rows:
+        edit_url = f"/pc/{token}/edit/{item['id']}"
+        machine_html = f"<strong>{e(item['machine_name'])}</strong>"
+        if item["duplicate_count"] > 1:
+            machine_html += " " + badge(f"重复 ×{item['duplicate_count']}", "warn")
+        action_html = (
+            "<div class='pc-row-actions'>"
+            f"<a class='btn tiny' href='{e(edit_url)}'>编辑</a>"
+            f"<form method='post' action='/pc/{e(token)}/delete' class='pc-inline-form' "
+            "onsubmit=\"return confirm('确定删除这条电脑记录及全部软件信息？')\">"
+            f"{csrf_input(session)}"
+            f"<input type='hidden' name='record_id' value='{item['id']}'>"
+            "<button class='btn tiny danger' type='submit'>删除</button></form></div>"
+        )
+        row_attr = f' class="pc-row-clickable" data-edit-url="{e(edit_url)}"'
+        table_rows.append(
+            f"<tr{row_attr}>"
+            f"<td>{machine_html}</td>"
+            f"<td>{fmt(item['serial'])}</td>"
+            f"<td>{fmt(item['os_version'])}</td>"
+            f"<td>{e(item['owner'])}</td>"
+            f"<td>{fmt(item['location'])}</td>"
+            f"<td class='num'>{item['software_count']}</td>"
+            f"<td>{e(item['operator'])}</td>"
+            f"<td class='nowrap'>{e(item['updated_at'])}</td>"
+            f"<td class='pc-row-actions'>{action_html}</td></tr>"
+        )
+    body_rows = "".join(table_rows) or (
+        '<tr><td colspan="9" class="empty-cell">本站还没有登记记录，点击右上角「新增电脑」开始登记</td></tr>'
+    )
+    count_text = f"本站已登记 <strong>{total}</strong> 台电脑"
+    if q:
+        count_text += f"，当前搜索到 <strong>{len(rows)}</strong> 台"
+
+    body = f"""
+<section class="page-head">
+  <div>
+    <h1>{e(site['label'])} · 电脑与软件信息收集</h1>
+    <p>只显示本站记录；每台电脑一条记录，可登记多条软件。</p>
+  </div>
+  <div class="pc-operator-bar">
+    <span>当前填写人：<strong>{e(operator)}</strong></span>
+    <a class="btn tiny" href="/pc/{e(token)}?switch=1">切换操作人</a>
+    <a class="btn primary" href="/pc/{e(token)}/new">+ 新增电脑</a>
+  </div>
+</section>
+
+{flash(notice, notice_tone)}
+{flash(error, "error")}
+
+<div class="result-line">{count_text}</div>
+
+<form class="filters" method="get" action="/pc/{e(token)}">
+  <input class="search" type="search" name="q" value="{e(q)}" placeholder="搜索机器名 / 负责人">
+  <button class="btn primary" type="submit">搜索</button>
+  <a class="btn ghost" href="/pc/{e(token)}">重置</a>
+</form>
+
+<div class="panel">
+  <div class="panel-head"><h2>本站登记明细 <small>Site records</small></h2><span class="hint">点击任意行可直接编辑</span></div>
+  <div class="table-wrap">
+    <table class="data compact pc-site-table">
+      <thead><tr><th>机器名</th><th>序列号</th><th>操作系统</th><th>负责人</th><th>位置</th><th class="num">软件数量</th><th>填写人</th><th>更新时间</th><th>操作</th></tr></thead>
+      <tbody>{body_rows}</tbody>
+    </table>
+  </div>
+</div>
+<script>
+document.querySelectorAll('tr[data-edit-url]').forEach(function (row) {{
+  row.addEventListener('click', function (event) {{
+    if (event.target.closest('a, button, form, input, select')) {{ return; }}
+    window.location.href = row.dataset.editUrl;
+  }});
+}});
+</script>
+"""
+    return layout(f"{site['label']} · 电脑与软件收集", body, session, "")
+
+
+def pc_form_page(
+    token,
+    site,
+    session,
+    operator,
     record,
     software,
     error="",
-    notice="",
-    notice_tone="ok",
 ):
     record = record or {}
     software = software or [{}]
     record_id = _val(record, "id")
     heading = "修改电脑记录" if record_id else "新增电脑记录"
-    action = f"/pc/{e(token)}/save"
-
-    own_rows = []
-    for item in own_records:
-        rid = item["id"]
-        own_rows.append(
-            f"<tr><td><strong>{e(item['machine_name'])}</strong></td>"
-            f"<td>{e(item['owner'])}</td>"
-            f"<td class='num'>{item['software_count']}</td>"
-            f"<td>{e(item['updated_at'])}</td>"
-            f"<td class='pc-row-actions'>"
-            f"<a class='btn tiny' href='/pc/{e(token)}?edit={rid}'>编辑</a>"
-            f"<form method='post' action='/pc/{e(token)}/delete' class='pc-inline-form' "
-            f"onsubmit=\"return confirm('确定删除这条电脑记录及全部软件信息？')\">"
-            f"{csrf_input(session)}<input type='hidden' name='record_id' value='{rid}'>"
-            f"<button class='btn tiny danger' type='submit'>删除</button></form>"
-            f"</td></tr>"
-        )
-    own_html = "".join(own_rows) or '<tr><td colspan="5" class="empty-cell">还没有登记记录</td></tr>'
+    if record_id:
+        heading += f" · {e(_val(record, 'machine_name'))}"
     software_html = "".join(_software_row(slot) for slot in software)
 
     body = f"""
 <section class="page-head">
   <div>
-    <h1>实验室电脑与软件信息收集</h1>
-    <p>一台电脑一条记录；软件信息可添加多行，保存后可再次进入修改。</p>
+    <h1>{e(site['label'])} · {heading}</h1>
+    <p>机器名、负责人必填；已填写软件名称的行必须选择授权类型。</p>
   </div>
   <div class="pc-operator-bar">
     <span>当前填写人：<strong>{e(operator)}</strong></span>
@@ -102,22 +175,11 @@ def pc_collect_page(
   </div>
 </section>
 
-{flash(notice, notice_tone)}
 {flash(error, "error")}
 
 <div class="panel">
-  <div class="panel-head"><h2>我的记录 <small>My records</small></h2><span class="hint">只显示当前填写人登记的记录</span></div>
-  <div class="table-wrap">
-    <table class="data compact">
-      <thead><tr><th>机器名</th><th>负责人</th><th class="num">软件数</th><th>更新时间</th><th>操作</th></tr></thead>
-      <tbody>{own_html}</tbody>
-    </table>
-  </div>
-</div>
-
-<div class="panel">
   <div class="panel-head"><h2>{heading} <small>PC record</small></h2></div>
-  <form method="post" action="{action}" class="edit-grid pc-form" id="pc-collect-form">
+  <form method="post" action="/pc/{e(token)}/save" class="edit-grid pc-form" id="pc-collect-form">
     {csrf_input(session)}
     <input type="hidden" name="record_id" value="{e(record_id)}">
     <label>机器名（必填）<input name="machine_name" required maxlength="120" value="{e(_val(record, 'machine_name'))}" placeholder="例如 PTCN002PCC00099"></label>
@@ -201,7 +263,33 @@ def pc_collect_page(
 })();
 </script>
 """
-    return layout("实验室电脑与软件信息收集", body, session, "")
+    return layout(f"{site['label']} · {'修改' if record_id else '新增'}电脑", body, session, "")
+
+
+def pc_site_select_page(session, sites):
+    cards = []
+    for site in sites:
+        cards.append(
+            f'<a class="pc-site-link" href="/pc/{e(site["token"])}">'
+            f'<strong>{e(site["label"])}</strong>'
+            f'<small>{e(site["name"])}</small>'
+            f'<span>进入填写 →</span></a>'
+        )
+    body = f"""
+<section class="page-head">
+  <div>
+    <h1>实验室电脑与软件信息收集</h1>
+    <p>填写链接已按站点拆分，请选择你所在的站点。</p>
+  </div>
+</section>
+
+<div class="panel">
+  <div class="panel-head"><h2>选择站点 <small>Choose your site</small></h2></div>
+  <div class="pc-site-links">{''.join(cards)}</div>
+  <p class="hint">如果你收到的是旧版统一链接，该链接仍然有效，会打开本页；建议改用本站专属链接。</p>
+</div>
+"""
+    return layout("选择站点 · 电脑与软件收集", body, session, "")
 
 
 def _software_cell(software):
@@ -233,7 +321,7 @@ def pc_admin_page(
     total,
     duplicate_groups,
     duplicate_records,
-    fill_url,
+    site_links,
     session,
 ):
     location_options = [(value, value) for value in locations]
@@ -241,6 +329,13 @@ def pc_admin_page(
     params = {key: value for key, value in filters.items() if value}
     computer_query = urlencode(dict(params, mode="computer"))
     software_query = urlencode(dict(params, mode="software"))
+
+    link_rows = "".join(
+        f"<tr><td><strong>{e(site['label'])}</strong></td>"
+        f"<td><code class='link-code'>{e(site['url'])}</code></td>"
+        f"<td><button class='btn tiny copy' type='button' data-copy=\"{e(site['url'])}\">复制链接</button></td></tr>"
+        for site in site_links
+    )
 
     table_rows = []
     for row in rows:
@@ -256,8 +351,10 @@ def pc_admin_page(
         serial_html = e(row["serial"]) or '<span class="muted">—</span>'
         os_html = e(row["os_version"]) or '<span class="muted">—</span>'
         location_html = e(row["location"]) or '<span class="muted">—</span>'
+        site_html = e(config.PC_SITE_LABELS.get(row.get("site") or "", "未分配站点"))
         table_rows.append(
-            f"<tr><td>{machine_html}</td>"
+            f"<tr><td>{site_html}</td>"
+            f"<td>{machine_html}</td>"
             f"<td>{serial_html}</td>"
             f"<td>{os_html}</td>"
             f"<td>{e(row['owner'])}</td>"
@@ -267,7 +364,7 @@ def pc_admin_page(
             f"<td>{e(row['operator'])}</td>"
             f"<td class='nowrap'>{e(row['updated_at'])}</td></tr>"
         )
-    body_rows = "".join(table_rows) or '<tr><td colspan="9" class="empty-cell">没有符合条件的记录</td></tr>'
+    body_rows = "".join(table_rows) or '<tr><td colspan="10" class="empty-cell">没有符合条件的记录</td></tr>'
     duplicate_hint = (
         f"检测到 {duplicate_groups} 个机器名重复，共涉及 {duplicate_records} 条记录；重复不阻断保存，请在下方表格查看标记。"
         if duplicate_groups
@@ -280,12 +377,17 @@ def pc_admin_page(
     <h1>实验室电脑与软件信息汇总</h1>
     <p>Lab PC &amp; software collection · 管理员查看全部登记记录</p>
   </div>
-  <div class="pc-fill-link">
-    <span>填写链接</span>
-    <code class="link-code">{e(fill_url)}</code>
-    <button class="btn tiny copy" type="button" data-copy="{e(fill_url)}">复制链接</button>
-  </div>
 </section>
+
+<div class="panel">
+  <div class="panel-head"><h2>站点填写链接 <small>Site links</small></h2><span class="hint">复制后发给对应站点的实验室人员</span></div>
+  <div class="table-wrap">
+    <table class="mini pc-site-link-table">
+      <thead><tr><th>站点</th><th>填写链接</th><th></th></tr></thead>
+      <tbody>{link_rows}</tbody>
+    </table>
+  </div>
+</div>
 
 <div class="stats">
   {_stat_card("登记电脑 / PCs", total, "全部记录")}
@@ -309,7 +411,7 @@ def pc_admin_page(
   <div class="panel-head"><h2>登记明细 <small>All records</small></h2><span class="hint">共 {len(rows)} 条</span></div>
   <div class="table-wrap">
     <table class="data pc-admin-table">
-      <thead><tr><th>机器名</th><th>序列号</th><th>操作系统</th><th>负责人</th><th>位置</th><th class="num">软件数量</th><th>软件明细</th><th>填写人</th><th>更新时间</th></tr></thead>
+      <thead><tr><th>站点</th><th>机器名</th><th>序列号</th><th>操作系统</th><th>负责人</th><th>位置</th><th class="num">软件数量</th><th>软件明细</th><th>填写人</th><th>更新时间</th></tr></thead>
       <tbody>{body_rows}</tbody>
     </table>
   </div>

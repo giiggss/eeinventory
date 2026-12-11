@@ -155,6 +155,7 @@ CREATE TABLE IF NOT EXISTS lab_pc_records (
     os_version TEXT NOT NULL DEFAULT '',
     owner TEXT NOT NULL DEFAULT '',
     location TEXT NOT NULL DEFAULT '',
+    site TEXT NOT NULL DEFAULT '',
     operator TEXT NOT NULL DEFAULT '',
     created_at TEXT NOT NULL DEFAULT '',
     updated_at TEXT NOT NULL DEFAULT ''
@@ -247,6 +248,15 @@ def make_pc_token() -> str:
     digest = hmac.new(
         config.APP_SECRET.encode("utf-8"),
         b"lab-pc-collect",
+        hashlib.sha256,
+    ).hexdigest()
+    return digest[:16]
+
+
+def make_pc_site_token(name: str) -> str:
+    digest = hmac.new(
+        config.APP_SECRET.encode("utf-8"),
+        ("lab-pc-site:" + name).encode("utf-8"),
         hashlib.sha256,
     ).hexdigest()
     return digest[:16]
@@ -447,6 +457,16 @@ def migrate(conn: sqlite3.Connection) -> None:
         conn.execute(
             "ALTER TABLE lab_confirmations ADD COLUMN site_mismatch INTEGER NOT NULL DEFAULT 0"
         )
+    pc_columns = {
+        row["name"] for row in conn.execute("PRAGMA table_info(lab_pc_records)").fetchall()
+    }
+    if "site" not in pc_columns:
+        conn.execute(
+            "ALTER TABLE lab_pc_records ADD COLUMN site TEXT NOT NULL DEFAULT ''"
+        )
+    conn.execute(
+        "CREATE INDEX IF NOT EXISTS idx_lab_pc_records_site ON lab_pc_records(site)"
+    )
     conn.commit()
 
 
