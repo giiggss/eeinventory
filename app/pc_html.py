@@ -35,10 +35,10 @@ def _os_state(value):
 def _software_row(slot):
     slot = slot or {}
     return f"""<div class="pc-software-row">
-  <label>软件名称<input name="software_name" value="{e(_val(slot, 'name'))}" placeholder="例如 Excel"></label>
-  <label>版本<input name="software_version" value="{e(_val(slot, 'version'))}" placeholder="例如 2021"></label>
-  <label>用途<input name="software_purpose" value="{e(_val(slot, 'purpose'))}" placeholder="例如 数据处理"></label>
-  <label>供应商<input name="software_vendor" value="{e(_val(slot, 'vendor'))}" placeholder="例如 Microsoft"></label>
+  <label>软件名称<input name="software_name" value="{e(_val(slot, 'name'))}" placeholder="例如 Agilent 示波器 connector"></label>
+  <label>版本<input name="software_version" value="{e(_val(slot, 'version'))}" placeholder="例如 5.2"></label>
+  <label>用途<input name="software_purpose" value="{e(_val(slot, 'purpose'))}" placeholder="例如 示波器数据采集"></label>
+  <label>供应商<input name="software_vendor" value="{e(_val(slot, 'vendor'))}" placeholder="例如 Keysight"></label>
   <label>授权类型<select name="software_license">{option_tags(config.PC_LICENSE_OPTIONS, _val(slot, 'license_type'), '请选择')}</select></label>
   <button type="button" class="btn tiny danger pc-remove-software">删除</button>
 </div>"""
@@ -203,14 +203,14 @@ def pc_form_page(
   <form method="post" action="{e(_pc_url(prefix, f'/pc/{token}/save'))}" class="edit-grid pc-form" id="pc-collect-form">
     {csrf_input(session)}
     <input type="hidden" name="record_id" value="{e(record_id)}">
-    <label>机器名（必填）<input name="machine_name" required maxlength="120" value="{e(_val(record, 'machine_name'))}" placeholder="例如 PTCN002PCC00099"></label>
+    <label>机器名（必填）<input name="machine_name" required maxlength="120" value="{e(_val(record, 'machine_name'))}" placeholder="例如 IOT000001"></label>
     <label>负责人（必填）<input name="owner" required maxlength="120" value="{e(_val(record, 'owner'))}" placeholder="例如 张三"></label>
-    <label>序列号<input name="serial" maxlength="120" value="{e(_val(record, 'serial'))}" placeholder="选填"></label>
+    <label>序列号<input name="serial" maxlength="120" value="{e(_val(record, 'serial'))}" placeholder="例如 CN12345678"></label>
     <label>操作系统版本
       <select name="os_version_select" id="pc-os-select">{option_tags(os_options, os_selected, '请选择')}</select>
       <input name="os_version_other" id="pc-os-other" maxlength="120" value="{e(os_other)}" placeholder="其他系统，例如 Windows Server 2019 / Linux"{os_other_hidden}>
     </label>
-    <label class="span-2">电脑位置<input name="location" maxlength="160" value="{e(_val(record, 'location'))}" placeholder="例如 陈行实验室 3F A区"></label>
+    <label class="span-2">电脑位置<input name="location" maxlength="160" value="{e(_val(record, 'location'))}" placeholder="例如 陈行实验室 3F 仪器室 A 区"></label>
 
     <div class="span-2 pc-software-block">
       <div class="pc-software-head">
