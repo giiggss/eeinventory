@@ -65,30 +65,36 @@ def pc_operator_page(token, session, operator="", next_url="", error="", prefix=
     <p class="hint">姓名只保存在本浏览器 cookie 中，有效期 30 天，之后新增或修改记录都会自动使用这个名字。</p>
   </div>
 </section>"""
-    return layout("填写人", body, session, "")
+    return layout("实验室电脑与软件信息收集 · 填写人", body, session, "")
 
 
 def _site_software_cell(software):
     if not software:
-        return '<span class="muted">未登记软件</span>'
-    items = []
+        return '<span class="muted">—</span>'
+    visible = []
+    full = []
     for item in software:
         name = item.get("name") or "—"
-        version = item.get("version") or ""
-        license_text = license_label(item.get("license_type"))
-        meta_parts = []
-        if item.get("purpose"):
-            meta_parts.append("用途：" + item["purpose"])
-        if item.get("vendor"):
-            meta_parts.append("供应商：" + item["vendor"])
-        version_html = f'<span class="pc-sw-version">v{e(version)}</span>' if version else ""
-        license_html = " " + badge(license_text, "neutral") if license_text else ""
-        meta = " · ".join(meta_parts)
-        meta_html = f'<span class="pc-sw-meta">{e(meta)}</span>' if meta else ""
-        items.append(
-            f"<li><strong>{e(name)}</strong>{version_html}{license_html}{meta_html}</li>"
+        version = (item.get("version") or "").strip()
+        short_license = config.PC_LICENSE_SHORT.get(
+            item.get("license_type") or "", item.get("license_type") or ""
         )
-    return f'<ul class="pc-site-software">{"".join(items)}</ul>'
+        text = name + ((" " + version) if version else "")
+        if short_license:
+            text += " · " + short_license
+        visible.append(text)
+        detail = []
+        if item.get("purpose"):
+            detail.append("用途：" + item["purpose"])
+        if item.get("vendor"):
+            detail.append("供应商：" + item["vendor"])
+        detail_text = "（" + "；".join(detail) + "）" if detail else ""
+        full.append(text + detail_text)
+    total = len(visible)
+    display = "；".join(visible[:3])
+    if total > 3:
+        display += f"；等 {total} 个"
+    return f'<span class="pc-software-inline" title="{e("；".join(full))}">{e(display)}</span>'
 
 
 def pc_site_page(
@@ -123,19 +129,15 @@ def pc_site_page(
         row_attr = f' class="pc-row-clickable" data-edit-url="{e(edit_url)}"'
         table_rows.append(
             f"<tr{row_attr}>"
-            f"<td>{machine_html}</td>"
+            f"<td class='nowrap'>{machine_html}</td>"
             f"<td>{fmt(item['serial'])}</td>"
             f"<td>{fmt(item['os_version'])}</td>"
-            f"<td>{e(item['owner'])}</td>"
+            f"<td class='nowrap'>{e(item['owner'])}</td>"
             f"<td>{fmt(item['location'])}</td>"
-            f"<td class='num'>{item['software_count']}</td>"
+            f"<td>{_site_software_cell(item['software'])}</td>"
             f"<td>{e(item['operator'])}</td>"
             f"<td class='nowrap'>{e(item['updated_at'])}</td>"
             f"<td class='pc-row-actions'>{action_html}</td></tr>"
-        )
-        table_rows.append(
-            f"<tr class='pc-software-subrow pc-row-clickable' data-edit-url=\"{e(edit_url)}\">"
-            f"<td colspan='9'>{_site_software_cell(item['software'])}</td></tr>"
         )
     body_rows = "".join(table_rows) or (
         '<tr><td colspan="9" class="empty-cell">本站还没有登记记录，点击右上角「新增电脑」开始登记</td></tr>'
@@ -147,7 +149,7 @@ def pc_site_page(
     body = f"""
 <section class="page-head">
   <div>
-    <h1>{e(site['label'])} · 电脑与软件信息收集</h1>
+    <h1>{e(site['label'])} · 实验室电脑与软件信息收集</h1>
     <p>只显示本站记录；每台电脑一条记录，可登记多条软件。</p>
   </div>
   <div class="pc-operator-bar">
@@ -172,7 +174,7 @@ def pc_site_page(
   <div class="panel-head"><h2>本站登记明细 <small>Site records</small></h2><span class="hint">点击任意行可直接编辑</span></div>
   <div class="table-wrap">
     <table class="data compact pc-site-table">
-      <thead><tr><th>机器名</th><th>序列号</th><th>操作系统</th><th>负责人</th><th>位置</th><th class="num">软件数量</th><th>填写人</th><th>更新时间</th><th>操作</th></tr></thead>
+      <thead><tr><th>机器名</th><th>序列号</th><th>操作系统</th><th>负责人</th><th>位置</th><th>软件</th><th>填写人</th><th>更新时间</th><th>操作</th></tr></thead>
       <tbody>{body_rows}</tbody>
     </table>
   </div>
@@ -186,7 +188,7 @@ document.querySelectorAll('tr[data-edit-url]').forEach(function (row) {{
 }});
 </script>
 """
-    return layout(f"{site['label']} · 电脑与软件收集", body, session, "")
+    return layout(f"{site['label']} · 实验室电脑与软件信息收集", body, session, "")
 
 
 def pc_form_page(
@@ -214,8 +216,8 @@ def pc_form_page(
     body = f"""
 <section class="page-head">
   <div>
-    <h1>{e(site['label'])} · {heading}</h1>
-    <p>机器名、负责人必填；已填写软件名称的行必须选择授权类型。</p>
+    <h1>{e(site['label'])} · 实验室电脑与软件信息收集</h1>
+    <p>{heading}；机器名、负责人必填；已填写软件名称的行必须选择授权类型。</p>
   </div>
   <div class="pc-operator-bar">
     <span>当前填写人：<strong>{e(operator)}</strong></span>
@@ -322,7 +324,7 @@ def pc_form_page(
 })();
 </script>
 """
-    return layout(f"{site['label']} · {'修改' if record_id else '新增'}电脑", body, session, "")
+    return layout(f"{site['label']} · 实验室电脑与软件信息收集 · {'修改' if record_id else '新增'}电脑", body, session, "")
 
 
 def pc_site_select_page(session, sites, prefix=""):
@@ -348,7 +350,7 @@ def pc_site_select_page(session, sites, prefix=""):
   <p class="hint">如果你收到的是旧版统一链接，该链接仍然有效，会打开本页；建议改用本站专属链接。</p>
 </div>
 """
-    return layout("选择站点 · 电脑与软件收集", body, session, "")
+    return layout("实验室电脑与软件信息收集 · 选择站点", body, session, "")
 
 
 def _software_cell(software):
@@ -436,7 +438,7 @@ def pc_admin_page(
     body = f"""
 <section class="page-head">
   <div>
-    <h1>实验室电脑与软件信息汇总</h1>
+    <h1>实验室电脑与软件信息收集 · 汇总</h1>
     <p>Lab PC &amp; software collection · 管理员查看全部登记记录</p>
   </div>
 </section>
@@ -490,4 +492,4 @@ document.querySelectorAll('.copy').forEach(function (button) {{
 }});
 </script>
 """
-    return layout("实验室电脑与软件汇总", body, session, "pcs")
+    return layout("实验室电脑与软件信息收集 · 汇总", body, session, "pcs")

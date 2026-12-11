@@ -49,6 +49,36 @@ SITE_LINKS = [
         "url": "https://files.example.com" + PREFIX + "/pc/" + TOKEN,
     }
 ]
+MANY_SOFTWARE = [
+    {
+        "name": "Agilent 示波器 connector",
+        "version": "5.2",
+        "purpose": "示波器数据采集",
+        "vendor": "Agilent",
+        "license_type": "perpetual",
+    },
+    {
+        "name": "LabView",
+        "version": "2023",
+        "purpose": "仪器控制",
+        "vendor": "NI",
+        "license_type": "subscription",
+    },
+    {
+        "name": "Origin",
+        "version": "2024",
+        "purpose": "数据分析",
+        "vendor": "OriginLab",
+        "license_type": "perpetual",
+    },
+    {
+        "name": "PuTTY",
+        "version": "0.80",
+        "purpose": "串口调试",
+        "vendor": "",
+        "license_type": "freeware",
+    },
+]
 
 pages = {
     "operator": pc_html.pc_operator_page(
@@ -63,9 +93,19 @@ pages = {
         SITE,
         SESSION,
         "张三",
-        [ROW, dict(ROW, id=2, machine_name="IOT000002", software=[], software_count=0)],
+        [
+            ROW,
+            dict(ROW, id=2, machine_name="IOT000002", software=[], software_count=0),
+            dict(
+                ROW,
+                id=3,
+                machine_name="IOT000003",
+                software=MANY_SOFTWARE,
+                software_count=len(MANY_SOFTWARE),
+            ),
+        ],
         "",
-        2,
+        3,
         prefix=PREFIX,
     ),
     "form": pc_html.pc_form_page(
@@ -107,9 +147,16 @@ for name, text in pages.items():
 
 form = pages["form"]
 site_page = pages["site"]
-for text in ("Excel", "v2021", "永久 perpetual", "用途：数据处理", "供应商：Microsoft", "未登记软件"):
+for text in (
+    "Excel 2021 · 永久",
+    "用途：数据处理",
+    "供应商：Microsoft",
+    "Agilent 示波器 connector 5.2 · 永久；LabView 2023 · 订阅；Origin 2024 · 永久；等 4 个",
+):
     if text not in site_page:
         errors.append(f"site: missing software detail {text}")
+if "未登记软件" in site_page:
+    errors.append("site: legacy empty-software text should be replaced by dash")
 for option in ("Windows XP", "Windows 7", "Windows 10", "Windows 11", "__other__"):
     if option not in form:
         errors.append(f"form: missing OS option {option}")

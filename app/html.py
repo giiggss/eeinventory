@@ -67,7 +67,7 @@ def layout(title, body, session, active=""):
         nav = [
             ("summary", "/summary", "确认信息汇总", "Confirmation summary"),
             ("lab", "/lab", "实验室链接", "Lab links"),
-            ("pcs", "/pc-admin", "电脑与软件收集", "PC & software"),
+            ("pcs", "/pc-admin", "实验室电脑与软件信息收集", "PC & software"),
         ]
     else:
         nav = []

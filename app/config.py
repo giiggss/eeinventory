@@ -36,6 +36,11 @@ PC_LICENSE_LABELS = {
     "subscription": "订阅 subscription",
 }
 PC_LICENSE_OPTIONS = list(PC_LICENSE_LABELS.items())
+PC_LICENSE_SHORT = {
+    "perpetual": "永久",
+    "freeware": "免费",
+    "subscription": "订阅",
+}
 PC_SITES = [
     ("上海 ( 陈行公路2168)", "上海陈行"),
     ("Shenzhen (Dabao)", "深圳大宝"),
