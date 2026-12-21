@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 
 from . import config
 from .html import _stat_card, badge, csrf_input, e, flash, fmt, layout, option_tags
@@ -519,6 +519,9 @@ def pc_admin_page(
     <h1>实验室电脑与软件信息收集 · 汇总</h1>
     <p>Lab PC &amp; software collection · 管理员查看全部登记记录</p>
   </div>
+  <div class="pc-operator-bar">
+    <a class="btn" href="{e(_pc_url(prefix, '/pc-stats'))}">查看统计</a>
+  </div>
 </section>
 
 <div class="panel">
@@ -571,3 +574,177 @@ document.querySelectorAll('.copy').forEach(function (button) {{
 </script>
 """
     return layout("实验室电脑与软件信息收集 · 汇总", body, session, "pcs")
+
+
+def _pc_bar(pct):
+    value = max(0, min(100, int(pct or 0)))
+    return f'<div class="pc-bar"><i style="width:{value}%"></i></div>'
+
+
+def pc_stats_page(stats, software_filter, detail_rows, session, prefix=""):
+    admin_url = _pc_url(prefix, "/pc-admin")
+    stats_url = _pc_url(prefix, "/pc-stats")
+
+    site_rows = "".join(
+        f"<tr><td>{e(item['label'])}</td>"
+        f"<td class='num'>{item['pcs']}</td>"
+        f"<td class='num'>{item['software']}</td>"
+        f"<td class='num'>{e(item['avg'])}</td>"
+        f"<td class='pc-bar-cell'>{_pc_bar(item['pct'])}</td></tr>"
+        for item in stats["sites"]
+    )
+    license_rows = "".join(
+        f"<tr><td>{e(item['label'])}</td>"
+        f"<td class='num'>{item['count']}</td>"
+        f"<td class='num'>{item['pct']}%</td>"
+        f"<td class='pc-bar-cell'>{_pc_bar(item['pct'])}</td></tr>"
+        for item in stats["licenses"]
+    )
+    os_rows = "".join(
+        f"<tr><td>{e(item['label'])}</td>"
+        f"<td class='num'>{item['count']}</td>"
+        f"<td class='num'>{item['pct']}%</td>"
+        f"<td class='pc-bar-cell'>{_pc_bar(item['pct'])}</td></tr>"
+        for item in stats["os"]
+    ) or '<tr><td colspan="4" class="empty-cell">暂无操作系统数据</td></tr>'
+    software_rows = "".join(
+        f"<tr><td><a class='link' href=\"{e(stats_url)}?software={e(quote(item['name']))}\">"
+        f"{e(item['name'])}</a></td>"
+        f"<td class='num'>{item['entries']}</td>"
+        f"<td class='num'>{item['records']}</td>"
+        f"<td class='pc-bar-cell'>{_pc_bar(item['pct'])}</td></tr>"
+        for item in stats["top_software"]
+    ) or '<tr><td colspan="4" class="empty-cell">暂无软件数据</td></tr>'
+    owner_rows = "".join(
+        f"<tr><td>{e(item['name'])}</td>"
+        f"<td class='num'>{item['count']}</td>"
+        f"<td class='pc-bar-cell'>{_pc_bar(item['pct'])}</td></tr>"
+        for item in stats["owners"]
+    ) or '<tr><td colspan="3" class="empty-cell">暂无负责人数据</td></tr>'
+
+    if software_filter:
+        detail_html = "".join(
+            f"<tr><td class='nowrap'><strong>{e(item['machine_name'])}</strong></td>"
+            f"<td>{e(item['site'])}</td>"
+            f"<td>{e(item['owner'])}</td>"
+            f"<td>{e(item['name'])}</td>"
+            f"<td>{fmt(item['version'])}</td>"
+            f"<td>{e(item['license'])}</td>"
+            f"<td class='nowrap'>{e(item['updated_at'])}</td></tr>"
+            for item in detail_rows
+        ) or (
+            f'<tr><td colspan="7" class="empty-cell">没有找到包含「'
+            f'{e(software_filter)}」的软件记录</td></tr>'
+        )
+        detail_block = f"""
+  <div class="table-wrap">
+    <table class="data compact">
+      <thead><tr><th>机器名</th><th>站点</th><th>负责人</th><th>软件名称</th><th>版本</th><th>授权类型</th><th>更新时间</th></tr></thead>
+      <tbody>{detail_html}</tbody>
+    </table>
+  </div>"""
+    else:
+        detail_block = (
+            '<p class="hint">点击上方 Top 10 软件名称，或在上方输入软件名，'
+            "查询该软件出现在哪些机器。</p>"
+        )
+
+    empty_notice = (
+        ""
+        if stats["total_pcs"]
+        else flash("还没有登记任何电脑记录，登记后这里会自动汇总。", "warn")
+    )
+    if stats["duplicate_groups"]:
+        duplicate_notice = flash(
+            f"重复机器名提醒：{stats['duplicate_groups']} 个机器名重复，"
+            f"涉及 {stats['duplicate_records']} 台电脑。",
+            "warn",
+        )
+    else:
+        duplicate_notice = flash("重复机器名提醒：0 台。", "ok")
+
+    body = f"""
+<section class="page-head">
+  <div>
+    <h1>实验室电脑与软件信息收集 · 统计</h1>
+    <p>按站点、授权类型、操作系统、软件与负责人汇总全部登记记录</p>
+  </div>
+  <div class="pc-operator-bar">
+    <a class="btn" href="{e(admin_url)}">返回列表</a>
+  </div>
+</section>
+
+{empty_notice}
+
+<div class="stats">
+  {_stat_card("电脑台数 / PCs", stats['total_pcs'], "全部站点")}
+  {_stat_card("软件条目 / Software", stats['software_total'], "按软件行计")}
+  {_stat_card("涉及站点 / Sites", stats['site_count'], "有登记的站点数")}
+  {_stat_card("有备注 / With note", stats['comment_pcs'], "台电脑填写了备注")}
+</div>
+
+{duplicate_notice}
+
+<div class="panel">
+  <div class="panel-head"><h2>按站点分布 <small>By site</small></h2></div>
+  <div class="table-wrap">
+    <table class="data compact">
+      <thead><tr><th>站点</th><th class="num">电脑数</th><th class="num">软件数</th><th class="num">平均每台软件数</th><th>占比</th></tr></thead>
+      <tbody>{site_rows}</tbody>
+    </table>
+  </div>
+</div>
+
+<div class="pc-stats-grid">
+  <div class="panel">
+    <div class="panel-head"><h2>授权类型分布 <small>License</small></h2></div>
+    <div class="table-wrap">
+      <table class="data compact">
+        <thead><tr><th>授权类型</th><th class="num">软件条目</th><th class="num">占比</th><th>占比图</th></tr></thead>
+        <tbody>{license_rows}</tbody>
+      </table>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>操作系统分布 <small>Operating system</small></h2></div>
+    <div class="table-wrap">
+      <table class="data compact">
+        <thead><tr><th>操作系统</th><th class="num">电脑数</th><th class="num">占比</th><th>占比图</th></tr></thead>
+        <tbody>{os_rows}</tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="pc-stats-grid">
+  <div class="panel">
+    <div class="panel-head"><h2>软件名称 Top 10 <small>Top software</small></h2></div>
+    <div class="table-wrap">
+      <table class="data compact">
+        <thead><tr><th>软件名称</th><th class="num">条目数</th><th class="num">涉及电脑</th><th>条目占比</th></tr></thead>
+        <tbody>{software_rows}</tbody>
+      </table>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>负责人 Top 10 <small>Top owners</small></h2></div>
+    <div class="table-wrap">
+      <table class="data compact">
+        <thead><tr><th>负责人</th><th class="num">电脑数</th><th>占比</th></tr></thead>
+        <tbody>{owner_rows}</tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="software-detail">
+  <div class="panel-head"><h2>软件出现位置 <small>Software detail</small></h2></div>
+  <form class="filters" method="get" action="{e(stats_url)}">
+    <input class="search" type="search" name="software" value="{e(software_filter)}" placeholder="输入软件名，查看它出现在哪些机器">
+    <button class="btn primary" type="submit">搜索</button>
+    <a class="btn ghost" href="{e(stats_url)}">清除</a>
+  </form>
+  {detail_block}
+</div>
+"""
+    return layout("实验室电脑与软件信息收集 · 统计", body, session, "pcstats")

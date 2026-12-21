@@ -19,7 +19,7 @@ PREFIX = "/eeinvenotry"
 TOKEN = "0123456789abcdef"
 SESSION = {"csrf": "csrf-token", "role": "admin", "actor": "tester"}
 SITE = {"name": "上海 ( 陈行公路2168)", "label": "上海陈行", "token": TOKEN}
-GLOBAL_PATHS = {"/", "/summary", "/lab", "/pc-admin", "/logout", "/login"}
+GLOBAL_PATHS = {"/", "/summary", "/lab", "/pc-admin", "/pc-stats", "/logout", "/login"}
 
 ROW = {
     "id": 1,
@@ -50,6 +50,27 @@ SITE_LINKS = [
         "url": "https://files.example.com" + PREFIX + "/pc/" + TOKEN,
     }
 ]
+STATS = {
+    "total_pcs": 2,
+    "software_total": 2,
+    "site_count": 1,
+    "comment_pcs": 1,
+    "duplicate_groups": 0,
+    "duplicate_records": 0,
+    "sites": [
+        {"label": SITE["label"], "pcs": 2, "software": 2, "avg": "1.0", "pct": 100}
+    ],
+    "licenses": [
+        {"label": "永久", "count": 1, "pct": 50},
+        {"label": "免费", "count": 1, "pct": 50},
+        {"label": "订阅", "count": 0, "pct": 0},
+        {"label": "未填", "count": 0, "pct": 0},
+    ],
+    "os": [{"label": "Windows 11", "count": 2, "pct": 100}],
+    "top_software": [{"name": "Excel", "entries": 1, "records": 1, "pct": 50}],
+    "owners": [{"name": "张三", "count": 2, "pct": 100}],
+    "detail": [],
+}
 MANY_SOFTWARE = [
     {
         "name": "Agilent 示波器 connector",
@@ -146,6 +167,7 @@ pages = {
         SESSION,
         PREFIX,
     ),
+    "stats": pc_html.pc_stats_page(STATS, "", [], SESSION, PREFIX),
 }
 
 ATTRIBUTE = re.compile(r'(?:href|action|src|data-edit-url)=["\'](/[^"\']*)["\']')
@@ -183,6 +205,10 @@ if "用于示波器数据采集" not in pages["admin"]:
     errors.append("admin: comment missing")
 if "用于示波器数据采集" not in form:
     errors.append("form: comment textarea missing value")
+if "/eeinvenotry/pc-stats" not in pages["admin"]:
+    errors.append("admin: stats link missing")
+if "/eeinvenotry/pc-admin" not in pages["stats"]:
+    errors.append("stats: back link missing")
 for option in ("Windows XP", "Windows 7", "Windows 10", "Windows 11", "__other__"):
     if option not in form:
         errors.append(f"form: missing OS option {option}")

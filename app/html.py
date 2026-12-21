@@ -68,6 +68,7 @@ def layout(title, body, session, active=""):
             ("summary", "/summary", "确认信息汇总", "Confirmation summary"),
             ("lab", "/lab", "实验室链接", "Lab links"),
             ("pcs", "/pc-admin", "实验室电脑与软件信息收集", "PC & software"),
+            ("pcstats", "/pc-stats", "实验室电脑与软件 · 统计", "PC stats"),
         ]
     else:
         nav = []

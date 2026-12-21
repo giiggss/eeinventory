@@ -365,6 +365,158 @@ def pc_sites():
 PC_SUGGEST_LIMIT = 50
 
 
+def pc_stats_data(conn, software_filter=""):
+    rows, _locations, total, duplicate_groups, duplicate_records = pc_record_rows(
+        conn, {}
+    )
+    software_total = sum(len(row["software"]) for row in rows)
+    comment_pcs = sum(1 for row in rows if (row.get("comment") or "").strip())
+
+    site_counts = Counter()
+    site_software = Counter()
+    license_counts = Counter()
+    os_counts = Counter()
+    owner_counts = Counter()
+    software_stats = {}
+    detail = []
+    needle = (software_filter or "").strip().casefold()
+
+    for row in rows:
+        site = row.get("site") or ""
+        site_counts[site] += 1
+        site_software[site] += len(row["software"])
+        owner = (row["owner"] or "").strip() or "未填"
+        owner_counts[owner] += 1
+        os_value = (row["os_version"] or "").strip() or "未填"
+        os_counts[os_value] += 1
+        for item in row["software"]:
+            license_type = item.get("license_type") or ""
+            license_counts[license_type] += 1
+            name = (item.get("name") or "").strip()
+            if name:
+                entry = software_stats.setdefault(
+                    name, {"entries": 0, "records": set()}
+                )
+                entry["entries"] += 1
+                entry["records"].add(row["id"])
+            if needle and needle in name.casefold():
+                detail.append(
+                    {
+                        "machine_name": row["machine_name"],
+                        "site": config.PC_SITE_LABELS.get(site, "未分配站点"),
+                        "owner": row["owner"],
+                        "name": name or "—",
+                        "version": item.get("version") or "",
+                        "purpose": item.get("purpose") or "",
+                        "vendor": item.get("vendor") or "",
+                        "license": config.PC_LICENSE_LABELS.get(
+                            license_type, license_type
+                        )
+                        or "未填",
+                        "updated_at": row["updated_at"],
+                    }
+                )
+
+    def pct(count, base):
+        return round(count * 100 / base) if base else 0
+
+    site_rows = []
+    for name, label in config.PC_SITES:
+        pcs = site_counts.get(name, 0)
+        software = site_software.get(name, 0)
+        site_rows.append(
+            {
+                "label": label,
+                "pcs": pcs,
+                "software": software,
+                "avg": f"{software / pcs:.1f}" if pcs else "—",
+                "pct": pct(pcs, total),
+            }
+        )
+    if site_counts.get(""):
+        pcs = site_counts[""]
+        software = site_software.get("", 0)
+        site_rows.append(
+            {
+                "label": "未分配站点",
+                "pcs": pcs,
+                "software": software,
+                "avg": f"{software / pcs:.1f}" if pcs else "—",
+                "pct": pct(pcs, total),
+            }
+        )
+    site_count = sum(1 for name, _label in config.PC_SITES if site_counts.get(name))
+
+    license_rows = []
+    for key, label in (
+        ("perpetual", "永久"),
+        ("freeware", "免费"),
+        ("subscription", "订阅"),
+        ("", "未填"),
+    ):
+        count = license_counts.get(key, 0)
+        license_rows.append(
+            {"label": label, "count": count, "pct": pct(count, software_total)}
+        )
+
+    os_rows = [
+        {
+            "label": value,
+            "count": count,
+            "pct": pct(count, total),
+        }
+        for value, count in sorted(
+            os_counts.items(), key=lambda item: (-item[1], item[0].casefold())
+        )
+    ]
+
+    top_software = sorted(
+        software_stats.items(),
+        key=lambda item: (-item[1]["entries"], item[0].casefold()),
+    )[:10]
+    software_rows = [
+        {
+            "name": name,
+            "entries": data["entries"],
+            "records": len(data["records"]),
+            "pct": pct(data["entries"], software_total),
+        }
+        for name, data in top_software
+    ]
+
+    owner_rows = [
+        {
+            "name": name,
+            "count": count,
+            "pct": pct(count, total),
+        }
+        for name, count in sorted(
+            owner_counts.items(), key=lambda item: (-item[1], item[0].casefold())
+        )[:10]
+    ]
+
+    detail.sort(
+        key=lambda item: (
+            item["machine_name"].casefold(),
+            item["name"].casefold(),
+        )
+    )
+    return {
+        "total_pcs": total,
+        "software_total": software_total,
+        "site_count": site_count,
+        "comment_pcs": comment_pcs,
+        "duplicate_groups": duplicate_groups,
+        "duplicate_records": duplicate_records,
+        "sites": site_rows,
+        "licenses": license_rows,
+        "os": os_rows,
+        "top_software": software_rows,
+        "owners": owner_rows,
+        "detail": detail,
+    }
+
+
 def pc_software_suggestions(conn):
     rows = conn.execute(
         "SELECT name, version, purpose, vendor FROM lab_pc_software "
@@ -1455,6 +1607,7 @@ class Handler(BaseHTTPRequestHandler):
             "/lab",
             "/pc-admin",
             "/pc-admin/export.csv",
+            "/pc-stats",
         }
         if path not in allowed_paths and not re.fullmatch(
             r"/lab/[a-f0-9]{16}(?:/operator|/save|/revoke|/export\.csv)?", path
@@ -1594,6 +1747,11 @@ class Handler(BaseHTTPRequestHandler):
             if not self._require_admin(path):
                 return
             return self._pc_admin_export(conn)
+
+        if path == "/pc-stats":
+            if not self._require_admin(path):
+                return
+            return self._pc_stats(conn)
 
         match = re.fullmatch(r"/pc/([a-f0-9]{16})", path)
         if match and method == "GET":
@@ -2773,6 +2931,20 @@ class Handler(BaseHTTPRequestHandler):
             "location": self.query.get("location", "") or "",
             "license_type": self.query.get("license_type", "") or "",
         }
+
+    def _pc_stats(self, conn):
+        software_filter = (self.query.get("software", "") or "").strip()
+        stats = pc_stats_data(conn, software_filter)
+        self._html(
+            200,
+            pc_html.pc_stats_page(
+                stats,
+                software_filter,
+                stats["detail"],
+                self.session,
+                self._prefix(),
+            ),
+        )
 
     def _pc_admin(self, conn):
         filters = self._pc_filters()
