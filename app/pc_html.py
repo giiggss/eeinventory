@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from urllib.parse import urlencode
 
 from . import config
@@ -32,15 +33,25 @@ def _os_state(value):
     return "", ""
 
 
-def _software_row(slot):
+def _json_for_script(value):
+    return json.dumps(value, ensure_ascii=False).replace("<", "\\u003c")
+
+
+def _software_row(slot, row_index):
     slot = slot or {}
-    return f"""<div class="pc-software-row">
-  <label>软件名称<input name="software_name" value="{e(_val(slot, 'name'))}" placeholder="例如 Agilent 示波器 connector"></label>
-  <label>版本<input name="software_version" value="{e(_val(slot, 'version'))}" placeholder="例如 5.2"></label>
-  <label>用途<input name="software_purpose" value="{e(_val(slot, 'purpose'))}" placeholder="例如 示波器数据采集"></label>
-  <label>供应商<input name="software_vendor" value="{e(_val(slot, 'vendor'))}" placeholder="例如 Keysight"></label>
+    version_list = f"pc-software-version-{row_index}"
+    purpose_list = f"pc-software-purpose-{row_index}"
+    vendor_list = f"pc-software-vendor-{row_index}"
+    return f"""<div class="pc-software-row" data-row-index="{e(row_index)}">
+  <label>软件名称<input name="software_name" list="pc-software-names" value="{e(_val(slot, 'name'))}" placeholder="例如 Agilent 示波器 connector"></label>
+  <label>版本<input name="software_version" list="{e(version_list)}" value="{e(_val(slot, 'version'))}" placeholder="例如 5.2"></label>
+  <label>用途<input name="software_purpose" list="{e(purpose_list)}" value="{e(_val(slot, 'purpose'))}" placeholder="例如 示波器数据采集"></label>
+  <label>供应商<input name="software_vendor" list="{e(vendor_list)}" value="{e(_val(slot, 'vendor'))}" placeholder="例如 Keysight"></label>
   <label>授权类型<select name="software_license">{option_tags(config.PC_LICENSE_OPTIONS, _val(slot, 'license_type'), '未填')}</select></label>
   <button type="button" class="btn tiny danger pc-remove-software">删除</button>
+  <datalist id="{e(version_list)}"></datalist>
+  <datalist id="{e(purpose_list)}"></datalist>
+  <datalist id="{e(vendor_list)}"></datalist>
 </div>"""
 
 
@@ -199,14 +210,27 @@ def pc_form_page(
     software,
     error="",
     prefix="",
+    suggestions=None,
 ):
     record = record or {}
     software = software or [{}]
+    suggestions = suggestions or {}
+    suggest_names = suggestions.get("names") or []
+    suggest_payload = {
+        "global": suggestions.get("global")
+        or {"version": [], "purpose": [], "vendor": []},
+        "by_name": suggestions.get("by_name") or {},
+    }
     record_id = _val(record, "id")
     heading = "修改电脑记录" if record_id else "新增电脑记录"
     if record_id:
         heading += f" · {e(_val(record, 'machine_name'))}"
-    software_html = "".join(_software_row(slot) for slot in software)
+    software_html = "".join(
+        _software_row(slot, index) for index, slot in enumerate(software)
+    )
+    name_options = "".join(
+        f'<option value="{e(name)}"></option>' for name in suggest_names
+    )
     os_selected, os_other = _os_state(_val(record, "os_version"))
     os_options = [(value, value) for value in config.PC_OS_OPTIONS]
     os_options.append(("__other__", "其他（手动填写）"))
@@ -256,7 +280,9 @@ def pc_form_page(
   </form>
 </div>
 
-<template id="pc-software-template">{_software_row({})}</template>
+<datalist id="pc-software-names">{name_options}</datalist>
+<script type="application/json" id="pc-suggest-data">{_json_for_script(suggest_payload)}</script>
+<template id="pc-software-template">{_software_row({}, "__row__")}</template>
 """
     body += """
 <script>
@@ -268,7 +294,16 @@ def pc_form_page(
   var errorBox = document.getElementById('pc-form-error');
   var osSelect = document.getElementById('pc-os-select');
   var osOther = document.getElementById('pc-os-other');
+  var dataNode = document.getElementById('pc-suggest-data');
   if (!rows || !template || !addButton || !form) { return; }
+
+  var suggestData = { global: { version: [], purpose: [], vendor: [] }, by_name: {} };
+  if (dataNode) {
+    try { suggestData = JSON.parse(dataNode.textContent); } catch (error) { suggestData = {}; }
+  }
+  var globalSuggest = suggestData.global || { version: [], purpose: [], vendor: [] };
+  var byNameSuggest = suggestData.by_name || {};
+  var rowCounter = rows.querySelectorAll('.pc-software-row').length;
 
   function syncOsOther() {
     if (!osSelect || !osOther) { return; }
@@ -282,6 +317,33 @@ def pc_form_page(
     errorBox.hidden = false;
     errorBox.scrollIntoView({ block: 'center' });
   }
+  function fillList(listId, values) {
+    var list = document.getElementById(listId);
+    if (!list) { return; }
+    while (list.firstChild) { list.removeChild(list.firstChild); }
+    (values || []).forEach(function (value) {
+      var option = document.createElement('option');
+      option.value = value;
+      list.appendChild(option);
+    });
+  }
+  function bindSuggest(row) {
+    var nameInput = row.querySelector("input[name='software_name']");
+    var index = row.dataset.rowIndex;
+    var fields = [
+      ['version', 'pc-software-version-' + index],
+      ['purpose', 'pc-software-purpose-' + index],
+      ['vendor', 'pc-software-vendor-' + index]
+    ];
+    function refresh() {
+      var picked = byNameSuggest[nameInput ? nameInput.value.trim() : ''] || globalSuggest;
+      fields.forEach(function (pair) {
+        fillList(pair[1], picked[pair[0]] || []);
+      });
+    }
+    if (nameInput) { nameInput.addEventListener('input', refresh); }
+    refresh();
+  }
   function bindRemove(row) {
     var button = row.querySelector('.pc-remove-software');
     if (!button) { return; }
@@ -292,13 +354,21 @@ def pc_form_page(
     });
   }
   function addRow() {
-    var row = template.content.firstElementChild.cloneNode(true);
+    var index = 'r' + rowCounter;
+    rowCounter += 1;
+    var wrapper = document.createElement('div');
+    wrapper.innerHTML = template.innerHTML.replace(/__row__/g, index);
+    var row = wrapper.firstElementChild;
     rows.appendChild(row);
     bindRemove(row);
+    bindSuggest(row);
     var input = row.querySelector("input[name='software_name']");
     if (input) { input.focus(); }
   }
-  rows.querySelectorAll('.pc-software-row').forEach(bindRemove);
+  rows.querySelectorAll('.pc-software-row').forEach(function (row) {
+    bindRemove(row);
+    bindSuggest(row);
+  });
   addButton.addEventListener('click', addRow);
 
   form.addEventListener('submit', function (event) {

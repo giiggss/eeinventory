@@ -11,7 +11,7 @@ import sqlite3
 import sys
 import traceback
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from functools import lru_cache
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -360,6 +360,52 @@ def pc_sites():
         {"name": name, "label": label, "token": db.make_pc_site_token(name)}
         for name, label in config.PC_SITES
     ]
+
+
+PC_SUGGEST_LIMIT = 50
+
+
+def pc_software_suggestions(conn):
+    rows = conn.execute(
+        "SELECT name, version, purpose, vendor FROM lab_pc_software "
+        "WHERE TRIM(name) != ''"
+    ).fetchall()
+    name_counts = Counter()
+    per_name = defaultdict(
+        lambda: {"version": Counter(), "purpose": Counter(), "vendor": Counter()}
+    )
+    overall = {"version": Counter(), "purpose": Counter(), "vendor": Counter()}
+    for row in rows:
+        name = (row["name"] or "").strip()
+        if not name:
+            continue
+        name_counts[name] += 1
+        for field in ("version", "purpose", "vendor"):
+            value = (row[field] or "").strip()
+            if value:
+                per_name[name][field][value] += 1
+                overall[field][value] += 1
+
+    def top(counter):
+        items = [(value, count) for value, count in counter.items() if value]
+        items.sort(key=lambda item: (-item[1], item[0].casefold()))
+        return [value for value, _ in items[:PC_SUGGEST_LIMIT]]
+
+    names = sorted(
+        name_counts, key=lambda value: (-name_counts[value], value.casefold())
+    )[:PC_SUGGEST_LIMIT]
+    by_name = {
+        name: {
+            field: top(per_name[name][field])
+            for field in ("version", "purpose", "vendor")
+        }
+        for name in names
+    }
+    return {
+        "names": names,
+        "global": {field: top(overall[field]) for field in ("version", "purpose", "vendor")},
+        "by_name": by_name,
+    }
 
 
 def pc_site_by_token(token):
@@ -2520,6 +2566,7 @@ class Handler(BaseHTTPRequestHandler):
                 dict(item) for item in pc_get_software(conn, record_id)
             ] or [{}]
         error = self.PC_ERRORS.get(self.query.get("error", ""), "")
+        suggestions = pc_software_suggestions(conn)
         self._html(
             200,
             pc_html.pc_form_page(
@@ -2530,7 +2577,8 @@ class Handler(BaseHTTPRequestHandler):
                 record,
                 software,
                 error,
-                self._prefix(),
+                prefix=self._prefix(),
+                suggestions=suggestions,
             ),
         )
 
@@ -2621,7 +2669,8 @@ class Handler(BaseHTTPRequestHandler):
                     values,
                     software or [{}],
                     message,
-                    self._prefix(),
+                    prefix=self._prefix(),
+                    suggestions=pc_software_suggestions(conn),
                 ),
             )
 
