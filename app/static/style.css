@@ -332,6 +332,15 @@ textarea:focus { border-color: var(--brand-2); box-shadow: 0 0 0 3px rgba(31, 11
 .pc-row-actions { display: flex; gap: 6px; align-items: center; white-space: nowrap; }
 .pc-inline-form { display: inline; margin: 0; }
 .pc-row-clickable { cursor: pointer; }
+.pc-comment-badge {
+  display: inline-block; padding: 1px 6px; border-radius: 999px;
+  background: #fff7e6; color: #9a6700; font-size: 11px; vertical-align: middle; cursor: help;
+}
+.pc-comment-text {
+  display: block; max-width: 260px; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; color: #46536a; font-size: 12px;
+}
+.pc-form textarea { width: 100%; min-height: 84px; }
 .pc-site-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .pc-site-link {
   display: flex; flex-direction: column; gap: 4px; padding: 16px;

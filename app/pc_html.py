@@ -125,6 +125,11 @@ def pc_site_page(
     for item in rows:
         edit_url = _pc_url(prefix, f"/pc/{token}/edit/{item['id']}")
         machine_html = f"<strong>{e(item['machine_name'])}</strong>"
+        comment = (item.get("comment") or "").strip()
+        if comment:
+            machine_html += (
+                f' <span class="pc-comment-badge" title="{e(comment)}">备注</span>'
+            )
         if item["duplicate_count"] > 1:
             machine_html += " " + badge(f"重复 ×{item['duplicate_count']}", "warn")
         action_html = (
@@ -272,6 +277,10 @@ def pc_form_page(
       <div class="lab-form-error" id="pc-form-error" hidden></div>
       <div id="pc-software-rows">{software_html}</div>
     </div>
+
+    <label class="span-2">备注
+      <textarea name="comment" rows="3" placeholder="例如：设备用于示波器数据采集，安装在实验台 3 号位；需要保留旧系统环境。">{e(_val(record, 'comment'))}</textarea>
+    </label>
 
     <div class="form-actions">
       <a class="btn ghost" href="{e(_pc_url(prefix, f'/pc/{token}'))}">取消</a>
@@ -476,6 +485,14 @@ def pc_admin_page(
         os_html = e(row["os_version"]) or '<span class="muted">—</span>'
         location_html = e(row["location"]) or '<span class="muted">—</span>'
         site_html = e(config.PC_SITE_LABELS.get(row.get("site") or "", "未分配站点"))
+        comment = (row.get("comment") or "").strip()
+        if comment:
+            snippet = comment if len(comment) <= 120 else comment[:120] + "…"
+            comment_html = (
+                f'<span class="pc-comment-text" title="{e(comment)}">{e(snippet)}</span>'
+            )
+        else:
+            comment_html = '<span class="muted">—</span>'
         table_rows.append(
             f"<tr><td>{site_html}</td>"
             f"<td>{machine_html}</td>"
@@ -485,10 +502,11 @@ def pc_admin_page(
             f"<td>{location_html}</td>"
             f"<td class='num'>{row['software_count']}</td>"
             f"<td>{_software_cell(row['software'])}</td>"
+            f"<td>{comment_html}</td>"
             f"<td>{e(row['operator'])}</td>"
             f"<td class='nowrap'>{e(row['updated_at'])}</td></tr>"
         )
-    body_rows = "".join(table_rows) or '<tr><td colspan="10" class="empty-cell">没有符合条件的记录</td></tr>'
+    body_rows = "".join(table_rows) or '<tr><td colspan="11" class="empty-cell">没有符合条件的记录</td></tr>'
     duplicate_hint = (
         f"检测到 {duplicate_groups} 个机器名重复，共涉及 {duplicate_records} 条记录；重复不阻断保存，请在下方表格查看标记。"
         if duplicate_groups
@@ -522,7 +540,7 @@ def pc_admin_page(
 <div class="flash {'flash-warn' if duplicate_groups else 'flash-ok'}">{e(duplicate_hint)}</div>
 
 <form class="filters" method="get" action="{e(admin_url)}">
-  <input class="search" type="search" name="q" value="{e(filters.get('q', ''))}" placeholder="搜索机器名 / 负责人 / 软件名称">
+  <input class="search" type="search" name="q" value="{e(filters.get('q', ''))}" placeholder="搜索机器名 / 负责人 / 软件名称 / 备注">
   <select name="location">{option_tags(location_options, filters.get('location', ''), '全部位置')}</select>
   <select name="license_type">{option_tags(license_options, filters.get('license_type', ''), '全部授权类型')}</select>
   <button class="btn primary" type="submit">筛选</button>
@@ -535,7 +553,7 @@ def pc_admin_page(
   <div class="panel-head"><h2>登记明细 <small>All records</small></h2><span class="hint">共 {len(rows)} 条</span></div>
   <div class="table-wrap">
     <table class="data pc-admin-table">
-      <thead><tr><th>站点</th><th>机器名</th><th>序列号</th><th>操作系统</th><th>负责人</th><th>位置</th><th class="num">软件数量</th><th>软件明细</th><th>填写人</th><th>更新时间</th></tr></thead>
+      <thead><tr><th>站点</th><th>机器名</th><th>序列号</th><th>操作系统</th><th>负责人</th><th>位置</th><th class="num">软件数量</th><th>软件明细</th><th>备注</th><th>填写人</th><th>更新时间</th></tr></thead>
       <tbody>{body_rows}</tbody>
     </table>
   </div>

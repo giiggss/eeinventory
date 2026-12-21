@@ -31,6 +31,7 @@ ROW = {
     "location": "陈行实验室 3F",
     "operator": "张三",
     "updated_at": "2026-12-11 10:00:00",
+    "comment": "用于示波器数据采集\n保留旧系统环境",
     "software_count": 1,
     "duplicate_count": 1,
     "software": [
@@ -176,6 +177,12 @@ if "未登记软件" in site_page:
     errors.append("site: legacy empty-software text should be replaced by dash")
 if "未填" not in pages["admin"]:
     errors.append("admin: blank license should display 未填")
+if "pc-comment-badge" not in site_page or "用于示波器数据采集" not in site_page:
+    errors.append("site: comment badge missing")
+if "用于示波器数据采集" not in pages["admin"]:
+    errors.append("admin: comment missing")
+if "用于示波器数据采集" not in form:
+    errors.append("form: comment textarea missing value")
 for option in ("Windows XP", "Windows 7", "Windows 10", "Windows 11", "__other__"):
     if option not in form:
         errors.append(f"form: missing OS option {option}")

@@ -326,7 +326,7 @@ def pc_record_rows(conn, filters=None):
         if site and (row.get("site") or "") != site:
             continue
         if q:
-            haystack = [row["machine_name"], row["owner"]]
+            haystack = [row["machine_name"], row["owner"], row.get("comment") or ""]
             haystack.extend(item.get("name") or "" for item in row["software"])
             if not any(q in (value or "").casefold() for value in haystack):
                 continue
@@ -2648,6 +2648,9 @@ class Handler(BaseHTTPRequestHandler):
         else:
             os_version = (self.form.get("os_version", "") or "").strip()[:120]
         location = (self.form.get("location", "") or "").strip()[:160]
+        comment = (
+            (self.form.get("comment", "") or "").replace("\r\n", "\n").strip()[:2000]
+        )
         software = self._pc_software_from_form()
 
         def render_error(message):
@@ -2658,6 +2661,7 @@ class Handler(BaseHTTPRequestHandler):
                 "serial": serial,
                 "os_version": os_version,
                 "location": location,
+                "comment": comment,
             }
             self._html(
                 200,
@@ -2684,7 +2688,7 @@ class Handler(BaseHTTPRequestHandler):
         if record_id:
             conn.execute(
                 "UPDATE lab_pc_records SET machine_name=?, serial=?, os_version=?, owner=?, "
-                "location=?, site=?, operator=?, updated_at=? WHERE id=?",
+                "location=?, site=?, comment=?, operator=?, updated_at=? WHERE id=?",
                 (
                     machine_name,
                     serial,
@@ -2692,6 +2696,7 @@ class Handler(BaseHTTPRequestHandler):
                     owner,
                     location,
                     site["name"],
+                    comment,
                     operator,
                     now,
                     record_id,
@@ -2703,9 +2708,9 @@ class Handler(BaseHTTPRequestHandler):
         else:
             cursor = conn.execute(
                 "INSERT INTO lab_pc_records("
-                "machine_name, serial, os_version, owner, location, site, operator, "
+                "machine_name, serial, os_version, owner, location, site, comment, operator, "
                 "created_at, updated_at"
-                ") VALUES(?,?,?,?,?,?,?,?,?)",
+                ") VALUES(?,?,?,?,?,?,?,?,?,?)",
                 (
                     machine_name,
                     serial,
@@ -2713,6 +2718,7 @@ class Handler(BaseHTTPRequestHandler):
                     owner,
                     location,
                     site["name"],
+                    comment,
                     operator,
                     now,
                     now,
@@ -2816,6 +2822,7 @@ class Handler(BaseHTTPRequestHandler):
                     "用途",
                     "供应商",
                     "授权类型",
+                    "备注",
                     "重复机器名",
                     "填写人",
                     "更新时间",
@@ -2848,6 +2855,7 @@ class Handler(BaseHTTPRequestHandler):
                                 item.get("license_type") or "",
                                 item.get("license_type") or "",
                             ) or "未填",
+                            row.get("comment") or "",
                             duplicate,
                             row["operator"],
                             row["updated_at"],
@@ -2864,6 +2872,7 @@ class Handler(BaseHTTPRequestHandler):
                     "电脑位置",
                     "软件数量",
                     "软件明细",
+                    "备注",
                     "重复机器名",
                     "填写人",
                     "更新时间",
@@ -2888,6 +2897,7 @@ class Handler(BaseHTTPRequestHandler):
                         row["location"],
                         row["software_count"],
                         pc_software_summary(row["software"]),
+                        row.get("comment") or "",
                         duplicate,
                         row["operator"],
                         row["updated_at"],
