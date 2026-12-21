@@ -132,6 +132,8 @@ def pc_site_page(
             )
         if item["duplicate_count"] > 1:
             machine_html += " " + badge(f"重复 ×{item['duplicate_count']}", "warn")
+        network = (item.get("network_status") or "").strip()
+        network_html = e(network) if network else '<span class="muted">未填</span>'
         action_html = (
             "<div class='pc-row-actions'>"
             f"<a class='btn tiny' href='{e(edit_url)}'>编辑</a>"
@@ -147,6 +149,7 @@ def pc_site_page(
             f"<td class='nowrap'>{machine_html}</td>"
             f"<td>{fmt(item['serial'])}</td>"
             f"<td>{fmt(item['os_version'])}</td>"
+            f"<td>{network_html}</td>"
             f"<td class='nowrap'>{e(item['owner'])}</td>"
             f"<td>{fmt(item['location'])}</td>"
             f"<td>{_site_software_cell(item['software'])}</td>"
@@ -155,7 +158,7 @@ def pc_site_page(
             f"<td class='pc-row-actions'>{action_html}</td></tr>"
         )
     body_rows = "".join(table_rows) or (
-        '<tr><td colspan="9" class="empty-cell">本站还没有登记记录，点击右上角「新增电脑」开始登记</td></tr>'
+        '<tr><td colspan="10" class="empty-cell">本站还没有登记记录，点击右上角「新增电脑」开始登记</td></tr>'
     )
     count_text = f"本站已登记 <strong>{total}</strong> 台电脑"
     if q:
@@ -189,7 +192,7 @@ def pc_site_page(
   <div class="panel-head"><h2>本站登记明细 <small>Site records</small></h2><span class="hint">点击任意行可直接编辑</span></div>
   <div class="table-wrap">
     <table class="data compact pc-site-table">
-      <thead><tr><th>机器名</th><th>序列号</th><th>操作系统</th><th>负责人</th><th>位置</th><th>软件</th><th>填写人</th><th>更新时间</th><th>操作</th></tr></thead>
+      <thead><tr><th>机器名</th><th>序列号</th><th>操作系统</th><th>联网状态</th><th>负责人</th><th>位置</th><th>软件</th><th>填写人</th><th>更新时间</th><th>操作</th></tr></thead>
       <tbody>{body_rows}</tbody>
     </table>
   </div>
@@ -268,6 +271,7 @@ def pc_form_page(
       <input name="os_version_other" id="pc-os-other" maxlength="120" value="{e(os_other)}" placeholder="其他系统，例如 Windows Server 2019 / Linux"{os_other_hidden}>
     </label>
     <label class="span-2">电脑位置<input name="location" maxlength="160" value="{e(_val(record, 'location'))}" placeholder="例如 陈行实验室 3F 仪器室 A 区"></label>
+    <label>联网状态<select name="network_status">{option_tags(config.PC_NETWORK_OPTIONS, _val(record, 'network_status'), '未填')}</select></label>
 
     <div class="span-2 pc-software-block">
       <div class="pc-software-head">
@@ -457,6 +461,10 @@ def pc_admin_page(
     location_options = [(value, value) for value in locations]
     license_options = [(value, label) for value, label in config.PC_LICENSE_OPTIONS]
     license_options.append(("__blank__", "未填"))
+    network_options = [
+        (value, label) for value, label in config.PC_NETWORK_OPTIONS
+    ]
+    network_options.append(("__blank__", "未填"))
     params = {key: value for key, value in filters.items() if value}
     computer_query = urlencode(dict(params, mode="computer"))
     software_query = urlencode(dict(params, mode="software"))
@@ -483,6 +491,8 @@ def pc_admin_page(
         )
         serial_html = e(row["serial"]) or '<span class="muted">—</span>'
         os_html = e(row["os_version"]) or '<span class="muted">—</span>'
+        network = (row.get("network_status") or "").strip()
+        network_html = e(network) if network else '<span class="muted">未填</span>'
         location_html = e(row["location"]) or '<span class="muted">—</span>'
         site_html = e(config.PC_SITE_LABELS.get(row.get("site") or "", "未分配站点"))
         comment = (row.get("comment") or "").strip()
@@ -498,6 +508,7 @@ def pc_admin_page(
             f"<td>{machine_html}</td>"
             f"<td>{serial_html}</td>"
             f"<td>{os_html}</td>"
+            f"<td>{network_html}</td>"
             f"<td>{e(row['owner'])}</td>"
             f"<td>{location_html}</td>"
             f"<td class='num'>{row['software_count']}</td>"
@@ -506,7 +517,7 @@ def pc_admin_page(
             f"<td>{e(row['operator'])}</td>"
             f"<td class='nowrap'>{e(row['updated_at'])}</td></tr>"
         )
-    body_rows = "".join(table_rows) or '<tr><td colspan="11" class="empty-cell">没有符合条件的记录</td></tr>'
+    body_rows = "".join(table_rows) or '<tr><td colspan="12" class="empty-cell">没有符合条件的记录</td></tr>'
     duplicate_hint = (
         f"检测到 {duplicate_groups} 个机器名重复，共涉及 {duplicate_records} 条记录；重复不阻断保存，请在下方表格查看标记。"
         if duplicate_groups
@@ -545,6 +556,7 @@ def pc_admin_page(
 <form class="filters" method="get" action="{e(admin_url)}">
   <input class="search" type="search" name="q" value="{e(filters.get('q', ''))}" placeholder="搜索机器名 / 负责人 / 软件名称 / 备注">
   <select name="location">{option_tags(location_options, filters.get('location', ''), '全部位置')}</select>
+  <select name="network_status">{option_tags(network_options, filters.get('network_status', ''), '全部联网状态')}</select>
   <select name="license_type">{option_tags(license_options, filters.get('license_type', ''), '全部授权类型')}</select>
   <button class="btn primary" type="submit">筛选</button>
   <a class="btn ghost" href="{e(admin_url)}">重置</a>
@@ -556,7 +568,7 @@ def pc_admin_page(
   <div class="panel-head"><h2>登记明细 <small>All records</small></h2><span class="hint">共 {len(rows)} 条</span></div>
   <div class="table-wrap">
     <table class="data pc-admin-table">
-      <thead><tr><th>站点</th><th>机器名</th><th>序列号</th><th>操作系统</th><th>负责人</th><th>位置</th><th class="num">软件数量</th><th>软件明细</th><th>备注</th><th>填写人</th><th>更新时间</th></tr></thead>
+      <thead><tr><th>站点</th><th>机器名</th><th>序列号</th><th>操作系统</th><th>联网状态</th><th>负责人</th><th>位置</th><th class="num">软件数量</th><th>软件明细</th><th>备注</th><th>填写人</th><th>更新时间</th></tr></thead>
       <tbody>{body_rows}</tbody>
     </table>
   </div>
@@ -607,6 +619,13 @@ def pc_stats_page(stats, software_filter, detail_rows, session, prefix=""):
         f"<td class='pc-bar-cell'>{_pc_bar(item['pct'])}</td></tr>"
         for item in stats["os"]
     ) or '<tr><td colspan="4" class="empty-cell">暂无操作系统数据</td></tr>'
+    network_rows = "".join(
+        f"<tr><td>{e(item['label'])}</td>"
+        f"<td class='num'>{item['count']}</td>"
+        f"<td class='num'>{item['pct']}%</td>"
+        f"<td class='pc-bar-cell'>{_pc_bar(item['pct'])}</td></tr>"
+        for item in stats["network"]
+    ) or '<tr><td colspan="4" class="empty-cell">暂无联网状态数据</td></tr>'
     software_rows = "".join(
         f"<tr><td><a class='link' href=\"{e(stats_url)}?software={e(quote(item['name']))}\">"
         f"{e(item['name'])}</a></td>"
@@ -713,6 +732,16 @@ def pc_stats_page(stats, software_filter, detail_rows, session, prefix=""):
         <tbody>{os_rows}</tbody>
       </table>
     </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h2>联网状态分布 <small>Network status</small></h2></div>
+  <div class="table-wrap">
+    <table class="data compact">
+      <thead><tr><th>联网状态</th><th class="num">电脑数</th><th class="num">占比</th><th>占比图</th></tr></thead>
+      <tbody>{network_rows}</tbody>
+    </table>
   </div>
 </div>
 

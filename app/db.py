@@ -157,6 +157,7 @@ CREATE TABLE IF NOT EXISTS lab_pc_records (
     location TEXT NOT NULL DEFAULT '',
     site TEXT NOT NULL DEFAULT '',
     comment TEXT NOT NULL DEFAULT '',
+    network_status TEXT NOT NULL DEFAULT '',
     operator TEXT NOT NULL DEFAULT '',
     created_at TEXT NOT NULL DEFAULT '',
     updated_at TEXT NOT NULL DEFAULT ''
@@ -468,6 +469,10 @@ def migrate(conn: sqlite3.Connection) -> None:
     if "comment" not in pc_columns:
         conn.execute(
             "ALTER TABLE lab_pc_records ADD COLUMN comment TEXT NOT NULL DEFAULT ''"
+        )
+    if "network_status" not in pc_columns:
+        conn.execute(
+            "ALTER TABLE lab_pc_records ADD COLUMN network_status TEXT NOT NULL DEFAULT ''"
         )
     conn.execute(
         "CREATE INDEX IF NOT EXISTS idx_lab_pc_records_site ON lab_pc_records(site)"

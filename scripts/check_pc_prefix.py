@@ -32,6 +32,7 @@ ROW = {
     "operator": "张三",
     "updated_at": "2026-12-11 10:00:00",
     "comment": "用于示波器数据采集\n保留旧系统环境",
+    "network_status": "LAN",
     "software_count": 1,
     "duplicate_count": 1,
     "software": [
@@ -67,6 +68,12 @@ STATS = {
         {"label": "未填", "count": 0, "pct": 0},
     ],
     "os": [{"label": "Windows 11", "count": 2, "pct": 100}],
+    "network": [
+        {"label": "LAN", "count": 1, "pct": 50},
+        {"label": "Internet", "count": 1, "pct": 50},
+        {"label": "Offline", "count": 0, "pct": 0},
+        {"label": "未填", "count": 0, "pct": 0},
+    ],
     "top_software": [{"name": "Excel", "entries": 1, "records": 1, "pct": 50}],
     "owners": [{"name": "张三", "count": 2, "pct": 100}],
     "detail": [],
@@ -209,6 +216,14 @@ if "/eeinvenotry/pc-stats" not in pages["admin"]:
     errors.append("admin: stats link missing")
 if "/eeinvenotry/pc-admin" not in pages["stats"]:
     errors.append("stats: back link missing")
+if "联网状态" not in site_page or ">LAN<" not in site_page:
+    errors.append("site: network status missing")
+if 'name="network_status"' not in form:
+    errors.append("form: network status select missing")
+if "全部联网状态" not in pages["admin"]:
+    errors.append("admin: network status filter missing")
+if "联网状态分布" not in pages["stats"]:
+    errors.append("stats: network distribution missing")
 for option in ("Windows XP", "Windows 7", "Windows 10", "Windows 11", "__other__"):
     if option not in form:
         errors.append(f"form: missing OS option {option}")

@@ -320,6 +320,7 @@ def pc_record_rows(conn, filters=None):
     q = (filters.get("q") or "").strip().casefold()
     location = (filters.get("location") or "").strip()
     license_type = (filters.get("license_type") or "").strip()
+    network_status = (filters.get("network_status") or "").strip()
     site = (filters.get("site") or "").strip()
     filtered = []
     for row in rows:
@@ -343,6 +344,12 @@ def pc_record_rows(conn, filters=None):
                 (item.get("license_type") or "") == license_type
                 for item in row["software"]
             ):
+                continue
+        if network_status:
+            if network_status == "__blank__":
+                if (row.get("network_status") or ""):
+                    continue
+            elif (row.get("network_status") or "") != network_status:
                 continue
         filtered.append(row)
 
@@ -375,6 +382,7 @@ def pc_stats_data(conn, software_filter=""):
     site_counts = Counter()
     site_software = Counter()
     license_counts = Counter()
+    network_counts = Counter()
     os_counts = Counter()
     owner_counts = Counter()
     software_stats = {}
@@ -389,6 +397,7 @@ def pc_stats_data(conn, software_filter=""):
         owner_counts[owner] += 1
         os_value = (row["os_version"] or "").strip() or "未填"
         os_counts[os_value] += 1
+        network_counts[(row.get("network_status") or "").strip()] += 1
         for item in row["software"]:
             license_type = item.get("license_type") or ""
             license_counts[license_type] += 1
@@ -470,6 +479,18 @@ def pc_stats_data(conn, software_filter=""):
         )
     ]
 
+    network_rows = []
+    for key, label in (
+        ("LAN", "LAN"),
+        ("Internet", "Internet"),
+        ("Offline", "Offline"),
+        ("", "未填"),
+    ):
+        count = network_counts.get(key, 0)
+        network_rows.append(
+            {"label": label, "count": count, "pct": pct(count, total)}
+        )
+
     top_software = sorted(
         software_stats.items(),
         key=lambda item: (-item[1]["entries"], item[0].casefold()),
@@ -510,6 +531,7 @@ def pc_stats_data(conn, software_filter=""):
         "duplicate_records": duplicate_records,
         "sites": site_rows,
         "licenses": license_rows,
+        "network": network_rows,
         "os": os_rows,
         "top_software": software_rows,
         "owners": owner_rows,
@@ -2809,6 +2831,9 @@ class Handler(BaseHTTPRequestHandler):
         comment = (
             (self.form.get("comment", "") or "").replace("\r\n", "\n").strip()[:2000]
         )
+        network_status = (self.form.get("network_status", "") or "").strip()
+        if network_status not in config.PC_NETWORK_LABELS:
+            network_status = ""
         software = self._pc_software_from_form()
 
         def render_error(message):
@@ -2820,6 +2845,7 @@ class Handler(BaseHTTPRequestHandler):
                 "os_version": os_version,
                 "location": location,
                 "comment": comment,
+                "network_status": network_status,
             }
             self._html(
                 200,
@@ -2846,7 +2872,8 @@ class Handler(BaseHTTPRequestHandler):
         if record_id:
             conn.execute(
                 "UPDATE lab_pc_records SET machine_name=?, serial=?, os_version=?, owner=?, "
-                "location=?, site=?, comment=?, operator=?, updated_at=? WHERE id=?",
+                "location=?, site=?, comment=?, network_status=?, operator=?, updated_at=? "
+                "WHERE id=?",
                 (
                     machine_name,
                     serial,
@@ -2855,6 +2882,7 @@ class Handler(BaseHTTPRequestHandler):
                     location,
                     site["name"],
                     comment,
+                    network_status,
                     operator,
                     now,
                     record_id,
@@ -2866,9 +2894,9 @@ class Handler(BaseHTTPRequestHandler):
         else:
             cursor = conn.execute(
                 "INSERT INTO lab_pc_records("
-                "machine_name, serial, os_version, owner, location, site, comment, operator, "
-                "created_at, updated_at"
-                ") VALUES(?,?,?,?,?,?,?,?,?,?)",
+                "machine_name, serial, os_version, owner, location, site, comment, "
+                "network_status, operator, created_at, updated_at"
+                ") VALUES(?,?,?,?,?,?,?,?,?,?,?)",
                 (
                     machine_name,
                     serial,
@@ -2877,6 +2905,7 @@ class Handler(BaseHTTPRequestHandler):
                     location,
                     site["name"],
                     comment,
+                    network_status,
                     operator,
                     now,
                     now,
@@ -2930,6 +2959,7 @@ class Handler(BaseHTTPRequestHandler):
             "q": self.query.get("q", "") or "",
             "location": self.query.get("location", "") or "",
             "license_type": self.query.get("license_type", "") or "",
+            "network_status": self.query.get("network_status", "") or "",
         }
 
     def _pc_stats(self, conn):
@@ -2987,6 +3017,7 @@ class Handler(BaseHTTPRequestHandler):
                     "机器名",
                     "序列号",
                     "操作系统版本",
+                    "联网状态",
                     "负责人",
                     "电脑位置",
                     "软件名称",
@@ -3017,6 +3048,7 @@ class Handler(BaseHTTPRequestHandler):
                             row["machine_name"],
                             row["serial"],
                             row["os_version"],
+                            row.get("network_status") or "未填",
                             row["owner"],
                             row["location"],
                             item.get("name") or "",
@@ -3040,6 +3072,7 @@ class Handler(BaseHTTPRequestHandler):
                     "机器名",
                     "序列号",
                     "操作系统版本",
+                    "联网状态",
                     "负责人",
                     "电脑位置",
                     "软件数量",
@@ -3065,6 +3098,7 @@ class Handler(BaseHTTPRequestHandler):
                         row["machine_name"],
                         row["serial"],
                         row["os_version"],
+                        row.get("network_status") or "未填",
                         row["owner"],
                         row["location"],
                         row["software_count"],

@@ -36,6 +36,12 @@ PC_LICENSE_LABELS = {
     "subscription": "订阅 subscription",
 }
 PC_LICENSE_OPTIONS = list(PC_LICENSE_LABELS.items())
+PC_NETWORK_LABELS = {
+    "LAN": "LAN",
+    "Internet": "Internet",
+    "Offline": "Offline",
+}
+PC_NETWORK_OPTIONS = list(PC_NETWORK_LABELS.items())
 PC_LICENSE_SHORT = {
     "perpetual": "永久",
     "freeware": "免费",
