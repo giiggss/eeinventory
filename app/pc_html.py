@@ -560,8 +560,8 @@ def pc_admin_page(
   <select name="license_type">{option_tags(license_options, filters.get('license_type', ''), '全部授权类型')}</select>
   <button class="btn primary" type="submit">筛选</button>
   <a class="btn ghost" href="{e(admin_url)}">重置</a>
-  <a class="btn" href="{e(export_url)}?{e(computer_query)}">导出一行一台电脑</a>
-  <a class="btn" href="{e(export_url)}?{e(software_query)}">导出一行一个软件</a>
+  <a class="btn" href="{e(export_url)}?{e(computer_query)}">导出一行一台电脑（当前筛选）</a>
+  <a class="btn" href="{e(export_url)}?{e(software_query)}">导出一行一个软件（当前筛选）</a>
 </form>
 
 <div class="panel">
@@ -596,6 +596,7 @@ def _pc_bar(pct):
 def pc_stats_page(stats, software_filter, detail_rows, session, prefix=""):
     admin_url = _pc_url(prefix, "/pc-admin")
     stats_url = _pc_url(prefix, "/pc-stats")
+    export_url = _pc_url(prefix, "/pc-stats/export.csv")
 
     site_rows = "".join(
         f"<tr><td>{e(item['label'])}</td>"
@@ -689,9 +690,13 @@ def pc_stats_page(stats, software_filter, detail_rows, session, prefix=""):
     <p>按站点、授权类型、操作系统、软件与负责人汇总全部登记记录</p>
   </div>
   <div class="pc-operator-bar">
+    <a class="btn" href="{e(export_url)}?mode=computer">导出一行一台电脑（全部）</a>
+    <a class="btn primary" href="{e(export_url)}?mode=software">导出一行一条软件（全部）</a>
     <a class="btn" href="{e(admin_url)}">返回列表</a>
   </div>
 </section>
+
+<div class="result-line">导出始终包含全部登记记录，不受下方软件搜索筛选影响。</div>
 
 {empty_notice}
 

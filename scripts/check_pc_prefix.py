@@ -224,6 +224,15 @@ if "全部联网状态" not in pages["admin"]:
     errors.append("admin: network status filter missing")
 if "联网状态分布" not in pages["stats"]:
     errors.append("stats: network distribution missing")
+for text in (
+    "/eeinvenotry/pc-stats/export.csv?mode=computer",
+    "/eeinvenotry/pc-stats/export.csv?mode=software",
+    "（全部）",
+):
+    if text not in pages["stats"]:
+        errors.append("stats: missing export entry " + text)
+if "（当前筛选）" not in pages["admin"]:
+    errors.append("admin: export label missing filter hint")
 for option in ("Windows XP", "Windows 7", "Windows 10", "Windows 11", "__other__"):
     if option not in form:
         errors.append(f"form: missing OS option {option}")

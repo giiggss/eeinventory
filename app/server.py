@@ -616,20 +616,15 @@ def pc_software_summary(software):
         name = item.get("name") or ""
         if not name:
             continue
-        meta = "/".join(
-            value
-            for value in (
-                item.get("version") or "",
-                item.get("purpose") or "",
-                item.get("vendor") or "",
-                config.PC_LICENSE_LABELS.get(
-                    item.get("license_type") or "", item.get("license_type") or ""
-                ) or "未填",
-            )
-            if value
-        )
-        parts.append(name + (f"（{meta}）" if meta else ""))
-    return " | ".join(parts)
+        text = name
+        version = (item.get("version") or "").strip()
+        if version:
+            text += " " + version
+        license_text = config.PC_LICENSE_SHORT.get(
+            item.get("license_type") or "", item.get("license_type") or ""
+        ) or "未填"
+        parts.append(text + " · " + license_text)
+    return "；".join(parts)
 
 
 LAB_ALLOC_STATUS = {
@@ -1630,6 +1625,7 @@ class Handler(BaseHTTPRequestHandler):
             "/pc-admin",
             "/pc-admin/export.csv",
             "/pc-stats",
+            "/pc-stats/export.csv",
         }
         if path not in allowed_paths and not re.fullmatch(
             r"/lab/[a-f0-9]{16}(?:/operator|/save|/revoke|/export\.csv)?", path
@@ -1774,6 +1770,11 @@ class Handler(BaseHTTPRequestHandler):
             if not self._require_admin(path):
                 return
             return self._pc_stats(conn)
+
+        if path == "/pc-stats/export.csv":
+            if not self._require_admin(path):
+                return
+            return self._pc_admin_export(conn, {})
 
         match = re.fullmatch(r"/pc/([a-f0-9]{16})", path)
         if match and method == "GET":
@@ -3003,10 +3004,10 @@ class Handler(BaseHTTPRequestHandler):
             ),
         )
 
-    def _pc_admin_export(self, conn):
+    def _pc_admin_export(self, conn, filters=None):
         mode = "software" if self.query.get("mode") == "software" else "computer"
         rows, _locations, _total, _groups, _records = pc_record_rows(
-            conn, self._pc_filters()
+            conn, self._pc_filters() if filters is None else filters
         )
         output = io.StringIO()
         writer = csv.writer(output)
@@ -3016,27 +3017,21 @@ class Handler(BaseHTTPRequestHandler):
                     "站点",
                     "机器名",
                     "序列号",
-                    "操作系统版本",
+                    "操作系统",
                     "联网状态",
                     "负责人",
-                    "电脑位置",
+                    "位置",
                     "软件名称",
                     "版本",
                     "用途",
                     "供应商",
                     "授权类型",
-                    "备注",
-                    "重复机器名",
+                    "电脑备注",
                     "填写人",
                     "更新时间",
                 ]
             )
             for row in rows:
-                duplicate = (
-                    f"是（共{row['duplicate_count']}条）"
-                    if row["duplicate_count"] > 1
-                    else ""
-                )
                 site_label = config.PC_SITE_LABELS.get(
                     row.get("site") or "", "未分配站点"
                 )
@@ -3060,7 +3055,6 @@ class Handler(BaseHTTPRequestHandler):
                                 item.get("license_type") or "",
                             ) or "未填",
                             row.get("comment") or "",
-                            duplicate,
                             row["operator"],
                             row["updated_at"],
                         ]
@@ -3071,24 +3065,17 @@ class Handler(BaseHTTPRequestHandler):
                     "站点",
                     "机器名",
                     "序列号",
-                    "操作系统版本",
+                    "操作系统",
                     "联网状态",
                     "负责人",
-                    "电脑位置",
-                    "软件数量",
-                    "软件明细",
-                    "备注",
-                    "重复机器名",
+                    "位置",
+                    "软件信息",
+                    "电脑备注",
                     "填写人",
                     "更新时间",
                 ]
             )
             for row in rows:
-                duplicate = (
-                    f"是（共{row['duplicate_count']}条）"
-                    if row["duplicate_count"] > 1
-                    else ""
-                )
                 site_label = config.PC_SITE_LABELS.get(
                     row.get("site") or "", "未分配站点"
                 )
@@ -3101,10 +3088,8 @@ class Handler(BaseHTTPRequestHandler):
                         row.get("network_status") or "未填",
                         row["owner"],
                         row["location"],
-                        row["software_count"],
                         pc_software_summary(row["software"]),
                         row.get("comment") or "",
-                        duplicate,
                         row["operator"],
                         row["updated_at"],
                     ]
